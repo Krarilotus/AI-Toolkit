@@ -32,6 +32,8 @@ running_units: Rennende Einheiten
 controls_whether_some_units_will_run_or_walk: Legt fest, ob bestimmte Einheiten rennen oder gehen.
 ai_troop_behaviour: KI-Truppenverhalten
 include_aiv_troop_behaviour_overrides: AIV-Truppenverhalten einbeziehen
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Steuert Lordjagd, Patrouillen, Belagerungen und Hilfe für Verbündete
 population: Bevölkerung
 available_population: Bevölkerungszahl
 decrease_available_population_by_8: Verfügbare Bevölkerung um 8 verringern

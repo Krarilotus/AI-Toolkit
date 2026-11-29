@@ -1111,6 +1111,8 @@ export type TranslationKey =
   | "interface:controls_whether_some_units_will_run_or_walk"
   | "interface:ai_troop_behaviour"
   | "interface:include_aiv_troop_behaviour_overrides"
+  | "interface:aic_tactics"
+  | "interface:controls_lord_hunts_patrols_sieges_and_ally_support"
   | "interface:population"
   | "interface:available_population"
   | "interface:decrease_available_population_by_8"

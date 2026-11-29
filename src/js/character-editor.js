@@ -487,6 +487,7 @@ function buildForm(obj, container) {
     if (!toggleOx.checked && path.includes("AIOx")) return;
     if (!toggleRun.checked && path.includes("RunningUnits")) return;
     if (!document.getElementById("toggleTroops").checked && path.includes("AIVTroops_")) return;
+    if (!document.getElementById("toggleTactics").checked && path.includes("AICTactics_")) return;
 
     const sectionName = Object.keys(activeSections || {}).find(s =>
     activeSections[s].includes(path)
@@ -544,18 +545,21 @@ function collapseAll() {
   });
 }
 
-function troopPluginPreferenceKey(path) {
-  return path ? "character-troop-plugin:" + String(path).replace(/\\/g, "/").toLowerCase() : null;
+// Plugins whose switch is remembered per character file: switch id → storage name.
+const rememberedPluginToggles = { toggleTroops: "troop", toggleTactics: "tactics" };
+
+function pluginPreferenceKey(plugin, path) {
+  return path ? `character-${plugin}-plugin:` + String(path).replace(/\\/g, "/").toLowerCase() : null;
 }
 
-function loadTroopPluginPreference(path) {
-  const key = troopPluginPreferenceKey(path);
+function loadPluginPreference(plugin, path) {
+  const key = pluginPreferenceKey(plugin, path);
   try { return !key || window.localStorage.getItem(key) !== "off"; }
   catch { return true; }
 }
 
-function saveTroopPluginPreference(path, enabled) {
-  const key = troopPluginPreferenceKey(path);
+function savePluginPreference(plugin, path, enabled) {
+  const key = pluginPreferenceKey(plugin, path);
   if (key) try { window.localStorage.setItem(key, enabled ? "on" : "off"); } catch {}
 }
 
@@ -563,7 +567,9 @@ function loadFromContent(content, path, options = {}) {
   followCastlePopulation = true;
   data = JSON.parse(content);
   hasCharacterDocument = true;
-  document.getElementById("toggleTroops").checked = loadTroopPluginPreference(path);
+  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
+    document.getElementById(id).checked = loadPluginPreference(plugin, path);
+  }
 
   const unknownKeys = findUnknownKeys(activeTemplate, data);
   if (unknownKeys.length > 0) {
@@ -640,6 +646,7 @@ async function newCharacterFile() {
   document.getElementById('toggleOx').checked = true;
   document.getElementById('toggleRun').checked = true;
   document.getElementById('toggleTroops').checked = true;
+  document.getElementById('toggleTactics').checked = true;
   window.toolkitI18n.bindText(document.getElementById('aiName'), () => AIName || trCharacter("interface:no_character_loaded"));
   setActiveTemplateButton('standard');
   if (disposition !== 'project') window.ucpLibrary?.detachCastleProject?.();
@@ -949,6 +956,10 @@ function prepareOutputData() {
   if (!document.getElementById("toggleTroops").checked) {
     for (const key of Object.keys(output.aic || {})) if (key.startsWith("AIVTroops_")) delete output.aic[key];
   }
+
+  if (!document.getElementById("toggleTactics").checked) {
+    for (const key of Object.keys(output.aic || {})) if (key.startsWith("AICTactics_")) delete output.aic[key];
+  }
   return omitInheritedTroopFields(output);
 }
 
@@ -961,7 +972,9 @@ function isCharacterDirty() {
 }
 
 function markCharacterSaved() {
-  saveTroopPluginPreference(currentFilePath, document.getElementById("toggleTroops").checked);
+  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
+    savePluginPreference(plugin, currentFilePath, document.getElementById(id).checked);
+  }
   savedCharacterSnapshot = characterSnapshot();
   updateFilePathDisplay();
 }
@@ -1467,7 +1480,9 @@ document.getElementById('btnOrdered').addEventListener('click', orderedTemplate)
 
 toggleOx.onchange=render;
 toggleRun.onchange=render;
-document.getElementById("toggleTroops").onchange = event => {
-  saveTroopPluginPreference(currentFilePath, event.currentTarget.checked);
-  render();
-};
+for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
+  document.getElementById(id).onchange = event => {
+    savePluginPreference(plugin, currentFilePath, event.currentTarget.checked);
+    render();
+  };
+}

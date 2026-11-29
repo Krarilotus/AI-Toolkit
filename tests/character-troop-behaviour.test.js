@@ -31,14 +31,14 @@ test('ox estimates follow plugin checkbox and disabled custom logic',()=>{
 test('troop plugin defaults on and remembers explicit per-file opt-out',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../src/js/character-editor.js'),'utf8'),stored=new Map();
  const context=vm.createContext({window:{localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)}}});
- vm.runInContext(source.slice(source.indexOf('function troopPluginPreferenceKey('),source.indexOf('function loadFromContent(')),context);
- assert.equal(vm.runInContext('loadTroopPluginPreference(null)',context),true);
- assert.equal(vm.runInContext('loadTroopPluginPreference("C:/AI/A/character.json")',context),true);
- vm.runInContext('saveTroopPluginPreference("C:/AI/A/character.json",false)',context);
- assert.equal(vm.runInContext('loadTroopPluginPreference("c:/ai/a/character.json")',context),false);
- assert.equal(vm.runInContext('loadTroopPluginPreference("C:/AI/B/character.json")',context),true);
- vm.runInContext('saveTroopPluginPreference("C:/AI/A/character.json",true)',context);
- assert.equal(vm.runInContext('loadTroopPluginPreference("C:/AI/A/character.json")',context),true);
+ vm.runInContext(source.slice(source.indexOf('function pluginPreferenceKey('),source.indexOf('function loadFromContent(')),context);
+ assert.equal(vm.runInContext('loadPluginPreference("troop",null)',context),true);
+ assert.equal(vm.runInContext('loadPluginPreference("troop","C:/AI/A/character.json")',context),true);
+ vm.runInContext('savePluginPreference("troop","C:/AI/A/character.json",false)',context);
+ assert.equal(vm.runInContext('loadPluginPreference("troop","c:/ai/a/character.json")',context),false);
+ assert.equal(vm.runInContext('loadPluginPreference("troop","C:/AI/B/character.json")',context),true);
+ vm.runInContext('savePluginPreference("troop","C:/AI/A/character.json",true)',context);
+ assert.equal(vm.runInContext('loadPluginPreference("troop","C:/AI/A/character.json")',context),true);
 });
 
 test('starting troops show as picture tiles with their count, game sprite or letter badge',async()=>{

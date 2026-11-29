@@ -32,6 +32,8 @@ running_units: Running units
 controls_whether_some_units_will_run_or_walk: Controls whether some units will run or walk.
 ai_troop_behaviour: AI Troop Behaviour
 include_aiv_troop_behaviour_overrides: Include AIV troop behaviour overrides
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Controls lord hunts, patrols, sieges and ally support
 population: Population
 available_population: Available population
 decrease_available_population_by_8: Decrease available population by 8

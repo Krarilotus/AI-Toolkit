@@ -35,6 +35,8 @@ running_units: Koşan birimler
 controls_whether_some_units_will_run_or_walk: Bazı birimlerin koşmasını veya yürümesini belirler.
 ai_troop_behaviour: Yapay zekâ birlik davranışları
 include_aiv_troop_behaviour_overrides: AIV birlik davranışı değişikliklerini dahil et
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Lord avını, devriyeleri, kuşatmaları ve müttefik desteğini yönetir
 population: Nüfus
 available_population: Kullanılabilir nüfus
 decrease_available_population_by_8: Kullanılabilir nüfusu 8 azalt

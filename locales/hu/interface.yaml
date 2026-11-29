@@ -32,6 +32,8 @@ running_units: Futó egységek
 controls_whether_some_units_will_run_or_walk: Meghatározza, hogy egyes egységek fussanak vagy sétáljanak.
 ai_troop_behaviour: MI-csapatviselkedés
 include_aiv_troop_behaviour_overrides: AIV-csapatviselkedési felülírások hozzáadása
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Irányítja a lordvadászatot, a járőröket, az ostromokat és a szövetségesek segítését
 population: Népesség
 available_population: Rendelkezésre álló népesség
 decrease_available_population_by_8: Elérhető népesség csökkentése 8 fővel

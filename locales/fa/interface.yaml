@@ -32,6 +32,8 @@ running_units: دویدن نیروها
 controls_whether_some_units_will_run_or_walk: تعیین می‌کند بعضی نیروها بدوند یا راه بروند.
 ai_troop_behaviour: رفتار نیروهای هوش مصنوعی
 include_aiv_troop_behaviour_overrides: گنجاندن تنظیمات سفارشی رفتار نیروهای AIV
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: شکار لرد، گشت‌ها، محاصره‌ها و کمک به متحدان را کنترل می‌کند
 population: جمعیت
 available_population: جمعیت در دسترس
 decrease_available_population_by_8: کاهش جمعیت در دسترس به اندازهٔ ۸

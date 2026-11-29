@@ -32,6 +32,8 @@ running_units: Бег отрядов
 controls_whether_some_units_will_run_or_walk: Определяет, будут ли некоторые отряды бежать или идти.
 ai_troop_behaviour: Поведение войск ИИ
 include_aiv_troop_behaviour_overrides: Включить настройки поведения войск AIV
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Управляет охотой на лорда, патрулями, осадами и помощью союзникам
 population: Население
 available_population: Доступное население
 decrease_available_population_by_8: Уменьшить доступное население на 8

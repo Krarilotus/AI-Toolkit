@@ -32,6 +32,8 @@ running_units: Course des unités
 controls_whether_some_units_will_run_or_walk: Définit si certaines unités courent ou marchent.
 ai_troop_behaviour: Comportement des troupes de l'IA
 include_aiv_troop_behaviour_overrides: Inclure les réglages du comportement des troupes AIV
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Gère la traque du seigneur, les patrouilles, les sièges et l'aide aux alliés
 population: Population
 available_population: Population disponible
 decrease_available_population_by_8: Réduire la population disponible de 8

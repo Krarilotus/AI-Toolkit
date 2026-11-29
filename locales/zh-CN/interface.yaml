@@ -32,6 +32,8 @@ running_units: 单位奔跑
 controls_whether_some_units_will_run_or_walk: 控制部分单位使用奔跑还是步行。
 ai_troop_behaviour: AI 部队行为
 include_aiv_troop_behaviour_overrides: 包含 AIV 部队行为覆盖设置
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: 控制追猎领主、巡逻、攻城和支援盟友
 population: 人口
 available_population: 可用人口
 decrease_available_population_by_8: 可用人口减少 8
