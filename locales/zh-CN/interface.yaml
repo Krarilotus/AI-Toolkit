@@ -32,6 +32,8 @@ running_units: 单位奔跑
 controls_whether_some_units_will_run_or_walk: 控制部分单位使用奔跑还是步行。
 ai_troop_behaviour: AI 部队行为
 include_aiv_troop_behaviour_overrides: 包含 AIV 部队行为覆盖设置
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: 控制追猎领主、巡逻、攻城和支援盟友
 population: 人口
 available_population: 可用人口
 decrease_available_population_by_8: 可用人口减少 8
@@ -227,6 +229,8 @@ save_png: 保存 PNG
 picture_size: "尺寸"
 full_resolution: "完整分辨率"
 floor_plan_100x100_1_px_per_tile: "平面图 100×100（每格 1 像素）"
+uniform_building_colours: "每座建筑一种颜色（平面图）"
+uniform_building_colours_hint: "每座建筑和前院使用接近原色的单一纯色，便于吸管和魔棒选择。同类建筑相差一个亮度级，颜色相同的类型相差 10 级。"
 merge_placements_by_item_type: 按元素类型合并放置项
 merge: 合并
 replace_selected_items: 替换所选元素

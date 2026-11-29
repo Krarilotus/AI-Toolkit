@@ -32,6 +32,8 @@ running_units: Бег отрядов
 controls_whether_some_units_will_run_or_walk: Определяет, будут ли некоторые отряды бежать или идти.
 ai_troop_behaviour: Поведение войск ИИ
 include_aiv_troop_behaviour_overrides: Включить настройки поведения войск AIV
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: Управляет охотой на лорда, патрулями, осадами и помощью союзникам
 population: Население
 available_population: Доступное население
 decrease_available_population_by_8: Уменьшить доступное население на 8
@@ -238,6 +240,8 @@ save_png: Сохранить PNG
 picture_size: "Размер"
 full_resolution: "Полное разрешение"
 floor_plan_100x100_1_px_per_tile: "План 100×100 (1 пикс. на клетку)"
+uniform_building_colours: "Один цвет на здание (план)"
+uniform_building_colours_hint: "Каждое здание и двор получают один сплошной цвет, близкий к исходному, для пипетки и волшебной палочки. Здания одного типа отличаются на один уровень яркости, типы с одинаковым цветом — на 10."
 merge_placements_by_item_type: Объединить размещения по типу
 merge: Объединить
 replace_selected_items: Заменить выделенные объекты

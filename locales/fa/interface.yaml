@@ -32,6 +32,8 @@ running_units: دویدن نیروها
 controls_whether_some_units_will_run_or_walk: تعیین می‌کند بعضی نیروها بدوند یا راه بروند.
 ai_troop_behaviour: رفتار نیروهای هوش مصنوعی
 include_aiv_troop_behaviour_overrides: گنجاندن تنظیمات سفارشی رفتار نیروهای AIV
+aic_tactics: AIC Tactics
+controls_lord_hunts_patrols_sieges_and_ally_support: شکار لرد، گشت‌ها، محاصره‌ها و کمک به متحدان را کنترل می‌کند
 population: جمعیت
 available_population: جمعیت در دسترس
 decrease_available_population_by_8: کاهش جمعیت در دسترس به اندازهٔ ۸
@@ -238,6 +240,8 @@ save_png: ذخیرهٔ PNG
 picture_size: "اندازه"
 full_resolution: "وضوح کامل"
 floor_plan_100x100_1_px_per_tile: "نقشهٔ کف ۱۰۰×۱۰۰ (۱ پیکسل برای هر خانه)"
+uniform_building_colours: "یک رنگ برای هر ساختمان (نقشهٔ کف)"
+uniform_building_colours_hint: "هر ساختمان و حیاط جلوی آن یک رنگ یکدست نزدیک به رنگ اصلی می‌گیرد تا با قطره‌چکان و عصای جادویی انتخاب شود. ساختمان‌های هم‌نوع یک درجهٔ روشنایی و انواع هم‌رنگ ۱۰ درجه با هم فرق دارند."
 merge_placements_by_item_type: ادغام موارد بر اساس نوع
 merge: ادغام
 replace_selected_items: جایگزینی موارد انتخاب‌شده
