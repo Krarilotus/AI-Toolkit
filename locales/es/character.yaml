@@ -61,3 +61,11 @@ save_blocked: 'No se ha guardado. Corrige primero estos campos:
 remove_tactics_fields: ¿Quitar también los {{number}} campos de AIC Tactics de este personaje? Aceptar los quita; Cancelar solo los oculta.
 problem_share_range: Con Roles ponderados, cada cuota de esta fuerza debe ser un número entero de 0 a 100.
 problem_group_capacity: Durante el ataque requiere en «{{field}}» un número entero de como máximo {{value}}.
+tactics_topics:
+  Recruitment: Reclutamiento
+  Raids: Incursiones
+  Attacks: Ataques y objetivos
+  Sieges: Asedios
+  Patrols: Patrullas
+  LordHunt: Caza del señor
+  Allies: Ayuda a aliados

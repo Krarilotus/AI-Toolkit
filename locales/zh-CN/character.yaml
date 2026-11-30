@@ -61,3 +61,11 @@ save_blocked: '未保存。请先修正以下字段：
 remove_tactics_fields: 是否同时从此角色中移除 {{number}} 个 AIC Tactics 字段？确定将移除；取消仅隐藏。
 problem_share_range: 使用按权重分配兵种职责时，此强度的每项比例须为 0 到 100 的整数。
 problem_group_capacity: 进攻期间要求“{{field}}”为不超过 {{value}} 的整数。
+tactics_topics:
+  Recruitment: 招募
+  Raids: 袭扰
+  Attacks: 进攻与目标
+  Sieges: 攻城
+  Patrols: 巡逻
+  LordHunt: 追猎领主
+  Allies: 支援盟友

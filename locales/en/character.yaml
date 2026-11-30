@@ -61,3 +61,11 @@ save_blocked: 'Not saved. Fix these fields first:
 remove_tactics_fields: Also remove the {{number}} AIC Tactics fields from this character? OK removes them; Cancel only hides them.
 problem_share_range: With Weighted roles, each share at this strength must be a whole number from 0 to 100.
 problem_group_capacity: During attack needs a whole number of at most {{value}} in “{{field}}”.
+tactics_topics:
+  Recruitment: Recruitment
+  Raids: Raids
+  Attacks: Attacks and targets
+  Sieges: Sieges
+  Patrols: Patrols
+  LordHunt: Lord hunt
+  Allies: Ally support

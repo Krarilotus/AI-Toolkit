@@ -61,3 +61,11 @@ save_blocked: 'Non enregistré. Corrigez d’abord ces champs :
 remove_tactics_fields: Retirer aussi les {{number}} champs AIC Tactics de ce personnage ? OK les retire ; Annuler les masque seulement.
 problem_share_range: Avec Rôles pondérés, chaque part à cette force doit être un nombre entier de 0 à 100.
 problem_group_capacity: Pendant l’attaque exige dans « {{field}} » un nombre entier d’au plus {{value}}.
+tactics_topics:
+  Recruitment: Recrutement
+  Raids: Raids
+  Attacks: Attaques et cibles
+  Sieges: Sièges
+  Patrols: Patrouilles
+  LordHunt: Traque du seigneur
+  Allies: Aide aux alliés

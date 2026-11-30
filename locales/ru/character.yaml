@@ -61,3 +61,11 @@ save_blocked: 'Не сохранено. Сначала исправьте эти
 remove_tactics_fields: Удалить из персонажа и {{number}} полей AIC Tactics? «ОК» удаляет их, «Отмена» только скрывает.
 problem_share_range: С ролями с весами каждая доля при этой силе должна быть целым числом от 0 до 100.
 problem_group_capacity: «Во время атаки» требует в «{{field}}» целое число не больше {{value}}.
+tactics_topics:
+  Recruitment: Набор войск
+  Raids: Набеги
+  Attacks: Атаки и цели
+  Sieges: Осады
+  Patrols: Патрули
+  LordHunt: Охота на лорда
+  Allies: Помощь союзникам

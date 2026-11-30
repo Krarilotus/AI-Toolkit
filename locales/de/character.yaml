@@ -61,3 +61,11 @@ save_blocked: 'Nicht gespeichert. Zuerst diese Felder korrigieren:
 remove_tactics_fields: Auch die {{number}} AIC-Tactics-Felder aus diesem Charakter entfernen? OK entfernt sie; Abbrechen blendet sie nur aus.
 problem_share_range: Mit Gewichteten Rollen muss jeder Anteil bei dieser Stärke eine ganze Zahl von 0 bis 100 sein.
 problem_group_capacity: Während des Angriffs braucht in „{{field}}“ eine ganze Zahl von höchstens {{value}}.
+tactics_topics:
+  Recruitment: Rekrutierung
+  Raids: Überfälle
+  Attacks: Angriffe und Ziele
+  Sieges: Belagerungen
+  Patrols: Patrouillen
+  LordHunt: Lordjagd
+  Allies: Hilfe für Verbündete

@@ -61,3 +61,11 @@ save_blocked: 'Kaydedilmedi. Önce şu alanları düzeltin:
 remove_tactics_fields: Bu karakterden {{number}} AIC Tactics alanı da kaldırılsın mı? Tamam kaldırır; İptal yalnızca gizler.
 problem_share_range: Ağırlıklı rollerde bu güçteki her pay 0 ile 100 arasında bir tam sayı olmalı.
 problem_group_capacity: Saldırı sırasında, “{{field}}” alanında en fazla {{value}} olan bir tam sayı gerekir.
+tactics_topics:
+  Recruitment: Asker toplama
+  Raids: Akınlar
+  Attacks: Saldırılar ve hedefler
+  Sieges: Kuşatmalar
+  Patrols: Devriyeler
+  LordHunt: Lord avı
+  Allies: Müttefik desteği

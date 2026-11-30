@@ -61,3 +61,11 @@ save_blocked: 'ذخیره نشد. نخست این فیلدها را درست ک�
 remove_tactics_fields: '{{number}} فیلد AIC Tactics هم از این شخصیت حذف شوند؟ تأیید آن‌ها را حذف می‌کند؛ لغو فقط پنهانشان می‌کند.'
 problem_share_range: با نقش‌های وزن‌دار، هر سهم این حالت قدرت باید عددی صحیح از ۰ تا ۱۰۰ باشد.
 problem_group_capacity: حین حمله در «{{field}}» عددی صحیح و حداکثر {{value}} لازم دارد.
+tactics_topics:
+  Recruitment: سربازگیری
+  Raids: یورش‌ها
+  Attacks: حمله‌ها و هدف‌ها
+  Sieges: محاصره‌ها
+  Patrols: گشت‌ها
+  LordHunt: شکار لرد
+  Allies: کمک به متحدان

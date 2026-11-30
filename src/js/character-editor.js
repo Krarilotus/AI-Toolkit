@@ -509,9 +509,13 @@ function buildForm(obj, container) {
   const troopFields = flat.filter(field => field.key.startsWith('AIVTroops_'));
   const troopOrder = key => key === 'AIVTroops_InitialRole' ? 0 : key === 'AIVTroops_Movement' ? 1 : key.startsWith('AIVTroops_InitialRole_') ? 2 : 3;
   troopFields.sort((a, b) => troopOrder(a.key) - troopOrder(b.key));
-  let troopIndex = 0, lastTroopGroup = '';
+  let troopIndex = 0, lastGroup = '';
   // Only change presentation order; keep serialized keys and values untouched.
   for (let i = 0; i < flat.length; i++) if (flat[i].key.startsWith('AIVTroops_')) flat[i] = troopFields[troopIndex++];
+  // AIC Tactics fields with a topic close the form in one section, by topic.
+  const topicOrder = field => tacticsTopics.indexOf(tacticsTopic(field));
+  const fields = [...flat.filter(field => !tacticsTopic(field)),
+    ...flat.filter(tacticsTopic).sort((a, b) => topicOrder(a) - topicOrder(b))];
 
   let currentSection = null;
 
@@ -530,14 +534,15 @@ function buildForm(obj, container) {
     return sec;
   }
 
-  flat.forEach(({ key, value, parent, path }) => {
+  fields.forEach(({ key, value, parent, path }) => {
 
     if (!toggleOx.checked && path.includes("AIOx")) return;
     if (!toggleRun.checked && path.includes("RunningUnits")) return;
     if (!document.getElementById("toggleTroops").checked && path.includes("AIVTroops_")) return;
     if (!document.getElementById("toggleTactics").checked && path.startsWith("aic.") && isAicTacticsField(key)) return;
 
-    const sectionName = Object.keys(activeSections || {}).find(s =>
+    const topic = tacticsTopic({ key, path });
+    const sectionName = topic ? "AIC Tactics" : Object.keys(activeSections || {}).find(s =>
     activeSections[s].includes(path)
     );
 
@@ -556,13 +561,13 @@ function buildForm(obj, container) {
     }
 
     if (currentSection) {
-      const troopGroup = key.startsWith('AIVTroops_InitialRole_') ? trCharacter("character:initial_roles")
-        : key.startsWith('AIVTroops_Movement_') ? trCharacter('character:movement') : '';
-      if (troopGroup && troopGroup !== lastTroopGroup) {
+      const group = key.startsWith('AIVTroops_InitialRole_') ? 'character:initial_roles'
+        : key.startsWith('AIVTroops_Movement_') ? 'character:movement' : topic ? `character:tactics_topics.${topic}` : '';
+      if (group && group !== lastGroup) {
         const heading = document.createElement('h3');
-        heading.className = 'characterFieldGroup'; heading.textContent = troopGroup;
-        heading.dataset.i18n = key.startsWith('AIVTroops_InitialRole_') ? 'character:initial_roles' : 'character:movement';
-        currentSection.fields.appendChild(heading); lastTroopGroup = troopGroup;
+        heading.className = 'characterFieldGroup'; heading.textContent = trCharacter(group);
+        heading.dataset.i18n = group;
+        currentSection.fields.appendChild(heading); lastGroup = group;
       }
       if (field.classList.contains("characterUnitTile")) {
         currentSection.fields.classList.add("characterUnitTiles");
@@ -1085,6 +1090,10 @@ function validRaidFocus(value) {
 // `shownWhen(record)` tells whether the reader uses the field in the record
 // holding it. An unused field is shown only while the file holds a value, and
 // a change that turns it off removes its value.
+// `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
+// the AIC Tactics section under that topic. AIC Tactics fields without one
+// change how their stock field is read and stay beside it.
+const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
@@ -1099,7 +1108,7 @@ const optionalCharacterFields = {
   RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitConditions: {
-    after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [], ...weightedRoles,
+    topic: "Recruitment", after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [], ...weightedRoles,
     item: {
       max: 8, entry: "character:condition_entry", hint: "character:no_conditions",
       initial: { When: {}, Defense: 25, Raid: 25, Attack: 25, Sortie: 25 },
@@ -1113,36 +1122,36 @@ const optionalCharacterFields = {
     }
   },
   DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
-  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
-  RaidTargetPolicy: { after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
-  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
-  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256, absent: 4, ...raidRule },
+  RecruitInitialDefenseMonths: { topic: "Recruitment", after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
+  RaidTargetPolicy: { topic: "Raids", after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
+  RaidGroupCount: { topic: "Raids", after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
+  RaidMinGroupSize: { topic: "Raids", after: "RaidUnitsBase", min: 1, max: 256, absent: 4, ...raidRule },
   // `rest` shows what the percentages leave to any building.
   RaidFocus: {
-    after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
+    topic: "Raids", after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
     shownWhen: aic => !["Native", "NearestReachable"].includes(raidPolicy(aic)),
     record: "character:percentages", initial: Object.fromEntries(raidFocusCategories.map(key => [key, 0])), rest: "RaidFocus_Rest",
     parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
   },
-  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
-  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
-  SafeSiegePlacement: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  ActualSiegeResourcePayment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  CoordinatedSiegeHarassment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  SiegeHarassMinEngines: { after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
+  RaidRiskTolerance: { topic: "Raids", after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
+  RaidEnemyScope: { topic: "Raids", after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
+  SafeSiegePlacement: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  ActualSiegeResourcePayment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  CoordinatedSiegeHarassment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64, vanilla: 0, ...tacticsSetting },
-  AICTactics_SiegeTowerCrew: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_PatrolOrders: { after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolFormation: { after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolSpacing: { after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
-  AICTactics_PatrolExtraGroups: { after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
-  AICTactics_PatrolMinSize: { after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
-  AICTactics_PatrolRadius: { after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
-  AICTactics_SiegeScreen: { after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_SiegeScreenForward: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
-  AICTactics_SiegeScreenExtraGroups: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
-  AttackPreparation: { after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
+  AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_PatrolOrders: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolFormation: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolSpacing: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
+  AICTactics_PatrolExtraGroups: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
+  AICTactics_PatrolRadius: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
+  AICTactics_SiegeScreen: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
+  AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AttackPreparation: { topic: "Attacks", after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
   AttackTargetPolicy: {
     after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...targetChoices.slice(1)], vanilla: "Inherit",
     validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },
@@ -1158,27 +1167,27 @@ const optionalCharacterFields = {
     after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default",
     shownWhen: aic => !commitmentInTargetPolicy(aic)
   },
-  AttackActivation: { after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
+  AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
   ProvocationRules: {
-    after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
+    topic: "Attacks", after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
     initial: provocationDefaults, parts: provocationParts(false),
     shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
   },
-  AICTactics_LordHuntRetarget: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_LordHuntSiege: { after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
-  AICTactics_LordHuntSwitchPercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
-  AICTactics_LordHuntShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
-  AICTactics_LordHuntSplitShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
-  AICTactics_AllyRelief: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoods: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoldKeep: { after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
-  AICTactics_AllyRecruitGoldBuffer: { after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
-  AICTactics_AllyGoldSharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
-  AICTactics_AllyMonthlyGivePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
-  AICTactics_AllyArmySharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
-  AICTactics_AllyReliefGates: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefKeep: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefMinMonths: { after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
+  AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
+  AICTactics_LordHuntSwitchPercent: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
+  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
+  AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
+  AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
+  AICTactics_AllyRecruitGoldBuffer: { topic: "Allies", after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
+  AICTactics_AllyGoldSharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
+  AICTactics_AllyMonthlyGivePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
+  AICTactics_AllyArmySharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
+  AICTactics_AllyReliefGates: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefKeep: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefMinMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
   AIOxTethers_DisableInitialOxTether: { after: "TargetChoice", values: [0, 1], labels: ["False", "True"] },
   AIOxTethers_Logic: { after: "TargetChoice", values: [0, 1], labels: ["Native", "Dynamic"] },
   AIOxTethers_MaxOxTethers: { after: "TargetChoice", min: 0, max: Number.MAX_SAFE_INTEGER },
@@ -1200,6 +1209,7 @@ const aicTacticsFields = new Set(["RecruitPolicy", "RecruitProbSortieDefault", "
   "SafeSiegePlacement", "ActualSiegeResourcePayment", "CoordinatedSiegeHarassment", "SiegeHarassMinEngines",
   "LargerSiegeForces", "SiegeForceMax"]);
 const isAicTacticsField = key => key.startsWith("AICTactics_") || aicTacticsFields.has(key);
+const tacticsTopic = ({ key, path }) => isOptionalCharacterPath(path, key) ? optionalCharacterFields[key].topic : undefined;
 
 function isOptionalCharacterPath(path, key) {
   if (key === "Tunneler") return /^startTroops\.(normal|crusader|deathmatch)\.Tunneler$/.test(path);
