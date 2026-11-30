@@ -683,6 +683,18 @@
     </div>
   </div>
 </dialog>
+<dialog id="characterPickDialog" class="ucpCreateDialog castleMapDialog" aria-labelledby="characterPickTitle">
+  <div class="castleMapBody">
+    <div class="ucpCreateHeading"><h2 id="characterPickTitle" data-i18n="interface:choose_a_character">Choose a character</h2></div>
+    <input id="characterPickFilter" type="search" placeholder="Filter by name" autocomplete="off" spellcheck="false" data-i18n-attrs="placeholder=interface:filter_by_name;aria-label=interface:filter_by_name">
+    <div id="characterPickList" class="castleMapList"></div>
+    <div class="ucpCreateActions castleShortcutActions">
+      <button id="characterPickBrowse" type="button" data-i18n="interface:browse">Browse…</button>
+      <span class="castleShortcutActionSpacer"></span>
+      <button id="characterPickCancel" type="button" data-i18n="interface:cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
 
 
 <script src="js/app-shell.js"></script>

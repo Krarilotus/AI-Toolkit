@@ -28,6 +28,9 @@ save_as: Save as
 compare_view: Compare view
 show_up_to_three_characters_side_by_side: Show up to three characters side by side
 add_character: Add character
+choose_a_character: Choose a character
+browse: Browse…
+already_open: Already open
 plugins: Plugins
 ai_ox_tethers: AI ox tethers
 controls_the_amount_of_ox_tethers_built: Controls the amount of ox tethers built
