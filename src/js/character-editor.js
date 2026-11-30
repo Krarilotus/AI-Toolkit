@@ -1298,8 +1298,11 @@ function createOptionalCharacterInput(key, value, parent) {
   if (field.values || (compound && !raw)) {
     const record = Symbol("record");
     const draftValue = compound && pending !== null && typeof pending === "object" ? pending : value;
-    const selected = compound && draftValue !== null && typeof draftValue === "object" ? record : value ?? undefined;
-    input = createChoiceSelect(field, [undefined, ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
+    // Without a module setting an absent value is the game's value, so that choice stands for both.
+    const vanillaChoice = inherit === "common:state.vanilla" && (field.values || []).some(choice => Object.is(choice, field.vanilla));
+    const selected = compound && draftValue !== null && typeof draftValue === "object" ? record
+      : value ?? (vanillaChoice ? field.vanilla : undefined);
+    input = createChoiceSelect(field, [...(vanillaChoice ? [] : [undefined]), ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
     // The sub-values of an object or list value, below the dropdown.
     const showSubvalues = draft => {
       const next = draft === null ? document.createElement("div") : subvalueBody(field, draft, () => commit(copyValue(draft)));
@@ -1318,7 +1321,7 @@ function createOptionalCharacterInput(key, value, parent) {
       shownChoice = choice;
       const draft = choice === record ? copyValue(field.initial) : null;
       if (compound) showSubvalues(draft);
-      commit(draft === null ? choice : copyValue(draft));
+      commit(draft !== null ? copyValue(draft) : vanillaChoice && Object.is(choice, field.vanilla) ? undefined : choice);
     };
   } else {
     input = document.createElement(raw ? "textarea" : "input");

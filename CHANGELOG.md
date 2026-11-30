@@ -7,6 +7,8 @@
 - In-app update: the installer waits until the closing editor has exited.
   Before, a slow exit refused the update with "access denied" and restarted
   the old version.
+- Character editor: a dropdown without a module setting lists the game's
+  value once. Choosing it leaves the field out of the file.
 
 ## 0.12.0 - 2026-11-30
 
