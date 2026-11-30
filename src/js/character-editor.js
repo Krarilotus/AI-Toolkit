@@ -187,7 +187,7 @@ function columnLabel(path) {
 // Ends the Library project link unless a compare column shows its character.
 function detachProjectUnlessShown() {
   const projectPath = window.ucpLibrary?.getState?.().loadedProject?.characterPath;
-  if (projectPath && compareDocuments?.some(entry => documentPath(entry)
+  if (projectPath && (compareDocuments || [activeDocument]).some(entry => documentPath(entry)
     && normalizedPath(documentPath(entry)) === normalizedPath(projectPath))) return;
   window.ucpLibrary?.detachCastleProject?.();
 }
@@ -818,6 +818,7 @@ async function setCompareView(enabled) {
     const others = compareDocuments.filter(entry => entry !== activeDocument);
     if (await confirmCompareColumns(others, trCharacter("character:leaving_the_compare_view"))) {
       compareDocuments = null;
+      detachProjectUnlessShown();
     }
   }
   document.getElementById("characterCompareToggle").checked = Boolean(compareDocuments);
@@ -842,6 +843,7 @@ async function removeCompareColumn(index) {
   if (!await window.unsavedChanges.confirmEditor("character", trCharacter("character:removing_this_column"))) return;
   compareDocuments.splice(index, 1);
   useDocument(compareDocuments[Math.min(index, compareDocuments.length - 1)]);
+  detachProjectUnlessShown();
   showActiveCharacter();
   render();
   updateFilePathDisplay();
@@ -958,11 +960,15 @@ async function newCharacterFile() {
     if (!added) return false;
     projectPath = added.path;
   }
-  activeTemplate = template;
-  activeGroupBreaks = groupBreaks;
-  activeSections = sections;
+  // Compare columns share one section layout, so a new column takes the current template.
+  if (!compareDocuments) {
+    activeTemplate = template;
+    activeGroupBreaks = groupBreaks;
+    activeSections = sections;
+    setActiveTemplateButton('standard');
+  }
   replaceActiveDocument();
-  data = JSON.parse(JSON.stringify(template));
+  data = applyTemplateOrder(activeTemplate, JSON.parse(JSON.stringify(template)));
   hasCharacterDocument = true;
   rejectedDrafts.clear();
   currentFilePath = projectPath;
@@ -972,7 +978,6 @@ async function newCharacterFile() {
   document.getElementById('search').value = '';
   pluginSwitches = pluginsOn();
   showActiveCharacter();
-  setActiveTemplateButton('standard');
   if (disposition !== 'project') detachProjectUnlessShown();
   render();
   markCharacterSaved();

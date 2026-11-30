@@ -54,8 +54,8 @@ new_castle_message: |-
 replace_character_message: |-
   为 {{name}} 使用此角色？
   “添加到 AI”会永久替换该 AI 现有的 character.json。
-  “单独编辑”会退出 AI 项目，并保留项目现有的角色文件。
+  “单独编辑”会保留该 AI 现有的角色文件不变。
 new_character_message: |-
   为 {{name}} 创建新角色？
   “添加到 AI”会永久替换该 AI 现有的 character.json。
-  “单独编辑”会退出 AI 项目，并保留项目现有的角色文件。
+  “单独编辑”会保留该 AI 现有的角色文件不变。

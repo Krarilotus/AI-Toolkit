@@ -54,8 +54,8 @@ new_castle_message: |-
 replace_character_message: |-
   Diesen Charakter für {{name}} verwenden?
   „Zur KI hinzufügen“ ersetzt die bisherige character.json der KI dauerhaft.
-  „Separat bearbeiten“ verlässt das KI-Projekt und behält dessen bisherige Charakterdatei bei.
+  „Separat bearbeiten“ lässt die bisherige Charakterdatei der KI unverändert.
 new_character_message: |-
   Einen neuen Charakter für {{name}} erstellen?
   „Zur KI hinzufügen“ ersetzt die bisherige character.json der KI dauerhaft.
-  „Separat bearbeiten“ verlässt das KI-Projekt und behält dessen bisherige Charakterdatei bei.
+  „Separat bearbeiten“ lässt die bisherige Charakterdatei der KI unverändert.

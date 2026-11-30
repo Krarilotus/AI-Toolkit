@@ -29,11 +29,11 @@ new_castle_message: |-
 replace_character_message: |-
   Use this Character for {{name}}?
   Add to AI permanently replaces the AI's current character.json.
-  Edit separately leaves the AI project and keeps its current Character file.
+  Edit separately keeps the AI's current Character file unchanged.
 new_character_message: |-
   Create a new Character for {{name}}?
   Add to AI permanently replaces the AI's current character.json.
-  Edit separately leaves the AI project and keeps its current Character file.
+  Edit separately keeps the AI's current Character file unchanged.
 new_window: Add window
 new: New
 open_new_window: Open in new window
