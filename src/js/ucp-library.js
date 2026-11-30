@@ -564,7 +564,11 @@
       els.choose.focus();
       return false;
     }
-    if (!await window.unsavedChanges?.confirmAll(tr("library:opening_this_ai_project"))) return false;
+    // The character opens into the column that was active when asked.
+    const action = tr("library:opening_this_ai_project");
+    const target = await window.characterEditor.confirmLoad(action);
+    if (!target || !await window.unsavedChanges.confirmEditor('castle', action)
+      || !await window.unsavedChanges.confirmEditor('content', action)) return false;
     setBusy(true);
     setStatus(() => tr('feedback:opening', {name:ai.name}));
     try {
@@ -576,13 +580,10 @@
         castleFile: castle?.fileName || null
       });
       if (options.shouldAbort?.()) return false;
-      if (project.character && window.characterEditor.openInOtherColumn(project.character.path)) return false;
       // Vanilla lords have editable castles but no character or dialogue files.
-      if (project.character) {
-        window.characterEditor.loadFromContent(project.character.content, project.character.path, {
-          projectManaged: true
-        });
-      }
+      if (project.character && !window.characterEditor.loadFromContent(project.character.content, project.character.path, {
+        projectManaged: true, target
+      })) return false;
       if (project.castle) {
         window.castleEditor.loadDocument(project.castle.document, project.castle.path, {
           projectManaged: true,
