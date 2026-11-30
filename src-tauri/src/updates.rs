@@ -817,24 +817,30 @@ pub(crate) fn acquire_closed_executable(exe: &Path, backup: &Path) -> Result<()>
     // actual installed filename, which can differ between NSIS and portable ZIP.
     // Stage/userData and the installed application can live on different drives;
     // acquire the image by renaming beside it, then copy into the rollback stage.
+    // Windows renames a running executable but refuses to delete it, so the
+    // editor has exited only once the renamed image can be deleted.
     let local_backup = exe.with_file_name(format!(".toolkit-previous-{}.exe", std::process::id()));
     if local_backup.exists() {
         return Err(crate::error::Error::new("staged_update_changed"));
     }
     for _ in 0..120 {
         if fs::rename(exe, &local_backup).is_ok() {
-            let copied =
-                fs::copy(&local_backup, backup).and_then(|_| fs::remove_file(&local_backup));
+            let copied = fs::copy(&local_backup, backup);
+            if copied.is_ok() && fs::remove_file(&local_backup).is_ok() {
+                return Ok(());
+            }
+            if let Err(restore_error) = fs::rename(&local_backup, exe) {
+                let reason = copied
+                    .err()
+                    .map_or("executable still running".into(), |e| e.to_string());
+                return Err(crate::error::Error::diagnostic(format!(
+                    "{reason}; executable restoration: {restore_error}; backup: {}",
+                    local_backup.display()
+                )));
+            }
             if let Err(error) = copied {
-                if let Err(restore_error) = fs::rename(&local_backup, exe) {
-                    return Err(crate::error::Error::diagnostic(format!(
-                        "{error}; executable restoration: {restore_error}; backup: {}",
-                        local_backup.display()
-                    )));
-                }
                 return Err(crate::error::Error::diagnostic(error));
             }
-            return Ok(());
         }
         std::thread::sleep(Duration::from_millis(500));
     }
