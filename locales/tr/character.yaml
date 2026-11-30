@@ -9,6 +9,8 @@ unknown_parameters_found: |+
 
 opening_another_character_file: başka karakter dosyası açma
 creating_a_new_character: yeni karakter oluşturma
+removing_this_column: bu sütunu kaldırma
+leaving_the_compare_view: karşılaştırma görünümünden çıkma
 new_character_added_to_the_loaded_ai: Yüklü yapay zekâya yeni karakter eklendi
 new_character: Yeni karakter
 saving: Kaydediliyor…

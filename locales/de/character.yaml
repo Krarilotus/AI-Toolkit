@@ -9,6 +9,8 @@ unknown_parameters_found: |+
 
 opening_another_character_file: Öffnen einer anderen Charakterdatei
 creating_a_new_character: Erstellen eines neuen Charakters
+removing_this_column: Entfernen dieser Spalte
+leaving_the_compare_view: Verlassen der Vergleichsansicht
 new_character_added_to_the_loaded_ai: Neuer Charakter zur geladenen KI hinzugefügt
 new_character: Neuer Charakter
 saving: Wird gespeichert…

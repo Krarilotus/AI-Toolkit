@@ -28,7 +28,7 @@ let activeSections;
 let pendingLoad = null;
 // Optional fields whose shown edit is invalid and therefore not in `data`:
 // field → the edit as shown, so a rebuilt form shows it again.
-const rejectedDrafts = new Map();
+let rejectedDrafts = new Map();
 // A text field typed into since its last commit.
 let uncommittedInput = null;
 
@@ -90,7 +90,7 @@ function standardTemplate() {
 
   setActiveTemplateButton("standard");
 
-  data = applyTemplateOrder(activeTemplate, data);
+  eachDocument(() => { data = applyTemplateOrder(activeTemplate, data); });
   render();
   updateFilePathDisplay();
 }
@@ -102,7 +102,7 @@ function orderedTemplate() {
 
   setActiveTemplateButton("ordered");
 
-  data = applyTemplateOrder(activeTemplate, data);
+  eachDocument(() => { data = applyTemplateOrder(activeTemplate, data); });
   render();
   updateFilePathDisplay();
 }
@@ -140,6 +140,39 @@ document.getElementById("search").oninput = (e)=>{
 let currentFilePath = null;
 let AIName = "";
 let savedCharacterSnapshot = null;
+
+// Compare view: up to three characters side by side, `null` when off. The
+// variables above hold the active character; each entry keeps one
+// character's state while another is active.
+const MAX_COMPARE_COLUMNS = 3;
+let compareDocuments = null;
+let activeDocument = null;
+
+function characterState() {
+  return { data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts };
+}
+
+function useDocument(entry) {
+  if (activeDocument) Object.assign(activeDocument, characterState());
+  ({ data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts } = entry);
+  activeDocument = entry;
+}
+
+// Runs `apply(index)` with each shown character active in turn.
+function eachDocument(apply) {
+  if (!compareDocuments) return void apply(0);
+  const active = activeDocument;
+  compareDocuments.forEach((entry, index) => {
+    useDocument(entry);
+    apply(index);
+  });
+  useDocument(active);
+}
+
+function showCharacterName() {
+  window.toolkitI18n.bindText(document.getElementById("aiName"), () =>
+    AIName || trCharacter("interface:no_character_loaded"));
+}
 
 function showHelp(content) {
   const overlay = document.createElement("div");
@@ -513,9 +546,10 @@ function buildForm(obj, container) {
       currentSection.dataset.name = sectionName;
     }
 
-    const field = currentSection && path.startsWith("startTroops.")
+    const field = currentSection && path.startsWith("startTroops.") && !compareDocuments
       ? createUnitTile(key, value, parent) : createField(key, value, parent);
     if (!field) return;
+    field.dataset.path = path;
 
     if (activeGroupBreaks.includes(key)) {
       field.classList.add("sectionDivider");
@@ -543,9 +577,12 @@ function buildForm(obj, container) {
 function render(){
   const c = document.getElementById("form");
   c.innerHTML = "";
-  buildForm(data, c);
+  c.classList.toggle("characterCompare", Boolean(compareDocuments));
+  if (compareDocuments) buildCompareForm(c);
+  else buildForm(data, c);
   window.toolkitI18n.applyTextDirection(c);
   updateHeaderInfo();
+  updateCompareView();
 }
 
 // Rebuilds the form with the same sections open, scroll position and focus.
@@ -553,11 +590,210 @@ function renderInPlace() {
   const form = document.getElementById("form");
   const open = new Set([...form.querySelectorAll("details[open]")].map(section => section.dataset.name));
   const focused = document.activeElement?.dataset?.optionalCharacterField;
+  const column = document.activeElement?.closest?.("[data-column]")?.dataset.column;
   const scroll = form.scrollTop;
+  const scrollLeft = form.scrollLeft;
   render();
   form.querySelectorAll("details").forEach(section => { if (open.has(section.dataset.name)) section.open = true; });
   form.scrollTop = scroll;
-  if (focused) form.querySelector(`[data-optional-character-field="${focused}"]`)?.focus({ preventScroll: true });
+  form.scrollLeft = scrollLeft;
+  const cell = column === undefined ? "" : `[data-column="${column}"] > `;
+  if (focused) form.querySelector(`${cell}[data-optional-character-field="${focused}"]`)?.focus({ preventScroll: true });
+}
+
+// The keys of all lists in one order that keeps the order of each list.
+function mergedOrder(lists) {
+  const order = [];
+  for (const list of lists) {
+    let at = 0;
+    for (const key of list) {
+      const found = order.indexOf(key);
+      if (found === -1) order.splice(at++, 0, key);
+      else at = Math.max(at, found + 1);
+    }
+  }
+  return order;
+}
+
+// Each character's form is built as in the normal view, then its rows are
+// laid side by side: a field's label once, then one cell per character.
+function buildCompareForm(container) {
+  const columns = [];
+  eachDocument(() => {
+    const built = document.createElement("div");
+    buildForm(data, built);
+    columns.push(new Map([...built.querySelectorAll(":scope > .field, .characterFieldGrid > *")].map(row =>
+      [`${row.closest("details")?.dataset.name ?? ""}|${row.dataset.path ?? row.dataset.i18n}`, row])));
+  });
+  container.style.setProperty("--compare-columns", columns.length);
+  container.classList.toggle("characterCompareSlot", columns.length < MAX_COMPARE_COLUMNS);
+  container.appendChild(compareHeader());
+  let section = null;
+  for (const key of mergedOrder(columns.map(rows => [...rows.keys()]))) {
+    const cells = columns.map(rows => rows.get(key));
+    const first = cells.find(Boolean);
+    const name = key.slice(0, key.indexOf("|"));
+    if (name && section?.dataset.name !== name) {
+      section = document.createElement("details");
+      section.open = !!searchQuery;
+      section.dataset.name = name;
+      section.appendChild(sectionHeading(name));
+      container.appendChild(section);
+    }
+    const target = name ? section : container;
+    if (!first.classList.contains("field")) {
+      target.appendChild(first);
+      continue;
+    }
+    const row = document.createElement("div");
+    row.className = "characterCompareRow";
+    row.classList.toggle("sectionDivider", first.classList.contains("sectionDivider"));
+    row.dataset.path = first.dataset.path;
+    row.appendChild(first.firstElementChild);
+    cells.forEach((cell, index) => {
+      if (cell && cell !== first) cell.firstElementChild.remove();
+      cell ||= Object.assign(document.createElement("div"), { className: "characterCompareAbsent" });
+      cell.classList.remove("sectionDivider");
+      cell.dataset.column = index;
+      row.appendChild(cell);
+    });
+    target.appendChild(row);
+  }
+}
+
+function compareButton(key, onclick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = trCharacter(key);
+  button.dataset.i18n = key;
+  button.onclick = onclick;
+  return button;
+}
+
+// One heading per character: the active-column choice, its folder and its
+// own open, save and remove buttons.
+function compareHeader() {
+  const header = document.createElement("div");
+  header.className = "characterCompareRow characterCompareHeader";
+  header.appendChild(document.createElement("span"));
+  compareDocuments.forEach((entry, index) => {
+    const column = document.createElement("div");
+    column.className = "characterCompareColumn";
+    column.dataset.column = index;
+    column.setAttribute("role", "group");
+    column.setAttribute("aria-labelledby", `characterCompareName${index}`);
+    const choice = document.createElement("label");
+    const active = document.createElement("input");
+    active.type = "radio";
+    active.name = "characterCompareActive";
+    const name = document.createElement("strong");
+    name.className = "characterCompareName";
+    name.id = `characterCompareName${index}`;
+    choice.append(active, name);
+    const actions = document.createElement("span");
+    const remove = compareButton("common:actions.remove", () => removeCompareColumn(index));
+    remove.disabled = compareDocuments.length === 1;
+    actions.append(
+      compareButton("common:actions.open", () => { activateCompareColumn(index); loadFile(); }),
+      compareButton("common:actions.save", () => { activateCompareColumn(index); quickSaveFile(); }),
+      remove);
+    column.append(choice, actions);
+    header.appendChild(column);
+  });
+  if (compareDocuments.length < MAX_COMPARE_COLUMNS) {
+    const add = compareButton("interface:add_character", addCompareColumn);
+    add.className = "characterCompareAdd";
+    header.appendChild(add);
+  }
+  return header;
+}
+
+// Headings show each character's folders and unsaved state; a cell is
+// marked when no other column holds its value.
+function updateCompareView() {
+  if (!compareDocuments) return;
+  const form = document.getElementById("form");
+  const active = compareDocuments.indexOf(activeDocument);
+  form.dataset.activeColumn = active;
+  const characters = [];
+  eachDocument(index => {
+    characters.push(data);
+    const column = form.querySelector(`.characterCompareColumn[data-column="${index}"]`);
+    if (!column) return;
+    const folders = String(currentFilePath || "").split(/[\\/]/).slice(-3, -1).join("/");
+    const dirty = isCharacterDirty() ? " *" : "";
+    window.toolkitI18n.bindText(column.querySelector(".characterCompareName"), () =>
+      (folders || trCharacter("interface:no_character_loaded")) + dirty);
+    column.title = currentFilePath || "";
+    column.classList.toggle("active", index === active);
+    column.querySelector("input").checked = index === active;
+  });
+  for (const row of form.querySelectorAll(".characterCompareRow[data-path]")) {
+    const keys = row.dataset.path.split(".");
+    const values = characters.map(character => JSON.stringify(keys.reduce((owner, key) => owner?.[key], character)));
+    for (const cell of row.querySelectorAll(":scope > [data-column]")) {
+      const own = values[cell.dataset.column];
+      cell.classList.toggle("characterCompareDiffers", values.length > 1 && values.filter(value => value === own).length === 1);
+    }
+  }
+}
+
+function activateCompareColumn(index) {
+  const entry = compareDocuments?.[index];
+  if (!entry || entry === activeDocument) return;
+  useDocument(entry);
+  showCharacterName();
+  updateHeaderInfo();
+  updateFilePathDisplay();
+  updateCompareView();
+}
+
+// Asks about each given column with unsaved changes, showing it first.
+async function confirmCompareColumns(entries, action) {
+  const active = activeDocument;
+  for (const entry of entries) {
+    activateCompareColumn(compareDocuments.indexOf(entry));
+    if (!await window.unsavedChanges.confirmEditor("character", action)) return false;
+  }
+  activateCompareColumn(compareDocuments.indexOf(active));
+  return true;
+}
+
+async function setCompareView(enabled) {
+  if (enabled && !compareDocuments) {
+    activeDocument = characterState();
+    compareDocuments = [activeDocument];
+  } else if (!enabled && compareDocuments) {
+    const others = compareDocuments.filter(entry => entry !== activeDocument);
+    if (await confirmCompareColumns(others, trCharacter("character:leaving_the_compare_view"))) {
+      compareDocuments = null;
+      activeDocument = null;
+    }
+  }
+  document.getElementById("characterCompareToggle").checked = Boolean(compareDocuments);
+  render();
+  updateFilePathDisplay();
+}
+
+async function addCompareColumn() {
+  const previous = activeDocument;
+  const entry = { data: JSON.parse(JSON.stringify(template)), currentFilePath: null, AIName: "",
+    savedCharacterSnapshot: null, rejectedDrafts: new Map() };
+  compareDocuments.push(entry);
+  useDocument(entry);
+  if (await loadFile()) return;
+  compareDocuments.splice(compareDocuments.indexOf(entry), 1);
+  useDocument(previous);
+}
+
+async function removeCompareColumn(index) {
+  activateCompareColumn(index);
+  if (!await window.unsavedChanges.confirmEditor("character", trCharacter("character:removing_this_column"))) return;
+  compareDocuments.splice(index, 1);
+  useDocument(compareDocuments[Math.min(index, compareDocuments.length - 1)]);
+  showCharacterName();
+  render();
+  updateFilePathDisplay();
 }
 
 function expandAll() {
@@ -595,10 +831,17 @@ function loadFromContent(content, path, options = {}) {
   data = JSON.parse(content);
   hasCharacterDocument = true;
   rejectedDrafts.clear();
-  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-    document.getElementById(id).checked = loadPluginPreference(plugin, path);
+  // The plugin switches cover every column; a compare column only turns
+  // AIC Tactics on for its fields.
+  const tactics = Object.keys(data.aic || {}).some(isAicTacticsField);
+  if (compareDocuments) {
+    if (tactics) document.getElementById("toggleTactics").checked = true;
+  } else {
+    for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
+      document.getElementById(id).checked = loadPluginPreference(plugin, path);
+    }
+    document.getElementById("toggleTactics").checked = tactics;
   }
-  document.getElementById("toggleTactics").checked = Object.keys(data.aic || {}).some(isAicTacticsField);
 
   const unknownKeys = findUnknownKeys(activeTemplate, data);
   if (unknownKeys.length > 0) {
@@ -617,8 +860,7 @@ function loadFromContent(content, path, options = {}) {
   const parts = String(currentFilePath || '').split(/[\\/]/);
   AIName = parts[parts.length - 2] || "";
 
-  window.toolkitI18n.bindText(document.getElementById("aiName"), () =>
-    AIName || trCharacter("interface:no_character_loaded"));
+  showCharacterName();
 
 render();
 markCharacterSaved();
@@ -677,7 +919,7 @@ async function newCharacterFile() {
   document.getElementById('toggleRun').checked = true;
   document.getElementById('toggleTroops').checked = true;
   document.getElementById('toggleTactics').checked = true;
-  window.toolkitI18n.bindText(document.getElementById('aiName'), () => AIName || trCharacter("interface:no_character_loaded"));
+  showCharacterName();
   setActiveTemplateButton('standard');
   if (disposition !== 'project') window.ucpLibrary?.detachCastleProject?.();
   render();
@@ -1077,17 +1319,21 @@ function aicProblemText(problem) {
 // Shows each problem below its field.
 function refreshAicProblems() {
   const form = document.getElementById("form");
-  if (!form || !data?.aic) return;
+  if (!form) return;
   form.querySelectorAll(".characterFieldProblem").forEach(node => node.remove());
-  for (const problem of aicTacticsProblems(data.aic)) {
-    const row = form.querySelector(`[data-optional-character-field="${problem.key}"]`)?.closest(".field");
-    if (!row) continue;
-    const text = document.createElement("p");
-    text.className = "characterFieldProblem";
-    if (!problem.block) text.classList.add("characterFieldNote");
-    globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
-    row.appendChild(text);
-  }
+  eachDocument(index => {
+    if (!data?.aic) return;
+    const cell = compareDocuments ? `[data-column="${index}"] > ` : "";
+    for (const problem of aicTacticsProblems(data.aic)) {
+      const row = form.querySelector(`${cell}[data-optional-character-field="${problem.key}"]`)?.closest(".field");
+      if (!row) continue;
+      const text = document.createElement("p");
+      text.className = "characterFieldProblem";
+      if (!problem.block) text.classList.add("characterFieldNote");
+      globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
+      row.appendChild(text);
+    }
+  });
 }
 
 // Every write of the character (Save, Save as, Update My AI) passes here.
@@ -1501,6 +1747,7 @@ function markCharacterSaved() {
   }
   savedCharacterSnapshot = characterSnapshot();
   updateFilePathDisplay();
+  updateCompareView();
 }
 
 async function quickSaveFile() {
@@ -1903,7 +2150,10 @@ window.characterEditor = {
       ? {...Object.fromEntries(window.castleTroops.fields.map(key=>[key,data.aic[key]])),
         lordType:data.lord?.Type} : null,
     markSaved: markCharacterSaved,
-    saveAllowed: characterSaveAllowed
+    saveAllowed: characterSaveAllowed,
+    confirmUnsaved: action => compareDocuments
+      ? confirmCompareColumns(compareDocuments.slice(), action)
+      : window.unsavedChanges.confirmEditor("character", action)
 };
 
 document.getElementById("useCastlePopulationBtn").addEventListener("click", () => {
@@ -1994,7 +2244,10 @@ window.electronAPI.onTriggerWorkspace((workspace) => {
 });
 
 const characterWorkspace = document.getElementById("characterWorkspace");
-const refreshCharacterDirtyDisplay = () => queueMicrotask(updateFilePathDisplay);
+const refreshCharacterDirtyDisplay = () => queueMicrotask(() => {
+  updateFilePathDisplay();
+  updateCompareView();
+});
 characterWorkspace.addEventListener("input", refreshCharacterDirtyDisplay);
 characterWorkspace.addEventListener("change", refreshCharacterDirtyDisplay);
 document.getElementById("form").addEventListener("input", event => {
@@ -2003,6 +2256,12 @@ document.getElementById("form").addEventListener("input", event => {
 document.getElementById("form").addEventListener("change", event => {
   if (event.target === uncommittedInput) uncommittedInput = null;
 }, true);
+// A column becomes active when it takes focus or a click; a pending edit
+// elsewhere commits before, while its own column is still active.
+const activateCompareTarget = event => activateCompareColumn(Number(event.target.closest("[data-column]")?.dataset.column));
+document.getElementById("form").addEventListener("focusin", activateCompareTarget);
+document.getElementById("form").addEventListener("click", activateCompareTarget);
+document.getElementById("characterCompareToggle").addEventListener("change", event => setCompareView(event.currentTarget.checked));
 
 document.getElementById('characterOpenBtn').addEventListener('click', loadFile);
 document.getElementById('saveBtn').addEventListener('click', quickSaveFile);
@@ -2023,13 +2282,17 @@ for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
 // The AIC Tactics switch hides its fields; they leave the file only when the
 // user confirms their removal.
 document.getElementById("toggleTactics").onchange = event => {
-  const keys = Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
-  if (!event.currentTarget.checked && keys.length
-    && window.confirm(trCharacter("character:remove_tactics_fields", { number: keys.length }))) {
-    for (const key of keys) {
-      delete data.aic[key];
-      rejectedDrafts.delete(key);
-    }
+  const tacticsKeys = () => Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
+  let count = 0;
+  eachDocument(() => { count += tacticsKeys().length; });
+  if (!event.currentTarget.checked && count
+    && window.confirm(trCharacter("character:remove_tactics_fields", { number: count }))) {
+    eachDocument(() => {
+      for (const key of tacticsKeys()) {
+        delete data.aic[key];
+        rejectedDrafts.delete(key);
+      }
+    });
   }
   render();
 };

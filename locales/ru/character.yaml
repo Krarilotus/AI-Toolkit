@@ -9,6 +9,8 @@ unknown_parameters_found: |+
 
 opening_another_character_file: открыть другой файл персонажа
 creating_a_new_character: создать нового персонажа
+removing_this_column: убрать этот столбец
+leaving_the_compare_view: выйти из режима сравнения
 new_character_added_to_the_loaded_ai: Новый персонаж добавлен в открытый ИИ
 new_character: Новый персонаж
 saving: Сохранение…

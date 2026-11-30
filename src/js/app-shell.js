@@ -58,7 +58,7 @@
   }
 
   async function confirmAll(action) {
-    if (!await confirmEditor('character', action)) return false;
+    if (!await window.characterEditor.confirmUnsaved(action)) return false;
     if (!await confirmEditor('castle', action)) return false;
     return confirmEditor('content', action);
   }

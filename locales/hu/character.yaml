@@ -9,6 +9,8 @@ unknown_parameters_found: |+
 
 opening_another_character_file: másik karakterfájl megnyitása
 creating_a_new_character: új karakter létrehozása
+removing_this_column: az oszlop eltávolítása
+leaving_the_compare_view: kilépés az összehasonlító nézetből
 new_character_added_to_the_loaded_ai: Új karakter hozzáadva a betöltött MI-hez
 new_character: Új karakter
 saving: Mentés…

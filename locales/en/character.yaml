@@ -9,6 +9,8 @@ unknown_parameters_found: |+
 
 opening_another_character_file: opening another Character file
 creating_a_new_character: creating a new Character
+removing_this_column: removing this column
+leaving_the_compare_view: leaving the compare view
 new_character_added_to_the_loaded_ai: New Character added to the loaded AI
 new_character: New Character
 saving: Saving...

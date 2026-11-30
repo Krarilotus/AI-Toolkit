@@ -25,6 +25,9 @@ open_a_character_json_file_or_choose_an_ai_from_the_library: Откройте ch
 open_character: Открыть персонажа
 save_character: Сохранить персонажа
 save_as: Сохранить как
+compare_view: Сравнение
+show_up_to_three_characters_side_by_side: Показать до трёх персонажей рядом
+add_character: Добавить персонажа
 plugins: Плагины
 ai_ox_tethers: Волы ИИ
 controls_the_amount_of_ox_tethers_built: Управляет числом привязей волов
