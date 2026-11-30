@@ -1102,6 +1102,7 @@ button:disabled { cursor: default; }
 .castleMapList .castleMapSource { color: var(--text-muted); font-size: 11px; }
 .castleMapDialog .castleMapList button:hover .castleMapSource,
 .castleMapDialog .castleMapList button:focus .castleMapSource { color: inherit; }
+.castleMapDialog .castleMapList button:disabled { background: transparent; color: var(--text-muted); cursor: default; }
 .castleMapList .castleMapEmpty { padding: 10px; color: var(--text-muted); font-size: 12px; }
 .castleMain {
   min-width: 0;

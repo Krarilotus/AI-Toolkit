@@ -192,10 +192,12 @@ function detachProjectUnlessShown() {
   window.ucpLibrary?.detachCastleProject?.();
 }
 
+const columnWithFile = (path, owner = activeDocument) => path && compareDocuments?.find(entry =>
+  entry !== owner && documentPath(entry) && normalizedPath(documentPath(entry)) === normalizedPath(path));
+
 // Refuses a file that another compare column has open.
 function openInOtherColumn(path, owner = activeDocument) {
-  const other = path && compareDocuments?.find(entry => entry !== owner && documentPath(entry)
-    && normalizedPath(documentPath(entry)) === normalizedPath(path));
+  const other = columnWithFile(path, owner);
   if (other) alert(trCharacter("character:file_open_in_column", { column: columnLabel(documentPath(other)) }));
   return Boolean(other);
 }
@@ -744,7 +746,7 @@ function compareHeader() {
     const remove = compareButton("common:actions.remove", () => removeCompareColumn(index));
     remove.disabled = compareDocuments.length === 1;
     actions.append(
-      compareButton("common:actions.open", () => { activateCompareColumn(index); loadFile(); }),
+      compareButton("common:actions.open", () => { activateCompareColumn(index); openCompareCharacter(); }),
       compareButton("common:actions.save", () => { activateCompareColumn(index); quickSaveFile(); }),
       remove);
     column.append(choice, actions);
@@ -833,9 +835,75 @@ async function addCompareColumn() {
     savedCharacterSnapshot: null, rejectedDrafts: new Map(), pluginSwitches: pluginsOn() };
   compareDocuments.push(entry);
   useDocument(entry);
-  if (await loadFile()) return;
+  if (await openCompareCharacter()) return;
   compareDocuments.splice(compareDocuments.indexOf(entry), 1);
   useDocument(previous);
+}
+
+// Lists the characters of the UCP library; a file another column holds is
+// disabled. Resolves to the chosen AI, "browse" or null.
+function pickLibraryCharacter() {
+  const dialog = document.getElementById("characterPickDialog");
+  const filter = document.getElementById("characterPickFilter");
+  const list = document.getElementById("characterPickList");
+  const library = window.ucpLibrary?.getState?.().library;
+  const ais = (library?.ais || []).filter(ai => ai.characterExists);
+  let choice = null;
+  const choose = value => { choice = value; dialog.close(); };
+  const show = () => {
+    const terms = filter.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const hits = ais.filter(ai => terms.every(term =>
+      `${ai.id} ${ai.name} ${ai.plugin.displayName}`.toLowerCase().includes(term)));
+    if (!hits.length) {
+      const empty = document.createElement("div");
+      empty.className = "castleMapEmpty";
+      empty.textContent = trCharacter(!library ? "interface:no_installation_selected"
+        : terms.length ? "library:no_ais_match_this_search" : "library:no_ais_match_this_view");
+      return void list.replaceChildren(empty);
+    }
+    list.replaceChildren(...hits.map(ai => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.disabled = Boolean(columnWithFile(ai.characterPath));
+      const name = document.createElement("span");
+      name.textContent = ai.id;
+      const source = document.createElement("span");
+      source.className = "castleMapSource";
+      source.textContent = button.disabled ? trCharacter("interface:already_open") : ai.plugin.displayName;
+      button.append(name, source);
+      button.onclick = () => choose(ai);
+      return button;
+    }));
+  };
+  filter.value = "";
+  filter.oninput = show;
+  document.getElementById("characterPickBrowse").onclick = () => choose("browse");
+  document.getElementById("characterPickCancel").onclick = () => dialog.close();
+  show();
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(choice), { once: true });
+    dialog.showModal();
+  });
+}
+
+// Opens a library character, or a file chosen with Browse, into the active column.
+async function openCompareCharacter() {
+  const ai = await pickLibraryCharacter();
+  if (ai === "browse") return loadFile();
+  if (!ai) return false;
+  commitTypedInput();
+  if (!await window.unsavedChanges?.confirmEditor('character', trCharacter("character:opening_another_character_file"))) return false;
+  try {
+    const { character } = await window.electronAPI.loadUcpAiProject({
+      gameRoot: window.ucpLibrary.getState().gameRoot, aiRoot: ai.rootPath, castleFile: null });
+    if (!loadFromContent(character.content, character.path)) return false;
+  } catch (err) {
+    alert(trCharacter('details:open_character_error', { error: err.message }));
+    console.error(err);
+    return false;
+  }
+  updateHeaderInfo();
+  return true;
 }
 
 async function removeCompareColumn(index) {

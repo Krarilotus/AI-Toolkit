@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.2 - 2026-11-30
+
+### Fixed
+
+- Character editor, Compare view: Add character and each column's Open
+  list the characters of the UCP library (for example `story/Sultan`) with
+  a filter. A file open in another column is marked as already open;
+  Browse… still opens any file.
+
 ## 0.13.1 - 2026-11-30
 
 ### Added

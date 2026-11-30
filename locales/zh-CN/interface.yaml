@@ -28,6 +28,9 @@ save_as: 另存为
 compare_view: 对比视图
 show_up_to_three_characters_side_by_side: 并排显示最多三个角色
 add_character: 添加角色
+choose_a_character: 选择角色
+browse: 浏览…
+already_open: 已打开
 plugins: 插件
 ai_ox_tethers: AI 牛车站
 controls_the_amount_of_ox_tethers_built: 控制建造的牛车站数量
