@@ -13,7 +13,10 @@
   their field. Rows can be added, removed and reordered; optional keys are
   added from a list. Values the editor cannot show stay editable as JSON and
   are flagged.
-- The AIC Tactics switch on the Plugins card covers all AIC Tactics fields.
+- The AIC Tactics switch on the Plugins card follows the file and hides all
+  AIC Tactics fields; they leave the file only after a confirmed removal.
+- Saving stops with the field names when AIC Tactics would reject the
+  combination or an edit is invalid.
 
 ## 0.10.0 - 2026-09-08
 

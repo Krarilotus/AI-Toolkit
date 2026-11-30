@@ -47,3 +47,16 @@ add_value: Ajouter
 move_up: Monter
 move_down: Descendre
 remove_value: Retirer
+problem_invalid: AIC Tactics n’accepte pas cette valeur.
+problem_not_saved: Cette modification n’est pas valide et n’est pas enregistrée.
+problem_needs: Nécessite {{value}} dans « {{field}} ».
+problem_needs_other: Nécessite une autre règle que {{value}} dans « {{field}} », ou ici la valeur vanilla.
+problem_total: Avec Rôles pondérés, les quatre parts à cette force doivent faire 100, pas {{total}}.
+problem_implicit_weighted: Une part de sortie supérieure à 0 fait passer ce seigneur en Rôles pondérés.
+problem_conflict: Contredit « {{field}} » ; remettez l’un des deux sur vanilla.
+problem_provocation_unused: Sans effet sans Après provocation, Dernier agresseur ou une ligne Château menacé ; seules les valeurs vanilla sont admises.
+problem_group_capacity: Pendant l’attaque admet au plus {{value}} dans « {{field}} ».
+save_blocked: 'Non enregistré. Corrigez d’abord ces champs :
+
+  {{fields}}'
+remove_tactics_fields: Retirer aussi les {{number}} champs AIC Tactics de ce personnage ? OK les retire ; Annuler les masque seulement.

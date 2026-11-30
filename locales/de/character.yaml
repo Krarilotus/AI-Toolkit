@@ -47,3 +47,16 @@ add_value: Hinzufügen
 move_up: Nach oben
 move_down: Nach unten
 remove_value: Entfernen
+problem_invalid: AIC Tactics nimmt diesen Wert nicht an.
+problem_not_saved: Diese Änderung ist ungültig und wird nicht gespeichert.
+problem_needs: Braucht {{value}} in „{{field}}“.
+problem_needs_other: Braucht eine andere Regel als {{value}} in „{{field}}“ oder hier den Vanilla-Wert.
+problem_total: Mit Gewichteten Rollen müssen die vier Anteile bei dieser Stärke 100 ergeben, nicht {{total}}.
+problem_implicit_weighted: Ein Ausfallanteil über 0 schaltet diesen Lord auf Gewichtete Rollen.
+problem_conflict: Widerspricht „{{field}}“; eines davon auf Vanilla setzen.
+problem_provocation_unused: Wirkt nur mit Nach Provokation, Letzter Angreifer oder einer Zeile mit Heimat bedroht; sonst sind nur die Vanilla-Werte erlaubt.
+problem_group_capacity: Während des Angriffs erlaubt höchstens {{value}} in „{{field}}“.
+save_blocked: 'Nicht gespeichert. Zuerst diese Felder korrigieren:
+
+  {{fields}}'
+remove_tactics_fields: Auch die {{number}} AIC-Tactics-Felder aus diesem Charakter entfernen? OK entfernt sie; Abbrechen blendet sie nur aus.

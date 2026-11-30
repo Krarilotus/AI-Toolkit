@@ -47,3 +47,16 @@ add_value: Hozzáadás
 move_up: Feljebb
 move_down: Lejjebb
 remove_value: Eltávolítás
+problem_invalid: Az AIC Tactics nem fogadja el ezt az értéket.
+problem_not_saved: Ez a módosítás érvénytelen, és nem kerül mentésre.
+problem_needs: A(z) „{{field}}” mezőben {{value}} kell.
+problem_needs_other: A(z) „{{field}}” mezőben {{value}} helyett más szabály kell, vagy itt az eredeti érték.
+problem_total: Súlyozott szerepeknél a négy arány ennél az erőnél 100 kell legyen, nem {{total}}.
+problem_implicit_weighted: A 0-nál nagyobb kitörési arány Súlyozott szerepekre váltja ezt a lordot.
+problem_conflict: 'Ütközik ezzel: „{{field}}”; az egyiket állítsa eredetire.'
+problem_provocation_unused: Provokáció után, Utolsó támadó vagy Vár veszélyben sor nélkül hatástalan; csak az eredeti értékek megengedettek.
+problem_group_capacity: A Támadás közben legfeljebb {{value}} értéket enged a(z) „{{field}}” mezőben.
+save_blocked: 'Nincs mentve. Előbb javítsa ezeket a mezőket:
+
+  {{fields}}'
+remove_tactics_fields: A(z) {{number}} AIC Tactics mezőt is eltávolítja ebből a karakterből? Az OK eltávolítja őket; a Mégse csak elrejti.

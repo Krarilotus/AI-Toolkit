@@ -2146,6 +2146,8 @@ html.dockResizing * { user-select: none !important; }
 #characterWorkspace .characterSubvalues > .characterSubvalueButton { margin: 4px 0; }
 #characterWorkspace .characterSubvalues > select.characterSubvalueAdd { justify-self: start; width: auto; max-width: 260px; margin: 4px 0; }
 .characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
+#characterWorkspace .characterFieldProblem { grid-column: 1 / -1; margin: 0 0 4px; color: var(--danger); font-size: 1.2rem; white-space: normal; }
+#characterWorkspace .characterFieldProblem.characterFieldNote { color: var(--text-muted); }
 .workspaceTabs .releaseSourceSelect { max-width: 185px; align-self: center; margin-bottom: 5px; padding: 4px 6px; font: 11px var(--font-ui); background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); -webkit-app-region: no-drag; }
 .releaseSourceDialog { max-width: 430px; padding: 20px; background: var(--surface-1, #20282c); color: var(--text-main); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .releaseSourceDialog::backdrop { background: #0008; }
