@@ -25,6 +25,9 @@ open_a_character_json_file_or_choose_an_ai_from_the_library: پروندهٔ char
 open_character: باز کردن شخصیت
 save_character: ذخیرهٔ شخصیت
 save_as: ذخیره با نام
+compare_view: نمای مقایسه
+show_up_to_three_characters_side_by_side: نمایش حداکثر سه شخصیت کنار هم
+add_character: افزودن شخصیت
 plugins: افزونه‌ها
 ai_ox_tethers: گاوهای هوش مصنوعی
 controls_the_amount_of_ox_tethers_built: تعداد محل‌های بستن گاو را کنترل می‌کند

@@ -28,11 +28,11 @@ new_castle_message: |-
 replace_character_message: |-
   Ezt a karaktert használod a(z) {{name}} projekthez?
   A „Hozzáadás az MI-hez” véglegesen felülírja az MI jelenlegi character.json fájlját.
-  A „Külön szerkesztés” kilép az MI-projektből, és megtartja annak jelenlegi karakterfájlját.
+  A „Külön szerkesztés” változatlanul hagyja az MI jelenlegi karakterfájlját.
 new_character_message: |-
   Új karaktert hozol létre a(z) {{name}} projekthez?
   A „Hozzáadás az MI-hez” véglegesen felülírja az MI jelenlegi character.json fájlját.
-  A „Külön szerkesztés” kilép az MI-projektből, és megtartja annak jelenlegi karakterfájlját.
+  A „Külön szerkesztés” változatlanul hagyja az MI jelenlegi karakterfájlját.
 add_document_message: >-
   Hozzáadja ezt a dokumentumot a(z) {{name}} projekthez? Új karakter hozzáadása felülírja a meglévő
   karakterfájlt.

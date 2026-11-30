@@ -54,8 +54,8 @@ new_castle_message: |-
 replace_character_message: |-
   ¿Usar este personaje para {{name}}?
   Añadir a la IA sustituye permanentemente su archivo character.json actual.
-  Editar por separado cierra el proyecto de IA y conserva su archivo de personaje actual.
+  Editar por separado deja sin cambios el archivo de personaje actual de la IA.
 new_character_message: |-
   ¿Crear un personaje para {{name}}?
   Añadir a la IA sustituye permanentemente su archivo character.json actual.
-  Editar por separado cierra el proyecto de IA y conserva su archivo de personaje actual.
+  Editar por separado deja sin cambios el archivo de personaje actual de la IA.

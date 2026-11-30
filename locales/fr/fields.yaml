@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Épéiste arabe : rôle initial'
 AIVTroops_Movement_ArabianSwordsman: 'Épéiste arabe : déplacement'
 AIVTroops_InitialRole_FireThrower: 'Lanceur de feu : rôle initial'
 AIVTroops_Movement_FireThrower: 'Lanceur de feu : déplacement'
-AICTactics_PatrolOrders: 'AIC Tactics : ordres des groupes de patrouille'
-AICTactics_PatrolFormation: 'AIC Tactics : formation de patrouille'
-AICTactics_PatrolSpacing: 'AIC Tactics : espacement des patrouilles'
+AICTactics_PatrolOrders: Ordres des groupes de patrouille
+AICTactics_PatrolFormation: Formation de patrouille
+AICTactics_PatrolSpacing: Espacement des patrouilles
 BuildingRepairInterval: Intervalle de réparation des bâtiments (s)
 BuildingRepairMinimumGold: Or minimal pour réparer les bâtiments
 RecruitPolicy: Règle de recrutement

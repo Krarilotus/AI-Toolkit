@@ -28,7 +28,7 @@ let activeSections;
 let pendingLoad = null;
 // Optional fields whose shown edit is invalid and therefore not in `data`:
 // field → the edit as shown, so a rebuilt form shows it again.
-const rejectedDrafts = new Map();
+let rejectedDrafts = new Map();
 // A text field typed into since its last commit.
 let uncommittedInput = null;
 
@@ -84,25 +84,27 @@ const characterReady = init();
 characterReady.catch(() => {});
 
 function standardTemplate() {
+  commitTypedInput();
   activeTemplate = template;
   activeGroupBreaks = groupBreaks;
   activeSections = sections;
 
   setActiveTemplateButton("standard");
 
-  data = applyTemplateOrder(activeTemplate, data);
+  eachDocument(() => { data = applyTemplateOrder(activeTemplate, data); });
   render();
   updateFilePathDisplay();
 }
 
 function orderedTemplate() {
+  commitTypedInput();
   activeTemplate = templateOrdered;
   activeGroupBreaks = groupBreaksOrdered;
   activeSections = sectionsOrdered;
 
   setActiveTemplateButton("ordered");
 
-  data = applyTemplateOrder(activeTemplate, data);
+  eachDocument(() => { data = applyTemplateOrder(activeTemplate, data); });
   render();
   updateFilePathDisplay();
 }
@@ -140,6 +142,81 @@ document.getElementById("search").oninput = (e)=>{
 let currentFilePath = null;
 let AIName = "";
 let savedCharacterSnapshot = null;
+
+// Compare view: up to three characters side by side, `null` when off. The
+// variables above and `pluginSwitches` hold the active character; its entry
+// is `activeDocument`, and each other entry keeps one character's state.
+const MAX_COMPARE_COLUMNS = 3;
+let compareDocuments = null;
+let activeDocument = {};
+
+function characterState() {
+  return { data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts, pluginSwitches };
+}
+
+function useDocument(entry) {
+  Object.assign(activeDocument, characterState());
+  ({ data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts, pluginSwitches } = entry);
+  activeDocument = entry;
+}
+
+// A loaded or new character gets an entry of its own, so a write still
+// pending for the character it replaces is not recorded on it.
+function replaceActiveDocument() {
+  Object.assign(activeDocument, characterState());
+  const fresh = {};
+  if (compareDocuments) compareDocuments[compareDocuments.indexOf(activeDocument)] = fresh;
+  activeDocument = fresh;
+}
+
+const documentPath = entry => entry === activeDocument ? currentFilePath : entry.currentFilePath;
+
+// A column's parent folders, e.g. hard/Sultan, with more parent folders
+// while another column reads the same, and its file name when all match.
+function columnLabel(path) {
+  if (!path) return trCharacter("interface:no_character_loaded");
+  const parts = String(path).split(/[\\/]/);
+  const label = (other, depth) => String(other).split(/[\\/]/).slice(0, -1).slice(-depth).join("/");
+  const others = (compareDocuments || []).map(documentPath).filter(other => other && other !== path);
+  for (let depth = 2; depth < parts.length; depth++) {
+    if (!others.some(other => label(other, depth) === label(path, depth))) return label(path, depth);
+  }
+  return parts.slice(-3).join("/");
+}
+
+// Ends the Library project link unless a compare column shows its character.
+function detachProjectUnlessShown() {
+  const projectPath = window.ucpLibrary?.getState?.().loadedProject?.characterPath;
+  if (projectPath && (compareDocuments || [activeDocument]).some(entry => documentPath(entry)
+    && normalizedPath(documentPath(entry)) === normalizedPath(projectPath))) return;
+  window.ucpLibrary?.detachCastleProject?.();
+}
+
+// Refuses a file that another compare column has open.
+function openInOtherColumn(path, owner = activeDocument) {
+  const other = path && compareDocuments?.find(entry => entry !== owner && documentPath(entry)
+    && normalizedPath(documentPath(entry)) === normalizedPath(path));
+  if (other) alert(trCharacter("character:file_open_in_column", { column: columnLabel(documentPath(other)) }));
+  return Boolean(other);
+}
+
+// Runs `apply(index)` with each shown character active in turn.
+function eachDocument(apply) {
+  if (!compareDocuments) return void apply(0);
+  const active = activeDocument;
+  compareDocuments.forEach((entry, index) => {
+    useDocument(entry);
+    apply(index);
+  });
+  useDocument(active);
+}
+
+// The header name and the plugin switches show the active character.
+function showActiveCharacter() {
+  window.toolkitI18n.bindText(document.getElementById("aiName"), () =>
+    AIName || trCharacter("interface:no_character_loaded"));
+  for (const id in pluginSwitches) document.getElementById(id).checked = pluginSwitches[id];
+}
 
 function showHelp(content) {
   const overlay = document.createElement("div");
@@ -476,9 +553,13 @@ function buildForm(obj, container) {
   const troopFields = flat.filter(field => field.key.startsWith('AIVTroops_'));
   const troopOrder = key => key === 'AIVTroops_InitialRole' ? 0 : key === 'AIVTroops_Movement' ? 1 : key.startsWith('AIVTroops_InitialRole_') ? 2 : 3;
   troopFields.sort((a, b) => troopOrder(a.key) - troopOrder(b.key));
-  let troopIndex = 0, lastTroopGroup = '';
+  let troopIndex = 0, lastGroup = '';
   // Only change presentation order; keep serialized keys and values untouched.
   for (let i = 0; i < flat.length; i++) if (flat[i].key.startsWith('AIVTroops_')) flat[i] = troopFields[troopIndex++];
+  // AIC Tactics fields with a topic close the form in one section, by topic.
+  const topicOrder = field => tacticsTopics.indexOf(tacticsTopic(field));
+  const fields = [...flat.filter(field => !tacticsTopic(field)),
+    ...flat.filter(tacticsTopic).sort((a, b) => topicOrder(a) - topicOrder(b))];
 
   let currentSection = null;
 
@@ -497,14 +578,15 @@ function buildForm(obj, container) {
     return sec;
   }
 
-  flat.forEach(({ key, value, parent, path }) => {
+  fields.forEach(({ key, value, parent, path }) => {
 
-    if (!toggleOx.checked && path.includes("AIOx")) return;
-    if (!toggleRun.checked && path.includes("RunningUnits")) return;
-    if (!document.getElementById("toggleTroops").checked && path.includes("AIVTroops_")) return;
-    if (!document.getElementById("toggleTactics").checked && path.startsWith("aic.") && isAicTacticsField(key)) return;
+    if (!pluginSwitches.toggleOx && path.includes("AIOx")) return;
+    if (!pluginSwitches.toggleRun && path.includes("RunningUnits")) return;
+    if (!pluginSwitches.toggleTroops && path.includes("AIVTroops_")) return;
+    if (!pluginSwitches.toggleTactics && path.startsWith("aic.") && isAicTacticsField(key)) return;
 
-    const sectionName = Object.keys(activeSections || {}).find(s =>
+    const topic = tacticsTopic({ key, path });
+    const sectionName = topic ? "AIC Tactics" : Object.keys(activeSections || {}).find(s =>
     activeSections[s].includes(path)
     );
 
@@ -513,22 +595,23 @@ function buildForm(obj, container) {
       currentSection.dataset.name = sectionName;
     }
 
-    const field = currentSection && path.startsWith("startTroops.")
+    const field = currentSection && path.startsWith("startTroops.") && !compareDocuments
       ? createUnitTile(key, value, parent) : createField(key, value, parent);
     if (!field) return;
+    field.dataset.path = path;
 
     if (activeGroupBreaks.includes(key)) {
       field.classList.add("sectionDivider");
     }
 
     if (currentSection) {
-      const troopGroup = key.startsWith('AIVTroops_InitialRole_') ? trCharacter("character:initial_roles")
-        : key.startsWith('AIVTroops_Movement_') ? trCharacter('character:movement') : '';
-      if (troopGroup && troopGroup !== lastTroopGroup) {
+      const group = key.startsWith('AIVTroops_InitialRole_') ? 'character:initial_roles'
+        : key.startsWith('AIVTroops_Movement_') ? 'character:movement' : topic ? `character:tactics_topics.${topic}` : '';
+      if (group && group !== lastGroup) {
         const heading = document.createElement('h3');
-        heading.className = 'characterFieldGroup'; heading.textContent = troopGroup;
-        heading.dataset.i18n = key.startsWith('AIVTroops_InitialRole_') ? 'character:initial_roles' : 'character:movement';
-        currentSection.fields.appendChild(heading); lastTroopGroup = troopGroup;
+        heading.className = 'characterFieldGroup'; heading.textContent = trCharacter(group);
+        heading.dataset.i18n = group;
+        currentSection.fields.appendChild(heading); lastGroup = group;
       }
       if (field.classList.contains("characterUnitTile")) {
         currentSection.fields.classList.add("characterUnitTiles");
@@ -541,11 +624,15 @@ function buildForm(obj, container) {
 }
 
 function render(){
+  commitTypedInput();
   const c = document.getElementById("form");
   c.innerHTML = "";
-  buildForm(data, c);
+  c.classList.toggle("characterCompare", Boolean(compareDocuments));
+  if (compareDocuments) buildCompareForm(c);
+  else buildForm(data, c);
   window.toolkitI18n.applyTextDirection(c);
   updateHeaderInfo();
+  updateCompareView();
 }
 
 // Rebuilds the form with the same sections open, scroll position and focus.
@@ -553,11 +640,213 @@ function renderInPlace() {
   const form = document.getElementById("form");
   const open = new Set([...form.querySelectorAll("details[open]")].map(section => section.dataset.name));
   const focused = document.activeElement?.dataset?.optionalCharacterField;
+  const column = document.activeElement?.closest?.("[data-column]")?.dataset.column;
   const scroll = form.scrollTop;
+  const scrollLeft = form.scrollLeft;
   render();
   form.querySelectorAll("details").forEach(section => { if (open.has(section.dataset.name)) section.open = true; });
   form.scrollTop = scroll;
-  if (focused) form.querySelector(`[data-optional-character-field="${focused}"]`)?.focus({ preventScroll: true });
+  form.scrollLeft = scrollLeft;
+  const cell = column === undefined ? "" : `[data-column="${column}"] > `;
+  if (focused) form.querySelector(`${cell}[data-optional-character-field="${focused}"]`)?.focus({ preventScroll: true });
+}
+
+// The keys of all lists in one order that keeps the order of each list.
+function mergedOrder(lists) {
+  const order = [];
+  for (const list of lists) {
+    let at = 0;
+    for (const key of list) {
+      const found = order.indexOf(key);
+      if (found === -1) order.splice(at++, 0, key);
+      else at = Math.max(at, found + 1);
+    }
+  }
+  return order;
+}
+
+// Each character's form is built as in the normal view, then its rows are
+// laid side by side: a field's label once, then one cell per character.
+function buildCompareForm(container) {
+  const columns = [];
+  eachDocument(() => {
+    const built = document.createElement("div");
+    buildForm(data, built);
+    columns.push(new Map([...built.querySelectorAll(":scope > .field, .characterFieldGrid > *")].map(row =>
+      [`${row.closest("details")?.dataset.name ?? ""}|${row.dataset.path ?? row.dataset.i18n}`, row])));
+  });
+  container.style.setProperty("--compare-columns", columns.length);
+  container.classList.toggle("characterCompareSlot", columns.length < MAX_COMPARE_COLUMNS);
+  container.appendChild(compareHeader());
+  let section = null;
+  for (const key of mergedOrder(columns.map(rows => [...rows.keys()]))) {
+    const cells = columns.map(rows => rows.get(key));
+    const first = cells.find(Boolean);
+    const name = key.slice(0, key.indexOf("|"));
+    if (name && section?.dataset.name !== name) {
+      section = document.createElement("details");
+      section.open = !!searchQuery;
+      section.dataset.name = name;
+      section.appendChild(sectionHeading(name));
+      container.appendChild(section);
+    }
+    const target = name ? section : container;
+    if (!first.classList.contains("field")) {
+      target.appendChild(first);
+      continue;
+    }
+    const row = document.createElement("div");
+    row.className = "characterCompareRow";
+    row.classList.toggle("sectionDivider", first.classList.contains("sectionDivider"));
+    row.dataset.path = first.dataset.path;
+    row.appendChild(first.firstElementChild);
+    cells.forEach((cell, index) => {
+      if (cell && cell !== first) cell.firstElementChild.remove();
+      cell ||= Object.assign(document.createElement("div"), { className: "characterCompareAbsent" });
+      cell.classList.remove("sectionDivider");
+      cell.dataset.column = index;
+      row.appendChild(cell);
+    });
+    target.appendChild(row);
+  }
+}
+
+function compareButton(key, onclick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = trCharacter(key);
+  button.dataset.i18n = key;
+  button.onclick = onclick;
+  return button;
+}
+
+// One heading per character: the active-column choice, its folder and its
+// own open, save and remove buttons.
+function compareHeader() {
+  const header = document.createElement("div");
+  header.className = "characterCompareRow characterCompareHeader";
+  header.appendChild(document.createElement("span"));
+  compareDocuments.forEach((entry, index) => {
+    const column = document.createElement("div");
+    column.className = "characterCompareColumn";
+    column.dataset.column = index;
+    column.setAttribute("role", "group");
+    column.setAttribute("aria-labelledby", `characterCompareName${index}`);
+    const choice = document.createElement("label");
+    const active = document.createElement("input");
+    active.type = "radio";
+    active.name = "characterCompareActive";
+    const name = document.createElement("strong");
+    name.className = "characterCompareName";
+    name.id = `characterCompareName${index}`;
+    choice.append(active, name);
+    const actions = document.createElement("span");
+    const remove = compareButton("common:actions.remove", () => removeCompareColumn(index));
+    remove.disabled = compareDocuments.length === 1;
+    actions.append(
+      compareButton("common:actions.open", () => { activateCompareColumn(index); loadFile(); }),
+      compareButton("common:actions.save", () => { activateCompareColumn(index); quickSaveFile(); }),
+      remove);
+    column.append(choice, actions);
+    header.appendChild(column);
+  });
+  if (compareDocuments.length < MAX_COMPARE_COLUMNS) {
+    const add = compareButton("interface:add_character", addCompareColumn);
+    add.className = "characterCompareAdd";
+    header.appendChild(add);
+  }
+  return header;
+}
+
+// Headings show each character's folders and unsaved state; a cell is
+// marked when no other column holds its value.
+function updateCompareView() {
+  if (!compareDocuments) return;
+  const form = document.getElementById("form");
+  const active = compareDocuments.indexOf(activeDocument);
+  form.dataset.activeColumn = active;
+  const characters = [];
+  eachDocument(index => {
+    characters.push(data);
+    const column = form.querySelector(`.characterCompareColumn[data-column="${index}"]`);
+    if (!column) return;
+    const path = currentFilePath;
+    const dirty = isCharacterDirty() ? " *" : "";
+    window.toolkitI18n.bindText(column.querySelector(".characterCompareName"), () => columnLabel(path) + dirty);
+    column.title = currentFilePath || "";
+    column.classList.toggle("active", index === active);
+    column.querySelector("input").checked = index === active;
+  });
+  for (const row of form.querySelectorAll(".characterCompareRow[data-path]")) {
+    const keys = row.dataset.path.split(".");
+    const values = characters.map(character => JSON.stringify(keys.reduce((owner, key) => owner?.[key], character)));
+    for (const cell of row.querySelectorAll(":scope > [data-column]")) {
+      const own = values[cell.dataset.column];
+      cell.classList.toggle("characterCompareDiffers", values.length > 1 && values.filter(value => value === own).length === 1);
+    }
+  }
+}
+
+function activateCompareColumn(index) {
+  const entry = compareDocuments?.[index];
+  if (!entry || entry === activeDocument) return;
+  commitTypedInput();
+  useDocument(entry);
+  showActiveCharacter();
+  updateHeaderInfo();
+  updateFilePathDisplay();
+  updateCompareView();
+}
+
+// Asks about each given column with unsaved changes, showing it first.
+async function confirmCompareColumns(entries, action) {
+  const active = activeDocument;
+  for (const entry of entries) {
+    activateCompareColumn(compareDocuments.indexOf(entry));
+    if (!await window.unsavedChanges.confirmEditor("character", action)) return false;
+  }
+  activateCompareColumn(compareDocuments.indexOf(active));
+  return true;
+}
+
+async function setCompareView(enabled) {
+  commitTypedInput();
+  if (enabled && !compareDocuments) {
+    Object.assign(activeDocument, characterState());
+    compareDocuments = [activeDocument];
+  } else if (!enabled && compareDocuments) {
+    const others = compareDocuments.filter(entry => entry !== activeDocument);
+    if (await confirmCompareColumns(others, trCharacter("character:leaving_the_compare_view"))) {
+      compareDocuments = null;
+      detachProjectUnlessShown();
+    }
+  }
+  document.getElementById("characterCompareToggle").checked = Boolean(compareDocuments);
+  render();
+  updateFilePathDisplay();
+}
+
+async function addCompareColumn() {
+  commitTypedInput();
+  const previous = activeDocument;
+  const entry = { data: JSON.parse(JSON.stringify(template)), currentFilePath: null, AIName: "",
+    savedCharacterSnapshot: null, rejectedDrafts: new Map(), pluginSwitches: pluginsOn() };
+  compareDocuments.push(entry);
+  useDocument(entry);
+  if (await loadFile()) return;
+  compareDocuments.splice(compareDocuments.indexOf(entry), 1);
+  useDocument(previous);
+}
+
+async function removeCompareColumn(index) {
+  activateCompareColumn(index);
+  if (!await window.unsavedChanges.confirmEditor("character", trCharacter("character:removing_this_column"))) return;
+  compareDocuments.splice(index, 1);
+  useDocument(compareDocuments[Math.min(index, compareDocuments.length - 1)]);
+  detachProjectUnlessShown();
+  showActiveCharacter();
+  render();
+  updateFilePathDisplay();
 }
 
 function expandAll() {
@@ -572,11 +861,12 @@ function collapseAll() {
   });
 }
 
-// Plugins whose switch is remembered per character file: switch id → storage name.
-const rememberedPluginToggles = { toggleTroops: "troop" };
-
 function pluginPreferenceKey(plugin, path) {
-  return path ? `character-${plugin}-plugin:` + String(path).replace(/\\/g, "/").toLowerCase() : null;
+  return path ? `character-${plugin}-plugin:` + normalizedPath(path) : null;
+}
+
+function normalizedPath(path) {
+  return String(path).replace(/\\/g, "/").toLowerCase();
 }
 
 function loadPluginPreference(plugin, path) {
@@ -590,15 +880,20 @@ function savePluginPreference(plugin, path, enabled) {
   if (key) try { window.localStorage.setItem(key, enabled ? "on" : "off"); } catch {}
 }
 
+// Loads into `options.target`, by default the active character; refuses
+// when that character is gone or another column holds the file.
 function loadFromContent(content, path, options = {}) {
+  const { target = activeDocument } = options;
+  if ((compareDocuments ? !compareDocuments.includes(target) : target !== activeDocument)
+    || openInOtherColumn(path, target)) return false;
+  activateCompareColumn(compareDocuments?.indexOf(target));
   followCastlePopulation = true;
+  replaceActiveDocument();
   data = JSON.parse(content);
   hasCharacterDocument = true;
   rejectedDrafts.clear();
-  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-    document.getElementById(id).checked = loadPluginPreference(plugin, path);
-  }
-  document.getElementById("toggleTactics").checked = Object.keys(data.aic || {}).some(isAicTacticsField);
+  pluginSwitches = { ...pluginSwitches, toggleTroops: loadPluginPreference("troop", path),
+    toggleTactics: Object.keys(data.aic || {}).some(isAicTacticsField) };
 
   const unknownKeys = findUnknownKeys(activeTemplate, data);
   if (unknownKeys.length > 0) {
@@ -612,24 +907,26 @@ function loadFromContent(content, path, options = {}) {
 
   currentFilePath = path || null;
 
-  if (!options.projectManaged) window.ucpLibrary?.detachCastleProject?.();
+  if (!options.projectManaged) detachProjectUnlessShown();
 
   const parts = String(currentFilePath || '').split(/[\\/]/);
   AIName = parts[parts.length - 2] || "";
 
-  window.toolkitI18n.bindText(document.getElementById("aiName"), () =>
-    AIName || trCharacter("interface:no_character_loaded"));
+  showActiveCharacter();
 
 render();
 markCharacterSaved();
+return true;
 }
 
 async function loadFile() {
+  commitTypedInput();
   if (!await window.unsavedChanges?.confirmEditor('character', trCharacter("character:opening_another_character_file"))) return false;
   const result = await window.electronAPI.openFile();
   if (!result) return false;
 
   const { content, path } = result;
+  if (openInOtherColumn(path)) return false;
 
   try {
     JSON.parse(content);
@@ -653,6 +950,7 @@ async function loadFile() {
 
 async function newCharacterFile() {
   if (!isInitialized) return false;
+  commitTypedInput();
   if (!await window.unsavedChanges?.confirmEditor('character', trCharacter("character:creating_a_new_character"))) return false;
   const disposition = await window.ucpLibrary?.chooseDocumentDisposition?.('character', 'new') || 'separate';
   if (disposition === 'cancel') return false;
@@ -662,10 +960,15 @@ async function newCharacterFile() {
     if (!added) return false;
     projectPath = added.path;
   }
-  activeTemplate = template;
-  activeGroupBreaks = groupBreaks;
-  activeSections = sections;
-  data = JSON.parse(JSON.stringify(template));
+  // Compare columns share one section layout, so a new column takes the current template.
+  if (!compareDocuments) {
+    activeTemplate = template;
+    activeGroupBreaks = groupBreaks;
+    activeSections = sections;
+    setActiveTemplateButton('standard');
+  }
+  replaceActiveDocument();
+  data = applyTemplateOrder(activeTemplate, JSON.parse(JSON.stringify(template)));
   hasCharacterDocument = true;
   rejectedDrafts.clear();
   currentFilePath = projectPath;
@@ -673,13 +976,9 @@ async function newCharacterFile() {
   AIName = projectPath ? projectPath.split(/[\\/]/).slice(-2, -1)[0] || '' : '';
   searchQuery = '';
   document.getElementById('search').value = '';
-  document.getElementById('toggleOx').checked = true;
-  document.getElementById('toggleRun').checked = true;
-  document.getElementById('toggleTroops').checked = true;
-  document.getElementById('toggleTactics').checked = true;
-  window.toolkitI18n.bindText(document.getElementById('aiName'), () => AIName || trCharacter("interface:no_character_loaded"));
-  setActiveTemplateButton('standard');
-  if (disposition !== 'project') window.ucpLibrary?.detachCastleProject?.();
+  pluginSwitches = pluginsOn();
+  showActiveCharacter();
+  if (disposition !== 'project') detachProjectUnlessShown();
   render();
   markCharacterSaved();
   window.appWorkspace?.setStatus(() => projectPath ? trCharacter("character:new_character_added_to_the_loaded_ai") : trCharacter("character:new_character"));
@@ -843,6 +1142,10 @@ function validRaidFocus(value) {
 // `shownWhen(record)` tells whether the reader uses the field in the record
 // holding it. An unused field is shown only while the file holds a value, and
 // a change that turns it off removes its value.
+// `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
+// the AIC Tactics section under that topic. AIC Tactics fields without one
+// change how their stock field is read and stay beside it.
+const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
@@ -870,37 +1173,37 @@ const optionalCharacterFields = {
       ]
     }
   },
-  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
-  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
-  RaidTargetPolicy: { after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
-  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
-  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256, absent: 4, ...raidRule },
+  DefRecruitComposition: { after: "DefUnit8", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
+  RecruitInitialDefenseMonths: { topic: "Recruitment", after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
+  RaidTargetPolicy: { topic: "Raids", after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
+  RaidGroupCount: { topic: "Raids", after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
+  RaidMinGroupSize: { topic: "Raids", after: "RaidUnitsBase", min: 1, max: 256, absent: 4, ...raidRule },
   // `rest` shows what the percentages leave to any building.
   RaidFocus: {
-    after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
+    topic: "Raids", after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
     shownWhen: aic => !["Native", "NearestReachable"].includes(raidPolicy(aic)),
     record: "character:percentages", initial: Object.fromEntries(raidFocusCategories.map(key => [key, 0])), rest: "RaidFocus_Rest",
     parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
   },
-  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
-  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
-  SafeSiegePlacement: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  ActualSiegeResourcePayment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  CoordinatedSiegeHarassment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  SiegeHarassMinEngines: { after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
+  RaidRiskTolerance: { topic: "Raids", after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
+  RaidEnemyScope: { topic: "Raids", after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
+  SafeSiegePlacement: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  ActualSiegeResourcePayment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  CoordinatedSiegeHarassment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64, vanilla: 0, ...tacticsSetting },
-  AICTactics_SiegeTowerCrew: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_PatrolOrders: { after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolFormation: { after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolSpacing: { after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
-  AICTactics_PatrolExtraGroups: { after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
-  AICTactics_PatrolMinSize: { after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
-  AICTactics_PatrolRadius: { after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
-  AICTactics_SiegeScreen: { after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_SiegeScreenForward: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
-  AICTactics_SiegeScreenExtraGroups: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
-  AttackPreparation: { after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
+  AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_PatrolOrders: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolFormation: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolSpacing: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
+  AICTactics_PatrolExtraGroups: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
+  AICTactics_PatrolRadius: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
+  AICTactics_SiegeScreen: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
+  AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AttackPreparation: { topic: "Attacks", after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
   AttackTargetPolicy: {
     after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...targetChoices.slice(1)], vanilla: "Inherit",
     validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },
@@ -916,27 +1219,27 @@ const optionalCharacterFields = {
     after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default",
     shownWhen: aic => !commitmentInTargetPolicy(aic)
   },
-  AttackActivation: { after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
+  AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
   ProvocationRules: {
-    after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
+    topic: "Attacks", after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
     initial: provocationDefaults, parts: provocationParts(false),
     shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
   },
-  AICTactics_LordHuntRetarget: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_LordHuntSiege: { after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
-  AICTactics_LordHuntSwitchPercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
-  AICTactics_LordHuntShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
-  AICTactics_LordHuntSplitShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
-  AICTactics_AllyRelief: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoods: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoldKeep: { after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
-  AICTactics_AllyRecruitGoldBuffer: { after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
-  AICTactics_AllyGoldSharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
-  AICTactics_AllyMonthlyGivePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
-  AICTactics_AllyArmySharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
-  AICTactics_AllyReliefGates: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefKeep: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefMinMonths: { after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
+  AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
+  AICTactics_LordHuntSwitchPercent: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
+  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
+  AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
+  AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
+  AICTactics_AllyRecruitGoldBuffer: { topic: "Allies", after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
+  AICTactics_AllyGoldSharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
+  AICTactics_AllyMonthlyGivePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
+  AICTactics_AllyArmySharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
+  AICTactics_AllyReliefGates: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefKeep: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefMinMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
   AIOxTethers_DisableInitialOxTether: { after: "TargetChoice", values: [0, 1], labels: ["False", "True"] },
   AIOxTethers_Logic: { after: "TargetChoice", values: [0, 1], labels: ["Native", "Dynamic"] },
   AIOxTethers_MaxOxTethers: { after: "TargetChoice", min: 0, max: Number.MAX_SAFE_INTEGER },
@@ -958,6 +1261,7 @@ const aicTacticsFields = new Set(["RecruitPolicy", "RecruitProbSortieDefault", "
   "SafeSiegePlacement", "ActualSiegeResourcePayment", "CoordinatedSiegeHarassment", "SiegeHarassMinEngines",
   "LargerSiegeForces", "SiegeForceMax"]);
 const isAicTacticsField = key => key.startsWith("AICTactics_") || aicTacticsFields.has(key);
+const tacticsTopic = ({ key, path }) => isOptionalCharacterPath(path, key) ? optionalCharacterFields[key].topic : undefined;
 
 function isOptionalCharacterPath(path, key) {
   if (key === "Tunneler") return /^startTroops\.(normal|crusader|deathmatch)\.Tunneler$/.test(path);
@@ -1077,32 +1381,41 @@ function aicProblemText(problem) {
 // Shows each problem below its field.
 function refreshAicProblems() {
   const form = document.getElementById("form");
-  if (!form || !data?.aic) return;
+  if (!form) return;
   form.querySelectorAll(".characterFieldProblem").forEach(node => node.remove());
-  for (const problem of aicTacticsProblems(data.aic)) {
-    const row = form.querySelector(`[data-optional-character-field="${problem.key}"]`)?.closest(".field");
-    if (!row) continue;
-    const text = document.createElement("p");
-    text.className = "characterFieldProblem";
-    if (!problem.block) text.classList.add("characterFieldNote");
-    globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
-    row.appendChild(text);
-  }
+  eachDocument(index => {
+    if (!data?.aic) return;
+    const cell = compareDocuments ? `[data-column="${index}"] > ` : "";
+    for (const problem of aicTacticsProblems(data.aic)) {
+      const row = form.querySelector(`${cell}[data-optional-character-field="${problem.key}"]`)?.closest(".field");
+      if (!row) continue;
+      const text = document.createElement("p");
+      text.className = "characterFieldProblem";
+      if (!problem.block) text.classList.add("characterFieldNote");
+      globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
+      row.appendChild(text);
+    }
+  });
 }
 
 // Every write of the character (Save, Save as, Update My AI) passes here.
-function characterSaveAllowed() {
-  // A text field with typed, uncommitted input commits it first.
+// A text field with typed, uncommitted input commits it. Writes, unsaved
+// checks, column switches and replacing the character call this first.
+function commitTypedInput() {
   const typed = uncommittedInput;
   uncommittedInput = null;
   if (typed?.isConnected) {
     typed.dispatchEvent(new Event("change", { bubbles: true }));
     typed.blur();
   }
+}
+
+function characterSaveAllowed() {
+  commitTypedInput();
   const blocking = aicTacticsProblems(data?.aic || {}).filter(problem => problem.block);
   if (blocking.length === 0) return true;
-  if (!document.getElementById("toggleTactics").checked) {
-    document.getElementById("toggleTactics").checked = true;
+  if (!pluginSwitches.toggleTactics) {
+    document.getElementById("toggleTactics").checked = pluginSwitches.toggleTactics = true;
     render();
   }
   const fields = [...new Set(blocking.map(problem => characterFieldLabel(problem.key)))];
@@ -1466,22 +1779,27 @@ function omitInheritedTroopFields(output) {
   return output;
 }
 
+// Which plugins' fields the active character's file keeps, by switch id; in
+// compare view each character has its own.
+const pluginsOn = () => ({ toggleOx: true, toggleRun: true, toggleTroops: true, toggleTactics: true });
+let pluginSwitches = pluginsOn();
+
 function prepareOutputData() {
   let output = JSON.parse(JSON.stringify(data));
 
-  if (!toggleOx.checked) {
+  if (!pluginSwitches.toggleOx) {
     Object.keys(output.aic).forEach(k => {
       if (k.startsWith("AIOx")) delete output.aic[k];
     });
   }
 
-  if (!toggleRun.checked) {
+  if (!pluginSwitches.toggleRun) {
     Object.keys(output.aic).forEach(k => {
       if (k.startsWith("RunningUnits")) delete output.aic[k];
     });
   }
 
-  if (!document.getElementById("toggleTroops").checked) {
+  if (!pluginSwitches.toggleTroops) {
     for (const key of Object.keys(output.aic || {})) if (key.startsWith("AIVTroops_")) delete output.aic[key];
   }
   return omitInheritedTroopFields(output);
@@ -1495,12 +1813,32 @@ function isCharacterDirty() {
   return savedCharacterSnapshot !== null && (rejectedDrafts.size > 0 || characterSnapshot() !== savedCharacterSnapshot);
 }
 
-function markCharacterSaved() {
-  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-    savePluginPreference(plugin, currentFilePath, document.getElementById(id).checked);
-  }
-  savedCharacterSnapshot = characterSnapshot();
+// Records a write for the character that started it, which may no longer be
+// the active one.
+function markCharacterSaved(snapshot = characterSnapshot(), owner = activeDocument, path = currentFilePath) {
+  if (owner === activeDocument) {
+    currentFilePath = path;
+    savedCharacterSnapshot = snapshot;
+  } else Object.assign(owner, { currentFilePath: path, savedCharacterSnapshot: snapshot });
+  savePluginPreference("troop", path, (owner === activeDocument ? pluginSwitches : owner.pluginSwitches).toggleTroops);
   updateFilePathDisplay();
+  updateCompareView();
+}
+
+// The active character's output for a write that finishes later. `saved(path)`
+// records it on that character, even if another one is active by then.
+function characterWrite() {
+  const owner = activeDocument, output = prepareOutputData(), path = currentFilePath;
+  return { owner, content: JSON.stringify(output, null, 2),
+    saved: (to = path) => {
+      if (to === path && documentPath(owner) !== path) return;
+      markCharacterSaved(JSON.stringify(output), owner, to);
+    } };
+}
+
+async function writeCharacter(path, write = characterWrite()) {
+  await window.electronAPI.quickSaveFile({ path, content: write.content });
+  write.saved(path);
 }
 
 async function quickSaveFile() {
@@ -1508,23 +1846,17 @@ async function quickSaveFile() {
   const btn = document.getElementById("saveBtn");
   const originalText = btn.textContent;
 
-  const output = JSON.stringify(prepareOutputData(), null, 2);
-
   if (!currentFilePath) {
     return saveFile();
   }
+  if (openInOtherColumn(currentFilePath)) return false;
 
 
   btn.textContent = trCharacter("character:saving");
   btn.disabled = true;
 
   try {
-    await window.electronAPI.quickSaveFile({
-    path: currentFilePath,
-    content: output
-    });
-
-    markCharacterSaved();
+    await writeCharacter(currentFilePath);
     btn.textContent = trCharacter("character:saved");
 
     setTimeout(() => {
@@ -1547,12 +1879,10 @@ async function quickSaveFile() {
 async function saveFile() {
   if (!characterSaveAllowed()) return false;
   try {
-    const output = prepareOutputData();
-    const content = JSON.stringify(output, null, 2);
-    const newPath = await window.electronAPI.saveFile(content);
-    if (!newPath) return false;
-    currentFilePath = newPath;
-    markCharacterSaved();
+    const write = characterWrite();
+    const newPath = await window.electronAPI.pickSavePath();
+    if (!newPath || openInOtherColumn(newPath, write.owner)) return false;
+    await writeCharacter(newPath, write);
     return true;
   } catch (err) {
     alert(trCharacter('details:save_character_error', { error: err.message }));
@@ -1616,16 +1946,12 @@ window.electronAPI.onLoadFile(({ content, document, path, kind, source, sourceBy
 });
 
 function toggleOxTethers() {
-  const checkbox = document.getElementById("toggleOx");
-  checkbox.checked = !checkbox.checked;
-  render();
+  document.getElementById("toggleOx").click();
   updateFilePathDisplay();
 }
 
 function toggleRunningUnits() {
-  const checkbox = document.getElementById("toggleRun");
-  checkbox.checked = !checkbox.checked;
-  render();
+  document.getElementById("toggleRun").click();
   updateFilePathDisplay();
 }
 
@@ -1897,13 +2223,30 @@ window.characterEditor = {
     saveAs: saveFile,
     loadFromContent,
     getContent: () => JSON.stringify(prepareOutputData(), null, 2) + "\n",
+    prepareWrite: () => {
+      const write = characterWrite();
+      return { content: write.content + "\n", saved: () => write.saved() };
+    },
+    openInOtherColumn: path => openInOtherColumn(path),
     isDirty: isCharacterDirty,
     getPath: () => currentFilePath,
     getDefensePreview: () => hasCharacterDocument && data?.aic
       ? {...Object.fromEntries(window.castleTroops.fields.map(key=>[key,data.aic[key]])),
         lordType:data.lord?.Type} : null,
-    markSaved: markCharacterSaved,
-    saveAllowed: characterSaveAllowed
+    saveAllowed: characterSaveAllowed,
+    // Asks about the active character only and returns it as the target of
+    // a later load, or null.
+    confirmLoad: async action => {
+      commitTypedInput();
+      const target = activeDocument;
+      return await window.unsavedChanges.confirmEditor("character", action) ? target : null;
+    },
+    confirmUnsaved: action => {
+      commitTypedInput();
+      return compareDocuments ? confirmCompareColumns(compareDocuments.slice(), action)
+        : window.unsavedChanges.confirmEditor("character", action);
+    },
+    documentLabel: () => compareDocuments ? columnLabel(currentFilePath) : null
 };
 
 document.getElementById("useCastlePopulationBtn").addEventListener("click", () => {
@@ -1994,7 +2337,10 @@ window.electronAPI.onTriggerWorkspace((workspace) => {
 });
 
 const characterWorkspace = document.getElementById("characterWorkspace");
-const refreshCharacterDirtyDisplay = () => queueMicrotask(updateFilePathDisplay);
+const refreshCharacterDirtyDisplay = () => queueMicrotask(() => {
+  updateFilePathDisplay();
+  updateCompareView();
+});
 characterWorkspace.addEventListener("input", refreshCharacterDirtyDisplay);
 characterWorkspace.addEventListener("change", refreshCharacterDirtyDisplay);
 document.getElementById("form").addEventListener("input", event => {
@@ -2003,6 +2349,12 @@ document.getElementById("form").addEventListener("input", event => {
 document.getElementById("form").addEventListener("change", event => {
   if (event.target === uncommittedInput) uncommittedInput = null;
 }, true);
+// A column becomes active when it takes focus or a click; a pending edit
+// elsewhere commits before, while its own column is still active.
+const activateCompareTarget = event => activateCompareColumn(Number(event.target.closest("[data-column]")?.dataset.column));
+document.getElementById("form").addEventListener("focusin", activateCompareTarget);
+document.getElementById("form").addEventListener("click", activateCompareTarget);
+document.getElementById("characterCompareToggle").addEventListener("change", event => setCompareView(event.currentTarget.checked));
 
 document.getElementById('characterOpenBtn').addEventListener('click', loadFile);
 document.getElementById('saveBtn').addEventListener('click', quickSaveFile);
@@ -2012,21 +2364,29 @@ document.getElementById('characterCollapseAllBtn').addEventListener('click', col
 document.getElementById('btnStandard').addEventListener('click', standardTemplate);
 document.getElementById('btnOrdered').addEventListener('click', orderedTemplate);
 
-toggleOx.onchange=render;
-toggleRun.onchange=render;
-for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-  document.getElementById(id).onchange = event => {
-    savePluginPreference(plugin, currentFilePath, event.currentTarget.checked);
-    render();
-  };
+// The plugin switches belong to the active character.
+function setPluginSwitch(event) {
+  commitTypedInput();
+  pluginSwitches[event.currentTarget.id] = event.currentTarget.checked;
 }
+toggleOx.onchange = toggleRun.onchange = event => {
+  setPluginSwitch(event);
+  render();
+};
+// The AI Troop Behaviour switch is remembered per file.
+document.getElementById("toggleTroops").onchange = event => {
+  setPluginSwitch(event);
+  savePluginPreference("troop", currentFilePath, pluginSwitches.toggleTroops);
+  render();
+};
 // The AIC Tactics switch hides its fields; they leave the file only when the
 // user confirms their removal.
 document.getElementById("toggleTactics").onchange = event => {
-  const keys = Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
-  if (!event.currentTarget.checked && keys.length
-    && window.confirm(trCharacter("character:remove_tactics_fields", { number: keys.length }))) {
-    for (const key of keys) {
+  setPluginSwitch(event);
+  const tacticsKeys = Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
+  if (!pluginSwitches.toggleTactics && tacticsKeys.length
+    && window.confirm(trCharacter("character:remove_tactics_fields", { number: tacticsKeys.length }))) {
+    for (const key of tacticsKeys) {
       delete data.aic[key];
       rejectedDrafts.delete(key);
     }

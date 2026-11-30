@@ -9,6 +9,9 @@ unknown_parameters_found: |+
 
 opening_another_character_file: открыть другой файл персонажа
 creating_a_new_character: создать нового персонажа
+removing_this_column: убрать этот столбец
+leaving_the_compare_view: выйти из режима сравнения
+file_open_in_column: 'Этот файл уже открыт в столбце {{column}}.'
 new_character_added_to_the_loaded_ai: Новый персонаж добавлен в открытый ИИ
 new_character: Новый персонаж
 saving: Сохранение…
@@ -59,3 +62,11 @@ save_blocked: 'Не сохранено. Сначала исправьте эти
 remove_tactics_fields: Удалить из персонажа и {{number}} полей AIC Tactics? «ОК» удаляет их, «Отмена» только скрывает.
 problem_share_range: С ролями с весами каждая доля при этой силе должна быть целым числом от 0 до 100.
 problem_group_capacity: «Во время атаки» требует в «{{field}}» целое число не больше {{value}}.
+tactics_topics:
+  Recruitment: Набор войск
+  Raids: Набеги
+  Attacks: Атаки и цели
+  Sieges: Осады
+  Patrols: Патрули
+  LordHunt: Охота на лорда
+  Allies: Помощь союзникам

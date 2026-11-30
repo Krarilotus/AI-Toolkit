@@ -327,7 +327,8 @@ button:disabled { cursor: default; }
 }
 .characterHeaderActions button,
 .characterSidebar button,
-.characterControlBar button {
+.characterControlBar button,
+.characterCompareHeader button {
   width: auto;
   min-width: 0;
   min-height: 32px;
@@ -342,13 +343,15 @@ button:disabled { cursor: default; }
 }
 .characterHeaderActions button:hover:not(:disabled),
 .characterSidebar button:hover:not(:disabled),
-.characterControlBar button:hover:not(:disabled) {
+.characterControlBar button:hover:not(:disabled),
+.characterCompareHeader button:hover:not(:disabled) {
   border-color: var(--semantic-border-hover);
   background: var(--surface-raised);
 }
 .characterHeaderActions button:disabled,
 .characterSidebar button:disabled,
-.characterControlBar button:disabled { opacity: .45; }
+.characterControlBar button:disabled,
+.characterCompareHeader button:disabled { opacity: .45; }
 .characterMain {
   min-width: 0;
   min-height: 0;
@@ -2150,6 +2153,82 @@ html.dockResizing * { user-select: none !important; }
 .characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
 #characterWorkspace .characterFieldProblem { grid-column: 1 / -1; margin: 0 0 4px; color: var(--danger); font-size: 1.2rem; white-space: normal; }
 #characterWorkspace .characterFieldProblem.characterFieldNote { color: var(--text-muted); }
+/* Compare view: a label column, then one column per character. Each
+   character's colour marks its heading and its cells. */
+.characterHeaderActions .characterCompareToggle {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--text-main);
+  font: 600 1.25rem/1.25 var(--font-ui);
+  cursor: pointer;
+}
+.characterHeaderActions .characterCompareToggle:has(input:checked) { border-color: var(--selected); background: var(--accent-soft); }
+#characterWorkspace .characterCompare { --compare-slot: 0px; }
+#characterWorkspace .characterCompare.characterCompareSlot { --compare-slot: 150px; }
+#characterWorkspace .characterCompare > * { width: auto; min-width: calc(200px + var(--compare-columns) * 240px + var(--compare-slot)); }
+.characterCompare [data-column="0"] { --compare-mark: var(--component-toolbar-group-view-accent, #79aec8); }
+.characterCompare [data-column="1"] { --compare-mark: var(--component-toolbar-group-placement-accent, #88b98b); }
+.characterCompare [data-column="2"] { --compare-mark: var(--component-toolbar-group-edit-accent, #ce937b); }
+.characterCompareRow {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) repeat(var(--compare-columns), minmax(220px, 1fr)) var(--compare-slot);
+  column-gap: 8px;
+  align-items: start;
+  padding: 2px 8px 2px 12px;
+  border-bottom: 1px solid rgba(83, 97, 104, .28);
+}
+.characterCompareRow:nth-of-type(even) { background: rgba(0,0,0,.04); }
+.characterCompareRow:hover { background: color-mix(in srgb, var(--accent) 4.5%, transparent); }
+.characterCompareRow.sectionDivider { border-top: 1px solid color-mix(in srgb, var(--selected) 46%, transparent); }
+.characterCompareRow > span { align-self: center; min-width: 0; color: var(--text-soft); font: 1.4rem var(--font-data); overflow-wrap: anywhere; }
+#characterWorkspace .characterCompareRow > .field {
+  min-height: 35px;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  gap: 6px;
+  padding: 2px 4px 2px 8px;
+  border: 0;
+  border-inline-start: 3px solid var(--compare-mark);
+  background: transparent;
+}
+#characterWorkspace .characterCompareRow .characterSubvalues .field { grid-template-columns: minmax(0, 1fr) minmax(80px, 140px) auto; }
+.characterCompareAbsent { align-self: stretch; min-height: 35px; border-inline-start: 3px dotted color-mix(in srgb, var(--compare-mark) 60%, transparent); }
+#characterWorkspace .characterCompareRow > .characterCompareDiffers {
+  background: color-mix(in srgb, var(--selected) 32%, transparent);
+  box-shadow: inset 0 0 0 2px var(--selected);
+}
+.characterCompareHeader {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-items: stretch;
+  margin-bottom: 10px;
+  padding-block: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: 0 6px 18px rgba(0,0,0,.1);
+}
+.characterCompareColumn {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 3px solid var(--compare-mark);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.characterCompareColumn.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--selected) 40%, transparent); }
+.characterCompareColumn label { min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.characterCompareColumn input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--compare-mark); }
+.characterCompareName { overflow: hidden; color: var(--text-main); font: 650 1.4rem/1.25 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.characterCompareColumn > span { display: flex; flex-wrap: wrap; gap: 4px; }
+#characterWorkspace .characterCompareHeader button { min-height: 26px; padding: 2px 8px; font-size: 1.1rem; }
+#characterWorkspace .characterCompareHeader .characterCompareAdd { align-self: center; justify-self: start; border-style: dashed; }
+.characterCompare .characterFieldGroup { margin-inline: 12px; }
 .workspaceTabs .releaseSourceSelect { max-width: 185px; align-self: center; margin-bottom: 5px; padding: 4px 6px; font: 11px var(--font-ui); background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); -webkit-app-region: no-drag; }
 .releaseSourceDialog { max-width: 430px; padding: 20px; background: var(--surface-1, #20282c); color: var(--text-main); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .releaseSourceDialog::backdrop { background: #0008; }

@@ -9,6 +9,9 @@ unknown_parameters_found: |+
 
 opening_another_character_file: başka karakter dosyası açma
 creating_a_new_character: yeni karakter oluşturma
+removing_this_column: bu sütunu kaldırma
+leaving_the_compare_view: karşılaştırma görünümünden çıkma
+file_open_in_column: 'Bu dosya zaten {{column}} sütununda açık.'
 new_character_added_to_the_loaded_ai: Yüklü yapay zekâya yeni karakter eklendi
 new_character: Yeni karakter
 saving: Kaydediliyor…
@@ -59,3 +62,11 @@ save_blocked: 'Kaydedilmedi. Önce şu alanları düzeltin:
 remove_tactics_fields: Bu karakterden {{number}} AIC Tactics alanı da kaldırılsın mı? Tamam kaldırır; İptal yalnızca gizler.
 problem_share_range: Ağırlıklı rollerde bu güçteki her pay 0 ile 100 arasında bir tam sayı olmalı.
 problem_group_capacity: Saldırı sırasında, “{{field}}” alanında en fazla {{value}} olan bir tam sayı gerekir.
+tactics_topics:
+  Recruitment: Asker toplama
+  Raids: Akınlar
+  Attacks: Saldırılar ve hedefler
+  Sieges: Kuşatmalar
+  Patrols: Devriyeler
+  LordHunt: Lord avı
+  Allies: Müttefik desteği

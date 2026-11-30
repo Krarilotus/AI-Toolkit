@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: 阿拉伯剑士：初始任务
 AIVTroops_Movement_ArabianSwordsman: 阿拉伯剑士：移动方式
 AIVTroops_InitialRole_FireThrower: 火焰投掷兵：初始任务
 AIVTroops_Movement_FireThrower: 火焰投掷兵：移动方式
-AICTactics_PatrolOrders: AIC Tactics：巡逻组指令
-AICTactics_PatrolFormation: AIC Tactics：巡逻阵型
-AICTactics_PatrolSpacing: AIC Tactics：巡逻间距
+AICTactics_PatrolOrders: 巡逻组指令
+AICTactics_PatrolFormation: 巡逻阵型
+AICTactics_PatrolSpacing: 巡逻间距
 BuildingRepairInterval: 建筑修理间隔（秒）
 BuildingRepairMinimumGold: 修理建筑所需最低金币
 RecruitPolicy: 招募规则

@@ -600,6 +600,14 @@ ipcMain.handle('save-file', async (_event, {
   return result.filePath;
 });
 
+// A JSON file path from the Save As dialog, without writing it.
+ipcMain.handle('pick-save-path', async event => {
+  const result = await dialog.showSaveDialog(BrowserWindow.fromWebContents(event.sender), {
+    filters: [{ name: 'JSON', extensions: ['json'] }], defaultPath: projectDialogPath(event)
+  });
+  return result.canceled ? null : result.filePath || null;
+});
+
 ipcMain.handle('quick-save-file', async (_event, { path: filePath, content, kind = 'json', sourcePath = null, sourceBytes = null, unchanged = false }) => {
   if (kind === 'aiv' || kind === 'aivjson') return writeCastleDocument(content, filePath, { sourcePath, sourceBytes, unchanged });
   atomicWriteFile(filePath, content, 'utf8');

@@ -30,6 +30,9 @@ open_a_character_json_file_or_choose_an_ai_from_the_library: Abre un archivo cha
 open_character: Abrir personaje
 save_character: Guardar personaje
 save_as: Guardar como
+compare_view: Vista comparada
+show_up_to_three_characters_side_by_side: Mostrar hasta tres personajes uno al lado del otro
+add_character: Añadir personaje
 plugins: Complementos
 ai_ox_tethers: Ataderos de bueyes de la IA
 controls_the_amount_of_ox_tethers_built: Controla cuántos ataderos se construyen

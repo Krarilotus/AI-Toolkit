@@ -9,6 +9,9 @@ unknown_parameters_found: |+
 
 opening_another_character_file: ouverture d'un autre fichier de personnage
 creating_a_new_character: création d'un nouveau personnage
+removing_this_column: retrait de cette colonne
+leaving_the_compare_view: sortie de la vue comparée
+file_open_in_column: 'Ce fichier est déjà ouvert dans la colonne {{column}}.'
 new_character_added_to_the_loaded_ai: Nouveau personnage ajouté à l'IA chargée
 new_character: Nouveau personnage
 saving: Enregistrement…
@@ -59,3 +62,11 @@ save_blocked: 'Non enregistré. Corrigez d’abord ces champs :
 remove_tactics_fields: Retirer aussi les {{number}} champs AIC Tactics de ce personnage ? OK les retire ; Annuler les masque seulement.
 problem_share_range: Avec Rôles pondérés, chaque part à cette force doit être un nombre entier de 0 à 100.
 problem_group_capacity: Pendant l’attaque exige dans « {{field}} » un nombre entier d’au plus {{value}}.
+tactics_topics:
+  Recruitment: Recrutement
+  Raids: Raids
+  Attacks: Attaques et cibles
+  Sieges: Sièges
+  Patrols: Patrouilles
+  LordHunt: Traque du seigneur
+  Allies: Aide aux alliés

@@ -54,8 +54,8 @@ new_castle_message: |-
 replace_character_message: |-
   {{name}} için bu karakter kullanılsın mı?
   Yapay zekâya ekle, yapay zekânın mevcut character.json dosyasını kalıcı olarak değiştirir.
-  Ayrı düzenle, yapay zekâ projesinden çıkar ve mevcut karakter dosyasını korur.
+  Ayrı düzenle, yapay zekânın mevcut karakter dosyasını değiştirmeden bırakır.
 new_character_message: |-
   {{name}} için yeni bir karakter oluşturulsun mu?
   Yapay zekâya ekle, yapay zekânın mevcut character.json dosyasını kalıcı olarak değiştirir.
-  Ayrı düzenle, yapay zekâ projesinden çıkar ve mevcut karakter dosyasını korur.
+  Ayrı düzenle, yapay zekânın mevcut karakter dosyasını değiştirmeden bırakır.

@@ -25,6 +25,9 @@ open_a_character_json_file_or_choose_an_ai_from_the_library: Ouvrez un fichier c
 open_character: Ouvrir un personnage
 save_character: Enregistrer le personnage
 save_as: Enregistrer sous
+compare_view: Vue comparée
+show_up_to_three_characters_side_by_side: Afficher jusqu’à trois personnages côte à côte
+add_character: Ajouter un personnage
 plugins: Plugins
 ai_ox_tethers: Attaches à bœufs de l'IA
 controls_the_amount_of_ox_tethers_built: Contrôle le nombre d'attaches à bœufs construites

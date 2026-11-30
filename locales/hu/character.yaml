@@ -9,6 +9,9 @@ unknown_parameters_found: |+
 
 opening_another_character_file: másik karakterfájl megnyitása
 creating_a_new_character: új karakter létrehozása
+removing_this_column: az oszlop eltávolítása
+leaving_the_compare_view: kilépés az összehasonlító nézetből
+file_open_in_column: 'Ez a fájl már meg van nyitva a(z) {{column}} oszlopban.'
 new_character_added_to_the_loaded_ai: Új karakter hozzáadva a betöltött MI-hez
 new_character: Új karakter
 saving: Mentés…
@@ -59,3 +62,11 @@ save_blocked: 'Nincs mentve. Előbb javítsa ezeket a mezőket:
 remove_tactics_fields: A(z) {{number}} AIC Tactics mezőt is eltávolítja ebből a karakterből? Az OK eltávolítja őket; a Mégse csak elrejti.
 problem_share_range: Súlyozott szerepeknél minden arány ennél az erőnél 0 és 100 közötti egész szám kell legyen.
 problem_group_capacity: A Támadás közben legfeljebb {{value}} értékű egész számot igényel a(z) „{{field}}” mezőben.
+tactics_topics:
+  Recruitment: Toborzás
+  Raids: Portyák
+  Attacks: Támadások és célpontok
+  Sieges: Ostromok
+  Patrols: Járőrök
+  LordHunt: Lordvadászat
+  Allies: Szövetségesek segítése

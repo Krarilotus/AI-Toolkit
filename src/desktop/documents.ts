@@ -70,18 +70,21 @@ export async function encodeCastle(request: SaveRequest) {
     throw new Error(tr('native:classic_export_failed', { issues: issues.join('\n') }));
   return new Uint8Array(encodeAiv(document, await loadConfig('aiv_templates.json'), { source }));
 }
+/** A path from the Save As dialog, without writing it. */
+export async function pickSavePath(kind = 'json', defaultPath?: string) {
+  const castle = kind === 'aiv' || kind === 'aivjson';
+  return (
+    (await rpc('pick-path', {
+      save: true,
+      defaultPath: projectDialogPath(defaultPath),
+      filters: castle ? castleSaveFilters(kind) : [{ name: 'JSON', extensions: ['json'] }],
+    })) || undefined
+  );
+}
 export async function save(request: SaveRequest) {
   let path = request.path;
   const castle = request.kind === 'aiv' || request.kind === 'aivjson';
-  if (!path)
-    path =
-      (await rpc('pick-path', {
-        save: true,
-        defaultPath: projectDialogPath(request.defaultPath),
-        filters: castle
-          ? castleSaveFilters(request.kind!)
-          : [{ name: 'JSON', extensions: ['json'] }],
-      })) || undefined;
+  if (!path) path = await pickSavePath(request.kind, request.defaultPath);
   if (!path) return null;
   if (castle) {
     // Native dialogs usually append the chosen filter's extension. If a

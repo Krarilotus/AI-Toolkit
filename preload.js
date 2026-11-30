@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   readResourceIcons: () => ipcRenderer.invoke('read-resource-icons'),
   openFile: (kind) => ipcRenderer.invoke('open-file', kind),
   saveFile: (content, kind = 'json', defaultPath, options = {}) => ipcRenderer.invoke('save-file', { content, kind, defaultPath, ...options }),
+  pickSavePath: () => ipcRenderer.invoke('pick-save-path'),
   quickSaveFile: (data) => ipcRenderer.invoke('quick-save-file', data),
   openNewWindow: () => ipcRenderer.invoke('openNewWindow'),
   loadFileInNewWindow: (kind) => ipcRenderer.invoke('load-file-in-new-window', kind),

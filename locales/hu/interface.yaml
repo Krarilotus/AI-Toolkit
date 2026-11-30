@@ -25,6 +25,9 @@ open_a_character_json_file_or_choose_an_ai_from_the_library: Nyisson meg egy cha
 open_character: Karakter megnyitása
 save_character: Karakter mentése
 save_as: Mentés másként
+compare_view: Összehasonlító nézet
+show_up_to_three_characters_side_by_side: Legfeljebb három karakter egymás mellett
+add_character: Karakter hozzáadása
 plugins: Bővítmények
 ai_ox_tethers: MI ökörkarámok
 controls_the_amount_of_ox_tethers_built: Az épített ökörkarámok számát szabályozza
