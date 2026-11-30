@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.1 - 2026-11-30
+
+### Fixed
+
+- In-app update: the installer waits until the closing editor has exited.
+  Before, a slow exit refused the update with "access denied" and restarted
+  the old version.
+
 ## 0.12.0 - 2026-11-30
 
 ### Changed
