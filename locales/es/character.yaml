@@ -40,7 +40,6 @@ combined_rule: Regla combinada
 condition_entry: Fila {{number}}
 no_conditions: 'Sin filas: se aplican las cuotas por fuerza.'
 matches_always: 'Sin condiciones: esta fila se aplica siempre.'
-rest_any_building: 'Sin porcentajes: las incursiones van a cualquier edificio.'
 uses_provocation_rules: 'Nada añadido: se aplican los umbrales de provocación.'
 add_value: Añadir
 move_up: Subir

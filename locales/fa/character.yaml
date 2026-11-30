@@ -40,7 +40,6 @@ combined_rule: قاعدهٔ ترکیبی
 condition_entry: ردیف {{number}}
 no_conditions: 'ردیفی نیست: سهم‌های هر حالت قدرت اعمال می‌شوند.'
 matches_always: 'شرطی نیست: این ردیف همیشه اعمال می‌شود.'
-rest_any_building: 'درصدی نیست: تاخت‌وتازها به هر ساختمانی می‌روند.'
 uses_provocation_rules: 'چیزی افزوده نشده: آستانه‌های تحریک اعمال می‌شوند.'
 add_value: افزودن
 move_up: بالاتر

@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Seuils de provocation
 RaidFocus_Food: Nourriture (%)
 RaidFocus_Industry: Industrie (%)
 RaidFocus_HighValue: Bâtiments précieux (%)
+RaidFocus_Rest: 'Reste : n’importe quel bâtiment (%)'
 RecruitConditions_When: Conditions
 RecruitConditions_Strength: Force
 RecruitConditions_HomeUnderThreat: Château menacé

@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Kışkırtma eşikleri
 RaidFocus_Food: Yiyecek (%)
 RaidFocus_Industry: Sanayi (%)
 RaidFocus_HighValue: Değerli binalar (%)
+RaidFocus_Rest: 'Kalan: herhangi bir bina (%)'
 RecruitConditions_When: Koşullar
 RecruitConditions_Strength: Güç
 RecruitConditions_HomeUnderThreat: Kale tehdit altında

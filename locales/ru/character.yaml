@@ -40,7 +40,6 @@ combined_rule: Совмещённое правило
 condition_entry: Строка {{number}}
 no_conditions: 'Строк нет: действуют доли по силе.'
 matches_always: 'Условий нет: строка действует всегда.'
-rest_any_building: 'Процентов нет: набеги идут на любые здания.'
 uses_provocation_rules: 'Ничего не добавлено: действуют пороги провокации.'
 add_value: Добавить
 move_up: Выше

@@ -40,7 +40,6 @@ combined_rule: 组合规则
 condition_entry: 第 {{number}} 行
 no_conditions: 无行：按各强度的比例。
 matches_always: 无条件：此行始终适用。
-rest_any_building: 无百分比：袭扰任意建筑。
 uses_provocation_rules: 未添加：使用挑衅判定阈值。
 add_value: 添加
 move_up: 上移

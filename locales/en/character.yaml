@@ -40,7 +40,6 @@ combined_rule: Combined rule
 condition_entry: Row {{number}}
 no_conditions: 'No rows: the strength shares apply.'
 matches_always: 'No conditions: this row always applies.'
-rest_any_building: 'No percentages: raids go for any building.'
 uses_provocation_rules: 'Nothing added: the provocation thresholds apply.'
 add_value: Add
 move_up: Move up

@@ -710,14 +710,14 @@ ProvocationRules_WindowTicks: 两项检查的时间窗口。32–9600，须为 3
 AttackPreparation: 此领主是否在进攻时组建下一波。
 AttackPreparation_Native: 与游戏相同：进攻结束后才准备下一波。
 AttackPreparation_DuringAttack: 军队进攻时在本城准备下一波；本次进攻保持目标。
-RaidTargetPolicy: 此领主的袭扰部队去打哪些建筑。
+RaidTargetPolicy: 此领主的袭扰部队去打哪些建筑。除原版外的每条规则都会显示其他袭扰字段。
 RaidTargetPolicy_Native: 游戏原有的袭扰；其他袭扰字段无效。
 RaidTargetPolicy_NearestReachable: 袭扰部队能到达的最近建筑。
 RaidTargetPolicy_Opportunistic: 按袭扰优先级和风险承受度袭扰防守薄弱的建筑。
 RaidTargetPolicy_RandomNearby: 袭扰一个可到达的随机建筑，再清理其周围建筑。
 RaidGroupCount: 将袭扰部队分成至多 4 组。不额外招募。需要原版以外的袭扰目标选择规则。
 RaidMinGroupSize: 袭扰组出发前需要的兵力。需要原版以外的袭扰目标选择规则。
-RaidFocus: 袭扰偏好哪类建筑。百分比为每类设定份额，合计最多 100；其余袭扰任意建筑。需要择机袭扰或随机选择附近目标。
+RaidFocus: 袭扰偏好哪类建筑，仅用于择机袭扰和随机选择附近目标。百分比：每类为整数，合计最多 100；其余袭扰任意建筑。
 RaidFocus_Any: 任意建筑。
 RaidFocus_Food: 农场和食物建筑。
 RaidFocus_Industry: 资源和生产建筑。

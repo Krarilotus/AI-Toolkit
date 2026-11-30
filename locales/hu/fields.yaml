@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Provokációs küszöbök
 RaidFocus_Food: Élelem (%)
 RaidFocus_Industry: Ipar (%)
 RaidFocus_HighValue: Értékes épületek (%)
+RaidFocus_Rest: 'Maradék: bármely épület (%)'
 RecruitConditions_When: Feltételek
 RecruitConditions_Strength: Erő
 RecruitConditions_HomeUnderThreat: Vár veszélyben

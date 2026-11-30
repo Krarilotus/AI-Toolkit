@@ -40,7 +40,6 @@ combined_rule: Kombinierte Regel
 condition_entry: Zeile {{number}}
 no_conditions: 'Keine Zeilen: Es gelten die Anteile je Stärke.'
 matches_always: 'Keine Bedingungen: Diese Zeile gilt immer.'
-rest_any_building: 'Keine Anteile: Überfälle gelten beliebigen Gebäuden.'
 uses_provocation_rules: 'Nichts hinzugefügt: Es gelten die Schwellen für Provokation.'
 add_value: Hinzufügen
 move_up: Nach oben

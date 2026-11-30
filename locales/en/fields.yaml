@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Provocation thresholds
 RaidFocus_Food: Food (%)
 RaidFocus_Industry: Industry (%)
 RaidFocus_HighValue: High value (%)
+RaidFocus_Rest: 'Rest: any building (%)'
 RecruitConditions_When: Conditions
 RecruitConditions_Strength: Strength
 RecruitConditions_HomeUnderThreat: Home under threat
