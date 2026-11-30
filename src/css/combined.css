@@ -629,6 +629,7 @@ button:disabled { cursor: default; }
 .characterUnitTile {
   display: grid;
   grid-template-rows: 72px auto auto;
+  align-content: start;
   gap: 4px;
   min-width: 0;
   padding: 4px;
@@ -655,9 +656,11 @@ button:disabled { cursor: default; }
   }
   .characterFieldGrid > .characterFieldGroup { grid-column: 1 / -1; }
   .characterFieldGrid > .field.sectionDivider { grid-column-start: 1; }
-  /* Row stripes would form a checkerboard across two columns. */
+  /* Row stripes would form a checkerboard across two columns. A field beside
+     one with sub-values keeps its controls at the top of the row. */
   #characterWorkspace .characterForm .characterFieldGrid > .field {
     grid-template-columns: minmax(0, 1fr) minmax(96px, 170px) 24px;
+    align-content: start;
     gap: 8px;
     padding-inline: 8px 4px;
     background: transparent;
@@ -2124,7 +2127,6 @@ html.dockResizing * { user-select: none !important; }
 
 .characterFieldGroup { font-size: 12px; color: var(--accent-strong); border-top: 1px solid var(--line); margin: 14px 0 6px; padding-top: 10px; }
 /* Object and list values: their sub-values sit below the field as a nested group. */
-.characterFieldGrid > .field.characterRecordField { grid-column: 1 / -1; }
 #characterWorkspace .characterSubvalues {
   grid-column: 1 / -1; display: grid; gap: 2px; margin: 2px 0 4px 10px; padding: 2px 0 2px 10px;
   border: 1px solid transparent; border-inline-start: 2px solid var(--accent-soft); border-radius: var(--radius-sm);

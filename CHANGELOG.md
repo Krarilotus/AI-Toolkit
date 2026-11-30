@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.2 - 2026-11-30
+
+### Fixed
+
+- Character editor: the Tunneler starting-troops tile shows the game's
+  tunneler and 0 when the character has no count, like the other tiles.
+  Entering 0 or nothing leaves the count out of the file.
+- Character editor: fields with sub-values, such as Conditional recruitment
+  weights, sit in the two-column grid like the other fields, with their
+  sub-values directly below.
+
 ## 0.12.1 - 2026-11-30
 
 ### Fixed

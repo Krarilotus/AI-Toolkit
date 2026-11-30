@@ -151,10 +151,12 @@ fn extract_unit_sprites(root: &Path, cache_root: &Path) -> Result<UnitAssets> {
                 .iter()
                 .map(|&(key, name, frame)| (key.to_owned(), name, None, None, Some((frame, None)))),
         )
-        .chain(std::iter::once(poses::MONK_POSE).map(|(key, name, frame)| {
-            let pose = Some((frame, None));
-            (key.to_owned(), name, None, pose, pose)
-        }));
+        .chain(
+            [poses::MONK_POSE, poses::TUNNELER_POSE].map(|(key, name, frame)| {
+                let pose = Some((frame, None));
+                (key.to_owned(), name, None, pose, pose)
+            }),
+        );
     for (key, name, rider, thumbnail, idle_pose) in sources {
         // Thumbnail and idle pose share the same file/palette decode. Mounted
         // troops also share their rider file; never read it once per output.
