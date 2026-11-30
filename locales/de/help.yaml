@@ -896,14 +896,14 @@ ProvocationRules_WindowTicks: Zeitfenster für beide Prüfungen. 32–9600, ein 
 AttackPreparation: Ob dieser Lord seine nächste Welle aufstellt, während er angreift.
 AttackPreparation_Native: 'Wie im Spiel: Die nächste Welle wird nach dem Angriff aufgestellt.'
 AttackPreparation_DuringAttack: Stellt eine nächste Welle daheim auf, während die Armee angreift; behält das Ziel für den Angriff.
-RaidTargetPolicy: Welche Gebäude die Plünderer dieses Lords angehen.
+RaidTargetPolicy: Welche Gebäude die Plünderer dieses Lords angehen. Jede Regel außer Original zeigt die anderen Überfallfelder.
 RaidTargetPolicy_Native: Die Überfälle des Spiels; die anderen Überfallfelder wirken nicht.
 RaidTargetPolicy_NearestReachable: Überfällt das nächste Gebäude, das die Plünderer erreichen.
 RaidTargetPolicy_Opportunistic: Überfällt schwach verteidigte Gebäude, nach Zielprioritäten und Risikobereitschaft.
 RaidTargetPolicy_RandomNearby: Überfällt ein zufälliges erreichbares Gebäude und räumt dann die Gebäude daneben.
 RaidGroupCount: Teilt die Überfalltruppen in bis zu 4 Gruppen. Wirbt keine zusätzlichen Truppen an. Braucht eine Zielwahl für Überfälle außer Original.
 RaidMinGroupSize: Truppen, die eine Überfallgruppe braucht, bevor sie aufbricht. Braucht eine Zielwahl für Überfälle außer Original.
-RaidFocus: Welche Art von Gebäuden Überfälle bevorzugen. Prozentanteile legen einen Anteil je Art fest, zusammen höchstens 100; der Rest gilt beliebigen Gebäuden. Braucht Nach Gelegenheit oder Zufälliges Ziel in der Nähe.
+RaidFocus: 'Welche Art von Gebäuden Überfälle bevorzugen, nur bei Nach Gelegenheit und Zufälliges Ziel in der Nähe. Prozentanteile: ganze Zahlen je Art, zusammen höchstens 100; der Rest gilt beliebigen Gebäuden.'
 RaidFocus_Any: Beliebige Gebäude.
 RaidFocus_Food: Höfe und Nahrungsgebäude.
 RaidFocus_Industry: Rohstoff- und Produktionsgebäude.

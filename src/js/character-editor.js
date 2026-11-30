@@ -354,8 +354,8 @@ function appendCharacterHelp(container, key, spec = optionalCharacterFields[key]
       .filter(([, meaning]) => helpTexts.includes(meaning))
       .map(([label, meaning]) => `${trCharacter(label)}: ${trCharacter(`help:${meaning}`)}`);
     if (meanings.length) messages.push(meanings.join("<br>"));
-    if (Object.hasOwn(optionalCharacterFields, key) && key !== "Tunneler") {
-      const field = optionalCharacterFields[key];
+    const field = Object.hasOwn(optionalCharacterFields, key) && optionalCharacterFields[key];
+    if (field && field.absent === undefined) {
       messages.push(trCharacter(field.moduleSetting || !isAicTacticsField(key) ? "character:optional_override" : "character:optional_vanilla"));
     }
     showHelp(messages.join("<br><br>") || trCharacter("character:no_description_yet"));
@@ -546,6 +546,18 @@ function render(){
   buildForm(data, c);
   window.toolkitI18n.applyTextDirection(c);
   updateHeaderInfo();
+}
+
+// Rebuilds the form with the same sections open, scroll position and focus.
+function renderInPlace() {
+  const form = document.getElementById("form");
+  const open = new Set([...form.querySelectorAll("details[open]")].map(section => section.dataset.name));
+  const focused = document.activeElement?.dataset?.optionalCharacterField;
+  const scroll = form.scrollTop;
+  render();
+  form.querySelectorAll("details").forEach(section => { if (open.has(section.dataset.name)) section.open = true; });
+  form.scrollTop = scroll;
+  if (focused) form.querySelector(`[data-optional-character-field="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function expandAll() {
@@ -798,6 +810,20 @@ function validRecruitConditions(value) {
     && recruitRoles.reduce((total, key) => total + row[key], 0) === 100);
 }
 
+// The choices that make AIC Tactics read other fields (its config/raids.lua,
+// recruitment.lua, targets.lua and personality.lua).
+const raidPolicy = aic => aic.RaidTargetPolicy ?? "Native";
+const recruitSorties = recruitStrengths.map(strength => `RecruitProbSortie${strength}`);
+// A sortie share above 0 without a policy asks for Weighted roles.
+const recruitWeighted = aic => aic.RecruitPolicy === "WeightedRoles"
+  || aic.RecruitPolicy == null && recruitSorties.some(key => aic[key] != null && aic[key] !== 0);
+const attackTargetChoice = aic => isRecord(aic.AttackTargetPolicy) ? aic.AttackTargetPolicy.Choice : aic.AttackTargetPolicy ?? "Inherit";
+const commitmentInTargetPolicy = aic => attackTargetChoice(aic) === "InheritPerAttack"
+  || isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.UntilDefeated === true;
+const provocationRulesUsed = aic => aic.AttackActivation === "AfterProvocation" || attackTargetChoice(aic) === "LastAggressor"
+  || recruitWeighted(aic) && Array.isArray(aic.RecruitConditions)
+    && aic.RecruitConditions.some(row => typeof row?.When?.HomeUnderThreat === "boolean");
+
 function validRaidFocus(value) {
   if (typeof value === "string") return value === "Any" || raidFocusCategories.includes(value);
   if (isEmptyTable(value)) return true;
@@ -814,19 +840,24 @@ function validRaidFocus(value) {
 // (a list of records); a part with `optional` is added from the "+" menu.
 // `absent` is what the reader takes for a missing key: the field shows it, and
 // entering it or nothing removes the key.
+// `shownWhen(record)` tells whether the reader uses the field in the record
+// holding it. An unused field is shown only while the file holds a value, and
+// a change that turns it off removes its value.
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
 const tacticsSetting = { moduleSetting: true };
+const weightedRoles = { shownWhen: recruitWeighted };
+const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
 const optionalCharacterFields = {
   BuildingRepairInterval: { after: "BuildInterval", min: 1, max: 53687091 },
   BuildingRepairMinimumGold: { after: "BuildInterval", min: 0, max: 2147483647 },
   RecruitPolicy: { after: "RecruitProbAttackStrong", values: ["Native", "WeightedRoles"], vanilla: "Native" },
-  RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
-  RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
-  RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
+  RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
+  RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
+  RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitConditions: {
-    after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [],
+    after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [], ...weightedRoles,
     item: {
       max: 8, entry: "character:condition_entry", hint: "character:no_conditions",
       initial: { When: {}, Defense: 25, Raid: 25, Attack: 25, Sortie: 25 },
@@ -839,18 +870,20 @@ const optionalCharacterFields = {
       ]
     }
   },
-  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native" },
-  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native" },
+  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
+  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
   RaidTargetPolicy: { after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
-  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4, vanilla: 1 },
-  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256, vanilla: 4 },
+  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
+  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256, absent: 4, ...raidRule },
+  // `rest` shows what the percentages leave to any building.
   RaidFocus: {
-    after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], vanilla: "Any", validate: validRaidFocus,
-    record: "character:percentages", initial: {}, hint: "character:rest_any_building",
+    after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
+    shownWhen: aic => !["Native", "NearestReachable"].includes(raidPolicy(aic)),
+    record: "character:percentages", initial: Object.fromEntries(raidFocusCategories.map(key => [key, 0])), rest: "RaidFocus_Rest",
     parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
   },
-  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"], vanilla: "Medium" },
-  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], vanilla: "PrimeTarget" },
+  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
+  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
   SafeSiegePlacement: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   ActualSiegeResourcePayment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   CoordinatedSiegeHarassment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
@@ -875,14 +908,19 @@ const optionalCharacterFields = {
       { key: "Choice", name: "AttackTargetPolicy_Choice", values: targetChoices, meanings: "AttackTargetPolicy" },
       { key: "UntilDefeated", name: "AttackTargetPolicy_UntilDefeated", bool: true, initial: true, optional: true },
       { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
+        shownWhen: policy => policy.Choice === "LastAggressor",
         hint: "character:uses_provocation_rules", parts: provocationParts(true) }
     ]
   },
-  AttackTargetCommitment: { after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default" },
+  AttackTargetCommitment: {
+    after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default",
+    shownWhen: aic => !commitmentInTargetPolicy(aic)
+  },
   AttackActivation: { after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
   ProvocationRules: {
     after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
-    initial: provocationDefaults, parts: provocationParts(false)
+    initial: provocationDefaults, parts: provocationParts(false),
+    shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
   },
   AICTactics_LordHuntRetarget: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
   AICTactics_LordHuntSiege: { after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
@@ -926,12 +964,26 @@ function isOptionalCharacterPath(path, key) {
   return path === `aic.${key}` && Object.hasOwn(optionalCharacterFields, key);
 }
 
+const optionalFieldShown = (spec, owner) => !spec.shownWhen || spec.shownWhen(owner) || owner[spec.key] != null;
+const fieldsInUse = (specs, owner) => new Map(specs.filter(spec => spec.shownWhen).map(spec => [spec.key, spec.shownWhen(owner)]));
+
+// After a change of `owner`: removes the values that are no longer used in
+// `chosen` (the owner as the user chose it) and returns the keys whose use
+// changed since `before`.
+function clearUnusedFields(specs, owner, before, chosen = owner) {
+  const turned = [...fieldsInUse(specs, chosen)].filter(([key, used]) => used !== before.get(key));
+  for (const [key, used] of turned) if (!used) delete owner[key];
+  return turned.map(([key]) => key);
+}
+
+const optionalCharacterSpecs = Object.entries(optionalCharacterFields).map(([key, field]) => ({ ...field, key }));
+
 function placeOptionalCharacterFields(flat) {
   return flat.flatMap(row => {
     const prefix = row.path.slice(0, -row.key.length);
-    const fields = Object.entries(optionalCharacterFields)
-      .filter(([key, field]) => field.after === row.key && isOptionalCharacterPath(prefix + key, key))
-      .map(([key]) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
+    const fields = optionalCharacterSpecs
+      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent))
+      .map(({ key }) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
     return [row, ...fields];
   });
 }
@@ -958,9 +1010,7 @@ function aicTacticsProblems(aic) {
   }
   for (const key of rejectedDrafts.keys()) add(key, "character:problem_not_saved");
 
-  const sorties = recruitStrengths.map(strength => `RecruitProbSortie${strength}`);
-  const weighted = aic.RecruitPolicy === "WeightedRoles"
-    || !has("RecruitPolicy") && sorties.some(key => has(key) && aic[key] !== 0);
+  const weighted = recruitWeighted(aic);
   if (weighted && !has("RecruitPolicy")) add("RecruitPolicy", "character:problem_implicit_weighted", {}, false);
   if (weighted) {
     for (const strength of recruitStrengths) {
@@ -971,7 +1021,7 @@ function aicTacticsProblems(aic) {
     }
   } else {
     const nativeValues = { RecruitConditions: [], DefRecruitComposition: "Native", RecruitInitialDefenseMonths: "Native",
-      ...Object.fromEntries(sorties.map(key => [key, 0])) };
+      ...Object.fromEntries(recruitSorties.map(key => [key, 0])) };
     for (const [key, native] of Object.entries(nativeValues)) {
       const value = aic[key];
       if (value != null && value !== native && !isEmptyTable(value)) {
@@ -980,31 +1030,26 @@ function aicTacticsProblems(aic) {
     }
   }
 
-  const raidPolicy = aic.RaidTargetPolicy ?? "Native";
-  if (raidPolicy === "Native") {
-    for (const [key, native] of Object.entries({ RaidGroupCount: 1, RaidMinGroupSize: 4, RaidFocus: "Any", RaidRiskTolerance: "Medium", RaidEnemyScope: "PrimeTarget" })) {
-      if (has(key) && aic[key] !== native) add(key, "character:problem_needs_other", { field: "RaidTargetPolicy", value: "options:Native" });
+  const raids = raidPolicy(aic);
+  if (raids === "Native") {
+    for (const key of ["RaidGroupCount", "RaidMinGroupSize", "RaidFocus", "RaidRiskTolerance", "RaidEnemyScope"]) {
+      if (has(key) && aic[key] !== optionalCharacterFields[key].absent) add(key, "character:problem_needs_other", { field: "RaidTargetPolicy", value: "options:Native" });
     }
-  } else if (raidPolicy === "NearestReachable" && has("RaidFocus") && aic.RaidFocus !== "Any") {
+  } else if (raids === "NearestReachable" && has("RaidFocus") && aic.RaidFocus !== "Any") {
     add("RaidFocus", "character:problem_needs_other", { field: "RaidTargetPolicy", value: "options:NearestReachable" });
   }
 
   const policy = aic.AttackTargetPolicy;
-  const choice = isRecord(policy) ? policy.Choice : policy ?? "Inherit";
   const vanillaRules = rules => isRecord(rules) && Object.keys(withoutNulls(rules)).every(key => Object.hasOwn(provocationDefaults, key))
     && Object.entries(provocationDefaults).every(([key, number]) => rules[key] === number);
   if (isRecord(policy) && policy.Provocation != null && has("ProvocationRules") && !vanillaRules(aic.ProvocationRules)) {
     add("AttackTargetPolicy", "character:problem_conflict", { field: "ProvocationRules" });
   }
-  const embeddedCommitment = choice === "InheritPerAttack" || isRecord(policy) && policy.UntilDefeated === true;
-  if (embeddedCommitment && has("AttackTargetCommitment") && aic.AttackTargetCommitment !== "Default") {
+  if (commitmentInTargetPolicy(aic) && has("AttackTargetCommitment") && aic.AttackTargetCommitment !== "Default") {
     add("AttackTargetCommitment", "character:problem_conflict", { field: "AttackTargetPolicy" });
   }
-  if (has("ProvocationRules") && !vanillaRules(aic.ProvocationRules)) {
-    const used = aic.AttackActivation === "AfterProvocation" || choice === "LastAggressor"
-      || weighted && Array.isArray(aic.RecruitConditions)
-        && aic.RecruitConditions.some(row => typeof row?.When?.HomeUnderThreat === "boolean");
-    if (!used) add("ProvocationRules", "character:problem_provocation_unused");
+  if (has("ProvocationRules") && !vanillaRules(aic.ProvocationRules) && !provocationRulesUsed(aic)) {
+    add("ProvocationRules", "character:problem_provocation_unused");
   }
 
   if (aic.SafeSiegePlacement === false) {
@@ -1141,18 +1186,50 @@ function subvalueHint(key) {
   return hint;
 }
 
+// The share of 100 that the percentage parts of `body` leave, updated as
+// they are typed.
+function restRow(name, body) {
+  const row = document.createElement("div");
+  row.className = "field";
+  const output = document.createElement("output");
+  output.setAttribute("aria-label", characterFieldLabel(name));
+  output.dataset.i18nAttrs = `aria-label=fields:${name}`;
+  body.oninput = () => {
+    const shares = [...body.querySelectorAll(":scope > .field > input[inputmode='numeric']")]
+      .map(input => input.value.trim() === "" ? NaN : Number(input.value));
+    const rest = 100 - shares.reduce((total, share) => total + share, 0);
+    output.value = Number.isFinite(rest) ? String(rest) : "";
+    markInvalid(output, !(rest >= 0));
+    markInvalid(body, !(rest >= 0 && shares.every(share => integerInRange(share, 0, 100))));
+  };
+  row.append(subvalueLabel(name), output, document.createElement("span"));
+  return row;
+}
+
 // One labelled control per part of `owner`, the record being edited.
 function fillRecordBody(body, spec, owner, changed) {
   body.replaceChildren();
   const refill = () => fillRecordBody(body, spec, owner, changed);
-  const present = spec.parts.filter(part => !part.optional || owner[part.key] != null);
-  for (const part of present) body.appendChild(createSubvalueField(part, owner, changed, part.optional && (() => {
-    delete owner[part.key];
+  // A change that turns a part's use on or off shows or removes that part.
+  let inUse = fieldsInUse(spec.parts, owner);
+  const partChanged = () => {
+    const turned = clearUnusedFields(spec.parts, owner, inUse);
+    inUse = fieldsInUse(spec.parts, owner);
     changed();
+    return turned.length > 0;
+  };
+  const present = spec.parts.filter(part => (!part.optional || owner[part.key] != null) && optionalFieldShown(part, owner));
+  for (const part of present) body.appendChild(createSubvalueField(part, owner, () => partChanged() && refill(), part.optional && (() => {
+    delete owner[part.key];
+    partChanged();
     refill();
   })));
-  const missing = spec.parts.filter(part => part.optional && owner[part.key] == null);
+  const missing = spec.parts.filter(part => part.optional && owner[part.key] == null && optionalFieldShown(part, owner));
   if (spec.hint && present.length === 0) body.appendChild(subvalueHint(spec.hint));
+  if (spec.rest) {
+    body.appendChild(restRow(spec.rest, body));
+    body.oninput();
+  }
   if (missing.length === 0) return;
   const add = document.createElement("select");
   add.className = "characterSubvalueAdd";
@@ -1170,7 +1247,7 @@ function fillRecordBody(body, spec, owner, changed) {
     const part = missing.find(candidate => candidate.key === add.value);
     if (!part) return;
     owner[part.key] = copyValue(part.initial);
-    changed();
+    partChanged();
     refill();
   };
   body.appendChild(add);
@@ -1284,9 +1361,17 @@ function createOptionalCharacterInput(key, value, parent) {
       rejectedDrafts.set(key, shown);
       return refreshAicProblems();
     }
+    const inUse = fieldsInUse(optionalCharacterSpecs, parent);
     if (next === undefined) delete parent[key];
     else parent[key] = next;
-    updateHeaderInfo();
+    // Fields this choice turns on appear; the ones it turns off lose their
+    // values. A choice saved as an absent key still counts as chosen, since
+    // other fields can give an absent key another meaning.
+    const chosen = next === undefined && shown !== undefined ? { ...parent, [key]: shown } : parent;
+    const turned = clearUnusedFields(optionalCharacterSpecs, parent, inUse, chosen);
+    for (const other of turned) if (parent[other] == null) rejectedDrafts.delete(other);
+    if (turned.length) renderInPlace();
+    else updateHeaderInfo();
   };
   const raw = compound && value !== null && typeof value === "object" && !subvalueShapeKnown(field, value);
   let input;
@@ -1294,11 +1379,13 @@ function createOptionalCharacterInput(key, value, parent) {
   if (field.values || (compound && !raw)) {
     const record = Symbol("record");
     const draftValue = compound && pending !== null && typeof pending === "object" ? pending : value;
-    // Without a module setting an absent value is the game's value, so that choice stands for both.
-    const vanillaChoice = inherit === "common:state.vanilla" && (field.values || []).some(choice => Object.is(choice, field.vanilla));
+    // The choice that an absent value means stands for both: `absent`, or the
+    // game's value where no module setting applies.
+    const absent = field.absent ?? (inherit === "common:state.vanilla" ? field.vanilla : undefined);
+    const absentChoice = absent !== undefined && (field.values || []).some(choice => Object.is(choice, absent));
     const selected = compound && draftValue !== null && typeof draftValue === "object" ? record
-      : value ?? (vanillaChoice ? field.vanilla : undefined);
-    input = createChoiceSelect(field, [...(vanillaChoice ? [] : [undefined]), ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
+      : value ?? (absentChoice ? absent : undefined);
+    input = createChoiceSelect(field, [...(absentChoice ? [] : [undefined]), ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
     // The sub-values of an object or list value, below the dropdown.
     const showSubvalues = draft => {
       const next = draft === null ? document.createElement("div") : subvalueBody(field, draft, () => commit(copyValue(draft)));
@@ -1317,7 +1404,8 @@ function createOptionalCharacterInput(key, value, parent) {
       shownChoice = choice;
       const draft = choice === record ? copyValue(field.initial) : null;
       if (compound) showSubvalues(draft);
-      commit(draft !== null ? copyValue(draft) : vanillaChoice && Object.is(choice, field.vanilla) ? undefined : choice);
+      if (draft !== null) commit(copyValue(draft));
+      else commit(absentChoice && Object.is(choice, absent) ? undefined : choice, choice);
     };
   } else {
     input = document.createElement(raw ? "textarea" : "input");

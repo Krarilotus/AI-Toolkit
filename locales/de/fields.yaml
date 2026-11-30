@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Schwellen für Provokation
 RaidFocus_Food: Nahrung (%)
 RaidFocus_Industry: Industrie (%)
 RaidFocus_HighValue: Wertvolle Gebäude (%)
+RaidFocus_Rest: 'Rest: beliebige Gebäude (%)'
 RecruitConditions_When: Bedingungen
 RecruitConditions_Strength: Stärke
 RecruitConditions_HomeUnderThreat: Heimat bedroht

@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: آستانه‌های تحریک
 RaidFocus_Food: غذا (%)
 RaidFocus_Industry: صنعت (%)
 RaidFocus_HighValue: ساختمان‌های ارزشمند (%)
+RaidFocus_Rest: 'باقی: هر ساختمانی (%)'
 RecruitConditions_When: شرط‌ها
 RecruitConditions_Strength: قدرت
 RecruitConditions_HomeUnderThreat: قلعه در خطر

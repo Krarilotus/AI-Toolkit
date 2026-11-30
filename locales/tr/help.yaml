@@ -770,14 +770,14 @@ ProvocationRules_WindowTicks: İki kontrolün zaman aralığı. 32–9600, 32'ni
 AttackPreparation: Bu lordun saldırırken bir sonraki dalgayı toplayıp toplamadığı.
 AttackPreparation_Native: 'Oyundaki gibi: sonraki dalga saldırıdan sonra hazırlanır.'
 AttackPreparation_DuringAttack: Ordu saldırırken evde bir sonraki dalgayı hazırlar; saldırının hedefini korur.
-RaidTargetPolicy: Bu lordun akıncılarının hangi binalara gittiği.
+RaidTargetPolicy: Bu lordun akıncılarının hangi binalara gittiği. Orijinal dışındaki her kural diğer akın alanlarını gösterir.
 RaidTargetPolicy_Native: Oyunun akınları; diğer akın alanları etkisizdir.
 RaidTargetPolicy_NearestReachable: Akıncıların ulaşabildiği en yakın binaya akın eder.
 RaidTargetPolicy_Opportunistic: Zayıf savunulan binalara, önceliklere ve risk toleransına göre akın eder.
 RaidTargetPolicy_RandomNearby: Ulaşılabilir rastgele bir binaya, sonra yakınındaki binalara akın eder.
 RaidGroupCount: Akın birliklerini en fazla 4 gruba böler. Ek asker almaz. Orijinal dışında bir akın hedefi seçimi gerekir.
 RaidMinGroupSize: Bir akın grubunun yola çıkmadan önce gereken asker sayısı. Orijinal dışında bir akın hedefi seçimi gerekir.
-RaidFocus: Akınların hangi tür binaları tercih ettiği. Yüzdeler tür başına pay verir, toplam en fazla 100; kalan herhangi bir binaya gider. Fırsata göre ya da Rastgele yakın hedef akınları gerekir.
+RaidFocus: 'Akınların hangi tür binaları tercih ettiği; yalnızca Fırsata göre ve Rastgele yakın hedef için. Yüzdeler: tür başına tam sayı, toplam en fazla 100; kalan herhangi bir binaya gider.'
 RaidFocus_Any: Herhangi bir bina.
 RaidFocus_Food: Çiftlikler ve yiyecek binaları.
 RaidFocus_Industry: Kaynak ve üretim binaları.

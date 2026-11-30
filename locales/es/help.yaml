@@ -821,14 +821,14 @@ ProvocationRules_WindowTicks: Ventana de tiempo de ambas comprobaciones. 32–96
 AttackPreparation: Si este señor forma su siguiente oleada mientras ataca.
 AttackPreparation_Native: 'Como el juego: la siguiente oleada se prepara tras el ataque.'
 AttackPreparation_DuringAttack: Prepara una siguiente oleada en casa mientras el ejército ataca; mantiene el objetivo del ataque.
-RaidTargetPolicy: A qué edificios van los saqueadores de este señor.
+RaidTargetPolicy: A qué edificios van los saqueadores de este señor. Toda regla salvo Original muestra los demás campos de incursión.
 RaidTargetPolicy_Native: Las incursiones del juego; los demás campos de incursión no hacen nada.
 RaidTargetPolicy_NearestReachable: Saquea el edificio más cercano al que llegan los saqueadores.
 RaidTargetPolicy_Opportunistic: Saquea edificios poco defendidos, según prioridades y tolerancia al riesgo.
 RaidTargetPolicy_RandomNearby: Saquea un edificio accesible al azar y luego los edificios cercanos.
 RaidGroupCount: Divide las tropas de incursión en hasta 4 grupos. No contrata tropas extra. Requiere una regla de objetivos de incursión distinta de Original.
 RaidMinGroupSize: Tropas que necesita un grupo de incursión antes de salir. Requiere una regla de objetivos de incursión distinta de Original.
-RaidFocus: Qué tipo de edificio prefieren las incursiones. Los porcentajes fijan una cuota por tipo, 100 como máximo en total; el resto va a cualquier edificio. Requiere incursiones Según la oportunidad u Objetivo cercano al azar.
+RaidFocus: 'Qué tipo de edificio prefieren las incursiones, solo con Según la oportunidad y Objetivo cercano al azar. Porcentajes: números enteros por tipo, 100 como máximo en total; el resto va a cualquier edificio.'
 RaidFocus_Any: Cualquier edificio.
 RaidFocus_Food: Granjas y edificios de comida.
 RaidFocus_Industry: Edificios de recursos y producción.

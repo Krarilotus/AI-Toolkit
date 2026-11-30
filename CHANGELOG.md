@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.3 - 2026-11-30
+
+### Fixed
+
+- Character editor: AIC Tactics fields appear only when the lord's choices
+  make the module read them, and a choice that turns a field off removes its
+  value. The other raid fields show only for a raid targeting rule other than
+  Native; raid target priorities only for Opportunistic and Random nearby.
+- Character editor: raid target percentages start at 0 for Food, Industry
+  and High value, and a Rest line shows the share left to any building as
+  you type. A total above 100 is marked and not saved.
 ## 0.12.2 - 2026-11-30
 
 ### Fixed

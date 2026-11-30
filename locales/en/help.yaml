@@ -991,14 +991,14 @@ ProvocationRules_WindowTicks: Time window for both checks. 32–9600, a multiple
 AttackPreparation: Whether this lord raises his next wave while attacking.
 AttackPreparation_Native: 'As the game does: the next wave is prepared after the attack.'
 AttackPreparation_DuringAttack: Prepares one next wave at home while the army attacks; keeps the target for the attack.
-RaidTargetPolicy: Which buildings this lord's raiders go for.
+RaidTargetPolicy: Which buildings this lord's raiders go for. Every rule except Native shows the other raid fields.
 RaidTargetPolicy_Native: The game's raids; the other raid fields do nothing.
 RaidTargetPolicy_NearestReachable: Raids the nearest building the raiders can reach.
 RaidTargetPolicy_Opportunistic: Raids weakly defended buildings, by raid priorities and risk tolerance.
 RaidTargetPolicy_RandomNearby: Raids a random reachable building, then clears the buildings near it.
 RaidGroupCount: Splits the raid troops into up to 4 groups. Hires no extra troops. Needs a raid targeting rule other than Native.
 RaidMinGroupSize: Troops a raid group needs before it leaves. Needs a raid targeting rule other than Native.
-RaidFocus: Which kind of building raids prefer. Percentages set a share per kind, at most 100 in total; the rest goes to any building. Needs Opportunistic or Random nearby raids.
+RaidFocus: 'Which kind of building raids prefer, for Opportunistic and Random nearby only. Percentages: whole numbers per kind, at most 100 in total; the rest goes to any building.'
 RaidFocus_Any: Any building.
 RaidFocus_Food: Farms and food buildings.
 RaidFocus_Industry: Resource and production buildings.

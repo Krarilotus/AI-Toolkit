@@ -40,7 +40,6 @@ combined_rule: Összetett szabály
 condition_entry: '{{number}}. sor'
 no_conditions: 'Nincs sor: az erő szerinti arányok érvényesek.'
 matches_always: 'Nincs feltétel: ez a sor mindig érvényes.'
-rest_any_building: 'Nincs százalék: a portyák bármely épületre mennek.'
 uses_provocation_rules: 'Nincs hozzáadva: a provokációs küszöbök érvényesek.'
 add_value: Hozzáadás
 move_up: Feljebb

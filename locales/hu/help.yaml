@@ -902,14 +902,14 @@ ProvocationRules_WindowTicks: A két ellenőrzés időablaka. 32–9600, 32 töb
 AttackPreparation: Felállítja-e ez a lord a következő hullámot támadás közben.
 AttackPreparation_Native: 'Ahogy a játék: a következő hullám a támadás után készül.'
 AttackPreparation_DuringAttack: Otthon felkészít egy következő hullámot, amíg a sereg támad; a támadás célját megtartja.
-RaidTargetPolicy: Mely épületekre mennek e lord portyázói.
+RaidTargetPolicy: Mely épületekre mennek e lord portyázói. Az Eredeti kivételével minden szabály megmutatja a többi portyamezőt.
 RaidTargetPolicy_Native: A játék portyái; a többi portyamező hatástalan.
 RaidTargetPolicy_NearestReachable: A legközelebbi elérhető épületet portyázza.
 RaidTargetPolicy_Opportunistic: Gyengén védett épületeket portyáz, a prioritások és a kockázattűrés szerint.
 RaidTargetPolicy_RandomNearby: Egy véletlen elérhető épületet portyáz, majd a közeli épületeket.
 RaidGroupCount: Legfeljebb 4 csoportra osztja a portyázókat. Nem toboroz plusz csapatot. Eredetitől eltérő portyacél-választás kell hozzá.
 RaidMinGroupSize: Ennyi csapat kell egy portyacsoportnak indulás előtt. Eredetitől eltérő portyacél-választás kell hozzá.
-RaidFocus: Milyen épületeket részesítenek előnyben a portyák. A százalékok fajtánként arányt adnak, összesen legfeljebb 100; a maradék bármely épületre megy. Alkalom szerint vagy Véletlen közeli cél portyák kellenek hozzá.
+RaidFocus: 'Milyen épületeket részesítenek előnyben a portyák, csak Alkalom szerint és Véletlen közeli cél esetén. Százalékok: fajtánként egész szám, összesen legfeljebb 100; a maradék bármely épületre megy.'
 RaidFocus_Any: Bármely épület.
 RaidFocus_Food: Tanyák és élelmiszer-épületek.
 RaidFocus_Industry: Nyersanyag- és termelő épületek.

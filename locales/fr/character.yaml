@@ -40,7 +40,6 @@ combined_rule: Règle combinée
 condition_entry: Ligne {{number}}
 no_conditions: 'Aucune ligne : les parts par force s’appliquent.'
 matches_always: 'Aucune condition : cette ligne s’applique toujours.'
-rest_any_building: 'Aucun pourcentage : les raids visent n’importe quel bâtiment.'
 uses_provocation_rules: 'Rien d’ajouté : les seuils de provocation s’appliquent.'
 add_value: Ajouter
 move_up: Monter

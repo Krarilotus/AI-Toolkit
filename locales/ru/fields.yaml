@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Пороги провокации
 RaidFocus_Food: Еда (%)
 RaidFocus_Industry: Производство (%)
 RaidFocus_HighValue: Ценные здания (%)
+RaidFocus_Rest: 'Остаток: любые здания (%)'
 RecruitConditions_When: Условия
 RecruitConditions_Strength: Сила
 RecruitConditions_HomeUnderThreat: Угроза замку

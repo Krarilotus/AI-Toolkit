@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: 挑衅判定阈值
 RaidFocus_Food: 食物（%）
 RaidFocus_Industry: 工业（%）
 RaidFocus_HighValue: 高价值建筑（%）
+RaidFocus_Rest: 其余：任意建筑（%）
 RecruitConditions_When: 条件
 RecruitConditions_Strength: 强度
 RecruitConditions_HomeUnderThreat: 本城受威胁

@@ -849,14 +849,14 @@ ProvocationRules_WindowTicks: Fenêtre de temps des deux contrôles. 32–9600, 
 AttackPreparation: Si ce seigneur lève sa vague suivante pendant qu’il attaque.
 AttackPreparation_Native: 'Comme le jeu : la vague suivante est préparée après l’attaque.'
 AttackPreparation_DuringAttack: Prépare une vague suivante au château pendant que l’armée attaque ; garde la cible pour l’attaque.
-RaidTargetPolicy: Quels bâtiments visent les pillards de ce seigneur.
+RaidTargetPolicy: Quels bâtiments visent les pillards de ce seigneur. Toute règle sauf Natif affiche les autres champs de raid.
 RaidTargetPolicy_Native: Les raids du jeu ; les autres champs de raid sont sans effet.
 RaidTargetPolicy_NearestReachable: Pille le bâtiment le plus proche que les pillards peuvent atteindre.
 RaidTargetPolicy_Opportunistic: Pille les bâtiments peu défendus, selon les priorités et la tolérance au risque.
 RaidTargetPolicy_RandomNearby: Pille un bâtiment accessible au hasard, puis les bâtiments voisins.
 RaidGroupCount: Répartit les troupes de raid en 4 groupes au plus. Ne recrute pas de troupes en plus. Nécessite une règle de ciblage des raids autre que Natif.
 RaidMinGroupSize: Troupes nécessaires à un groupe de raid avant son départ. Nécessite une règle de ciblage des raids autre que Natif.
-RaidFocus: Quel type de bâtiment les raids préfèrent. Les pourcentages fixent une part par type, 100 au plus au total ; le reste va à n’importe quel bâtiment. Nécessite les raids Selon l’occasion ou Cible proche au hasard.
+RaidFocus: 'Quel type de bâtiment les raids préfèrent, seulement avec Selon l’occasion et Cible proche au hasard. Pourcentages : nombres entiers par type, 100 au plus au total ; le reste va à n’importe quel bâtiment.'
 RaidFocus_Any: N’importe quel bâtiment.
 RaidFocus_Food: Fermes et bâtiments de nourriture.
 RaidFocus_Industry: Bâtiments de ressources et de production.

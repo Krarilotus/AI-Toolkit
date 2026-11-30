@@ -40,7 +40,6 @@ combined_rule: Birleşik kural
 condition_entry: Satır {{number}}
 no_conditions: 'Satır yok: güce göre paylar geçerli.'
 matches_always: 'Koşul yok: bu satır her zaman geçerli.'
-rest_any_building: 'Yüzde yok: akınlar herhangi bir binaya gider.'
 uses_provocation_rules: 'Bir şey eklenmedi: kışkırtma eşikleri geçerli.'
 add_value: Ekle
 move_up: Yukarı taşı

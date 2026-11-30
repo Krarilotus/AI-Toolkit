@@ -292,6 +292,7 @@ AttackTargetPolicy_Provocation: Umbrales de provocación
 RaidFocus_Food: Comida (%)
 RaidFocus_Industry: Industria (%)
 RaidFocus_HighValue: Edificios valiosos (%)
+RaidFocus_Rest: 'Resto: cualquier edificio (%)'
 RecruitConditions_When: Condiciones
 RecruitConditions_Strength: Fuerza
 RecruitConditions_HomeUnderThreat: Castillo amenazado
