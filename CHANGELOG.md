@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.1 - 2026-11-30
+
+### Added
+
+- Character editor, AIC Tactics › Ally support: four relief fields for the
+  coming AIC Tactics release. Top up the relief as recruits arrive or send one
+  group; which events bring it home (own home threatened, own wave ready, ally
+  calm again); the most months it stays; the months before it helps again.
+
 ## 0.13.0 - 2026-11-30
 
 ### Added
