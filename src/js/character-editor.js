@@ -84,6 +84,7 @@ const characterReady = init();
 characterReady.catch(() => {});
 
 function standardTemplate() {
+  commitTypedInput();
   activeTemplate = template;
   activeGroupBreaks = groupBreaks;
   activeSections = sections;
@@ -96,6 +97,7 @@ function standardTemplate() {
 }
 
 function orderedTemplate() {
+  commitTypedInput();
   activeTemplate = templateOrdered;
   activeGroupBreaks = groupBreaksOrdered;
   activeSections = sectionsOrdered;
@@ -142,20 +144,35 @@ let AIName = "";
 let savedCharacterSnapshot = null;
 
 // Compare view: up to three characters side by side, `null` when off. The
-// variables above hold the active character; each entry keeps one
-// character's state while another is active.
+// variables above and `troopBehaviour` hold the active character; its entry
+// is `activeDocument`, and each other entry keeps one character's state.
 const MAX_COMPARE_COLUMNS = 3;
 let compareDocuments = null;
-let activeDocument = null;
+let activeDocument = {};
 
 function characterState() {
-  return { data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts };
+  return { data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts, troopBehaviour };
 }
 
 function useDocument(entry) {
-  if (activeDocument) Object.assign(activeDocument, characterState());
-  ({ data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts } = entry);
+  commitTypedInput();
+  Object.assign(activeDocument, characterState());
+  ({ data, currentFilePath, AIName, savedCharacterSnapshot, rejectedDrafts, troopBehaviour } = entry);
   activeDocument = entry;
+}
+
+const documentPath = entry => entry === activeDocument ? currentFilePath : entry.currentFilePath;
+
+// The two parent folders of a character file, e.g. hard/Sultan.
+const characterFolders = path => String(path || "").split(/[\\/]/).slice(-3, -1).join("/")
+  || trCharacter("interface:no_character_loaded");
+
+// Refuses a file that another compare column has open.
+function openInOtherColumn(path, owner = activeDocument) {
+  const other = path && compareDocuments?.find(entry => entry !== owner && documentPath(entry)
+    && normalizedPath(documentPath(entry)) === normalizedPath(path));
+  if (other) alert(trCharacter("character:file_open_in_column", { column: characterFolders(documentPath(other)) }));
+  return Boolean(other);
 }
 
 // Runs `apply(index)` with each shown character active in turn.
@@ -580,6 +597,7 @@ function buildForm(obj, container) {
 }
 
 function render(){
+  commitTypedInput();
   const c = document.getElementById("form");
   c.innerHTML = "";
   c.classList.toggle("characterCompare", Boolean(compareDocuments));
@@ -725,10 +743,9 @@ function updateCompareView() {
     characters.push(data);
     const column = form.querySelector(`.characterCompareColumn[data-column="${index}"]`);
     if (!column) return;
-    const folders = String(currentFilePath || "").split(/[\\/]/).slice(-3, -1).join("/");
+    const path = currentFilePath;
     const dirty = isCharacterDirty() ? " *" : "";
-    window.toolkitI18n.bindText(column.querySelector(".characterCompareName"), () =>
-      (folders || trCharacter("interface:no_character_loaded")) + dirty);
+    window.toolkitI18n.bindText(column.querySelector(".characterCompareName"), () => characterFolders(path) + dirty);
     column.title = currentFilePath || "";
     column.classList.toggle("active", index === active);
     column.querySelector("input").checked = index === active;
@@ -765,14 +782,15 @@ async function confirmCompareColumns(entries, action) {
 }
 
 async function setCompareView(enabled) {
+  commitTypedInput();
   if (enabled && !compareDocuments) {
-    activeDocument = characterState();
+    Object.assign(activeDocument, characterState());
     compareDocuments = [activeDocument];
   } else if (!enabled && compareDocuments) {
     const others = compareDocuments.filter(entry => entry !== activeDocument);
     if (await confirmCompareColumns(others, trCharacter("character:leaving_the_compare_view"))) {
       compareDocuments = null;
-      activeDocument = null;
+      document.getElementById("toggleTroops").checked = troopBehaviour;
     }
   }
   document.getElementById("characterCompareToggle").checked = Boolean(compareDocuments);
@@ -783,7 +801,7 @@ async function setCompareView(enabled) {
 async function addCompareColumn() {
   const previous = activeDocument;
   const entry = { data: JSON.parse(JSON.stringify(template)), currentFilePath: null, AIName: "",
-    savedCharacterSnapshot: null, rejectedDrafts: new Map() };
+    savedCharacterSnapshot: null, rejectedDrafts: new Map(), troopBehaviour: true };
   compareDocuments.push(entry);
   useDocument(entry);
   if (await loadFile()) return;
@@ -813,11 +831,12 @@ function collapseAll() {
   });
 }
 
-// Plugins whose switch is remembered per character file: switch id → storage name.
-const rememberedPluginToggles = { toggleTroops: "troop" };
-
 function pluginPreferenceKey(plugin, path) {
-  return path ? `character-${plugin}-plugin:` + String(path).replace(/\\/g, "/").toLowerCase() : null;
+  return path ? `character-${plugin}-plugin:` + normalizedPath(path) : null;
+}
+
+function normalizedPath(path) {
+  return String(path).replace(/\\/g, "/").toLowerCase();
 }
 
 function loadPluginPreference(plugin, path) {
@@ -836,15 +855,14 @@ function loadFromContent(content, path, options = {}) {
   data = JSON.parse(content);
   hasCharacterDocument = true;
   rejectedDrafts.clear();
+  troopBehaviour = loadPluginPreference("troop", path);
   // The plugin switches cover every column; a compare column only turns
   // AIC Tactics on for its fields.
   const tactics = Object.keys(data.aic || {}).some(isAicTacticsField);
   if (compareDocuments) {
     if (tactics) document.getElementById("toggleTactics").checked = true;
   } else {
-    for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-      document.getElementById(id).checked = loadPluginPreference(plugin, path);
-    }
+    document.getElementById("toggleTroops").checked = troopBehaviour;
     document.getElementById("toggleTactics").checked = tactics;
   }
 
@@ -872,11 +890,13 @@ markCharacterSaved();
 }
 
 async function loadFile() {
+  commitTypedInput();
   if (!await window.unsavedChanges?.confirmEditor('character', trCharacter("character:opening_another_character_file"))) return false;
   const result = await window.electronAPI.openFile();
   if (!result) return false;
 
   const { content, path } = result;
+  if (openInOtherColumn(path)) return false;
 
   try {
     JSON.parse(content);
@@ -900,6 +920,7 @@ async function loadFile() {
 
 async function newCharacterFile() {
   if (!isInitialized) return false;
+  commitTypedInput();
   if (!await window.unsavedChanges?.confirmEditor('character', trCharacter("character:creating_a_new_character"))) return false;
   const disposition = await window.ucpLibrary?.chooseDocumentDisposition?.('character', 'new') || 'separate';
   if (disposition === 'cancel') return false;
@@ -922,7 +943,7 @@ async function newCharacterFile() {
   document.getElementById('search').value = '';
   document.getElementById('toggleOx').checked = true;
   document.getElementById('toggleRun').checked = true;
-  document.getElementById('toggleTroops').checked = true;
+  document.getElementById('toggleTroops').checked = troopBehaviour = true;
   document.getElementById('toggleTactics').checked = true;
   showCharacterName();
   setActiveTemplateButton('standard');
@@ -1108,7 +1129,7 @@ const optionalCharacterFields = {
   RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitConditions: {
-    topic: "Recruitment", after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [], ...weightedRoles,
+    after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [], ...weightedRoles,
     item: {
       max: 8, entry: "character:condition_entry", hint: "character:no_conditions",
       initial: { When: {}, Defense: 25, Raid: 25, Attack: 25, Sortie: 25 },
@@ -1121,7 +1142,7 @@ const optionalCharacterFields = {
       ]
     }
   },
-  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
+  DefRecruitComposition: { after: "DefUnit8", values: ["Native", "PreserveSlots"], vanilla: "Native", ...weightedRoles },
   RecruitInitialDefenseMonths: { topic: "Recruitment", after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native", ...weightedRoles },
   RaidTargetPolicy: { topic: "Raids", after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
   RaidGroupCount: { topic: "Raids", after: "RaidUnitsBase", min: 1, max: 4, absent: 1, ...raidRule },
@@ -1347,14 +1368,19 @@ function refreshAicProblems() {
 }
 
 // Every write of the character (Save, Save as, Update My AI) passes here.
-function characterSaveAllowed() {
-  // A text field with typed, uncommitted input commits it first.
+// A text field with typed, uncommitted input commits it. Writes, unsaved
+// checks, column switches and replacing the character call this first.
+function commitTypedInput() {
   const typed = uncommittedInput;
   uncommittedInput = null;
   if (typed?.isConnected) {
     typed.dispatchEvent(new Event("change", { bubbles: true }));
     typed.blur();
   }
+}
+
+function characterSaveAllowed() {
+  commitTypedInput();
   const blocking = aicTacticsProblems(data?.aic || {}).filter(problem => problem.block);
   if (blocking.length === 0) return true;
   if (!document.getElementById("toggleTactics").checked) {
@@ -1722,6 +1748,10 @@ function omitInheritedTroopFields(output) {
   return output;
 }
 
+// Whether the active character's file keeps its AIV troop behaviour
+// overrides; in compare view each file keeps its own setting.
+let troopBehaviour = true;
+
 function prepareOutputData() {
   let output = JSON.parse(JSON.stringify(data));
 
@@ -1737,7 +1767,7 @@ function prepareOutputData() {
     });
   }
 
-  if (!document.getElementById("toggleTroops").checked) {
+  if (!troopBehaviour) {
     for (const key of Object.keys(output.aic || {})) if (key.startsWith("AIVTroops_")) delete output.aic[key];
   }
   return omitInheritedTroopFields(output);
@@ -1751,13 +1781,23 @@ function isCharacterDirty() {
   return savedCharacterSnapshot !== null && (rejectedDrafts.size > 0 || characterSnapshot() !== savedCharacterSnapshot);
 }
 
-function markCharacterSaved() {
-  for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-    savePluginPreference(plugin, currentFilePath, document.getElementById(id).checked);
-  }
-  savedCharacterSnapshot = characterSnapshot();
+// Records a write for the character that started it, which may no longer be
+// the active one.
+function markCharacterSaved(snapshot = characterSnapshot(), owner = activeDocument, path = currentFilePath) {
+  if (owner === activeDocument) {
+    currentFilePath = path;
+    savedCharacterSnapshot = snapshot;
+  } else Object.assign(owner, { currentFilePath: path, savedCharacterSnapshot: snapshot });
+  savePluginPreference("troop", path, owner === activeDocument ? troopBehaviour : owner.troopBehaviour);
   updateFilePathDisplay();
   updateCompareView();
+}
+
+// Writes a character's output, by default the active one's, to `path` and
+// records it as saved.
+async function writeCharacter(path, owner = activeDocument, output = prepareOutputData()) {
+  await window.electronAPI.quickSaveFile({ path, content: JSON.stringify(output, null, 2) });
+  markCharacterSaved(JSON.stringify(output), owner, path);
 }
 
 async function quickSaveFile() {
@@ -1765,23 +1805,17 @@ async function quickSaveFile() {
   const btn = document.getElementById("saveBtn");
   const originalText = btn.textContent;
 
-  const output = JSON.stringify(prepareOutputData(), null, 2);
-
   if (!currentFilePath) {
     return saveFile();
   }
+  if (openInOtherColumn(currentFilePath)) return false;
 
 
   btn.textContent = trCharacter("character:saving");
   btn.disabled = true;
 
   try {
-    await window.electronAPI.quickSaveFile({
-    path: currentFilePath,
-    content: output
-    });
-
-    markCharacterSaved();
+    await writeCharacter(currentFilePath);
     btn.textContent = trCharacter("character:saved");
 
     setTimeout(() => {
@@ -1804,12 +1838,10 @@ async function quickSaveFile() {
 async function saveFile() {
   if (!characterSaveAllowed()) return false;
   try {
-    const output = prepareOutputData();
-    const content = JSON.stringify(output, null, 2);
-    const newPath = await window.electronAPI.saveFile(content);
-    if (!newPath) return false;
-    currentFilePath = newPath;
-    markCharacterSaved();
+    const owner = activeDocument, output = prepareOutputData();
+    const newPath = await window.electronAPI.pickSavePath();
+    if (!newPath || openInOtherColumn(newPath, owner)) return false;
+    await writeCharacter(newPath, owner, output);
     return true;
   } catch (err) {
     alert(trCharacter('details:save_character_error', { error: err.message }));
@@ -2161,9 +2193,12 @@ window.characterEditor = {
         lordType:data.lord?.Type} : null,
     markSaved: markCharacterSaved,
     saveAllowed: characterSaveAllowed,
-    confirmUnsaved: action => compareDocuments
-      ? confirmCompareColumns(compareDocuments.slice(), action)
-      : window.unsavedChanges.confirmEditor("character", action)
+    confirmUnsaved: action => {
+      commitTypedInput();
+      return compareDocuments ? confirmCompareColumns(compareDocuments.slice(), action)
+        : window.unsavedChanges.confirmEditor("character", action);
+    },
+    documentLabel: () => compareDocuments ? characterFolders(currentFilePath) : null
 };
 
 document.getElementById("useCastlePopulationBtn").addEventListener("click", () => {
@@ -2283,15 +2318,19 @@ document.getElementById('btnOrdered').addEventListener('click', orderedTemplate)
 
 toggleOx.onchange=render;
 toggleRun.onchange=render;
-for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
-  document.getElementById(id).onchange = event => {
-    savePluginPreference(plugin, currentFilePath, event.currentTarget.checked);
-    render();
-  };
-}
+// The AI Troop Behaviour switch is remembered per file. In compare view it
+// only shows or hides the fields; each file keeps its own setting.
+document.getElementById("toggleTroops").onchange = event => {
+  if (!compareDocuments) {
+    troopBehaviour = event.currentTarget.checked;
+    savePluginPreference("troop", currentFilePath, troopBehaviour);
+  }
+  render();
+};
 // The AIC Tactics switch hides its fields; they leave the file only when the
 // user confirms their removal.
 document.getElementById("toggleTactics").onchange = event => {
+  commitTypedInput();
   const tacticsKeys = () => Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
   let count = 0;
   eachDocument(() => { count += tacticsKeys().length; });

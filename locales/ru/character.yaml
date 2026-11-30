@@ -11,6 +11,7 @@ opening_another_character_file: открыть другой файл персо�
 creating_a_new_character: создать нового персонажа
 removing_this_column: убрать этот столбец
 leaving_the_compare_view: выйти из режима сравнения
+file_open_in_column: 'Этот файл уже открыт в столбце {{column}}.'
 new_character_added_to_the_loaded_ai: Новый персонаж добавлен в открытый ИИ
 new_character: Новый персонаж
 saving: Сохранение…

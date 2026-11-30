@@ -11,6 +11,7 @@ opening_another_character_file: Öffnen einer anderen Charakterdatei
 creating_a_new_character: Erstellen eines neuen Charakters
 removing_this_column: Entfernen dieser Spalte
 leaving_the_compare_view: Verlassen der Vergleichsansicht
+file_open_in_column: 'Diese Datei ist bereits in der Spalte {{column}} geöffnet.'
 new_character_added_to_the_loaded_ai: Neuer Charakter zur geladenen KI hinzugefügt
 new_character: Neuer Charakter
 saving: Wird gespeichert…

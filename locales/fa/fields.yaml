@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: نقش آغازین شمشیرزن عر�
 AIVTroops_Movement_ArabianSwordsman: حرکت شمشیرزن عرب
 AIVTroops_InitialRole_FireThrower: نقش آغازین آتش‌انداز
 AIVTroops_Movement_FireThrower: حرکت آتش‌انداز
-AICTactics_PatrolOrders: 'AIC Tactics: فرمان گروه‌های گشت'
-AICTactics_PatrolFormation: 'AIC Tactics: آرایش گشت'
-AICTactics_PatrolSpacing: 'AIC Tactics: فاصلهٔ گروه‌های گشت'
+AICTactics_PatrolOrders: فرمان گروه‌های گشت
+AICTactics_PatrolFormation: آرایش گشت
+AICTactics_PatrolSpacing: فاصلهٔ گروه‌های گشت
 BuildingRepairInterval: فاصلهٔ تعمیر ساختمان (ثانیه)
 BuildingRepairMinimumGold: حداقل طلا برای تعمیر ساختمان
 RecruitPolicy: قاعدهٔ سربازگیری

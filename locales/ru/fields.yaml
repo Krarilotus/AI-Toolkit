@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: "Арабский мечник: нача
 AIVTroops_Movement_ArabianSwordsman: "Арабский мечник: передвижение"
 AIVTroops_InitialRole_FireThrower: "Огнеметатель: начальная роль"
 AIVTroops_Movement_FireThrower: "Огнеметатель: передвижение"
-AICTactics_PatrolOrders: 'AIC Tactics: приказы группам патруля'
-AICTactics_PatrolFormation: 'AIC Tactics: построение патруля'
-AICTactics_PatrolSpacing: 'AIC Tactics: интервал патрулей'
+AICTactics_PatrolOrders: Приказы группам патруля
+AICTactics_PatrolFormation: Построение патруля
+AICTactics_PatrolSpacing: Интервал патрулей
 BuildingRepairInterval: Интервал ремонта зданий (с)
 BuildingRepairMinimumGold: Минимум золота для ремонта зданий
 RecruitPolicy: Правило набора войск

@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Arap kılıçlı: ilk rol'
 AIVTroops_Movement_ArabianSwordsman: 'Arap kılıçlı: hareket'
 AIVTroops_InitialRole_FireThrower: 'Ateş atıcı: ilk rol'
 AIVTroops_Movement_FireThrower: 'Ateş atıcı: hareket'
-AICTactics_PatrolOrders: 'AIC Tactics: Devriye grubu emirleri'
-AICTactics_PatrolFormation: 'AIC Tactics: Devriye düzeni'
-AICTactics_PatrolSpacing: 'AIC Tactics: Devriye aralığı'
+AICTactics_PatrolOrders: Devriye grubu emirleri
+AICTactics_PatrolFormation: Devriye düzeni
+AICTactics_PatrolSpacing: Devriye aralığı
 BuildingRepairInterval: Bina onarım aralığı (sn)
 BuildingRepairMinimumGold: Bina onarımı için asgari altın
 RecruitPolicy: Asker toplama kuralı

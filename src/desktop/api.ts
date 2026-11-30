@@ -7,6 +7,7 @@ import {
   decodeDocument,
   encodeCastle,
   save,
+  pickSavePath,
   open,
   imageDialog,
   toBase64,
@@ -63,6 +64,7 @@ if ('__TAURI_INTERNALS__' in window) {
       options: Partial<SaveRequest> = {},
     ) => save({ content, kind, defaultPath, ...options }),
     quickSaveFile: save,
+    pickSavePath: () => pickSavePath(),
     showTitlebarMenu: async (request: { menu: string; x: number; y: number }) =>
       menus.showMenu(request),
     getUiZoom: () => menus.uiZoom(),

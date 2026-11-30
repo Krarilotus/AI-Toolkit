@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: "Arab kardforgató: kezdeti szerep"
 AIVTroops_Movement_ArabianSwordsman: "Arab kardforgató: mozgás"
 AIVTroops_InitialRole_FireThrower: "Tűzhajító: kezdeti szerep"
 AIVTroops_Movement_FireThrower: "Tűzhajító: mozgás"
-AICTactics_PatrolOrders: 'AIC Tactics: járőrcsoportok parancsai'
-AICTactics_PatrolFormation: 'AIC Tactics: járőralakzat'
-AICTactics_PatrolSpacing: 'AIC Tactics: járőrtávolság'
+AICTactics_PatrolOrders: Járőrcsoportok parancsai
+AICTactics_PatrolFormation: Járőralakzat
+AICTactics_PatrolSpacing: Járőrtávolság
 BuildingRepairInterval: Épületjavítási időköz (mp)
 BuildingRepairMinimumGold: Épületjavításhoz szükséges arany
 RecruitPolicy: Toborzási szabály

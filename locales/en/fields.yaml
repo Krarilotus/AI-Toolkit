@@ -230,9 +230,9 @@ AIVTroops_InitialRole_ArabianSwordsman: AIVTroops Initial Role Arabian Swordsman
 AIVTroops_Movement_ArabianSwordsman: AIVTroops Movement Arabian Swordsman
 AIVTroops_InitialRole_FireThrower: AIVTroops Initial Role Fire Thrower
 AIVTroops_Movement_FireThrower: AIVTroops Movement Fire Thrower
-AICTactics_PatrolOrders: 'AIC Tactics: Patrol group orders'
-AICTactics_PatrolFormation: 'AIC Tactics: Patrol formation'
-AICTactics_PatrolSpacing: 'AIC Tactics: Patrol spacing'
+AICTactics_PatrolOrders: Patrol group orders
+AICTactics_PatrolFormation: Patrol formation
+AICTactics_PatrolSpacing: Patrol spacing
 BuildingRepairInterval: Building repair interval (s)
 BuildingRepairMinimumGold: Minimum gold for building repair
 RecruitPolicy: Recruitment policy

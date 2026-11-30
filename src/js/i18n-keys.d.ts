@@ -215,6 +215,7 @@ export type TranslationKey =
   | "character:creating_a_new_character"
   | "character:removing_this_column"
   | "character:leaving_the_compare_view"
+  | "character:file_open_in_column"
   | "character:new_character_added_to_the_loaded_ai"
   | "character:new_character"
   | "character:saving"

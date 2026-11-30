@@ -48,8 +48,10 @@
   async function confirmEditor(name, action) {
     const editor = editorFor(name);
     if (!editor?.isDirty?.()) return true;
+    const documentName = name === 'castle' ? tr('details:castle_document') : name === 'content' ? 'lines.json' : tr('details:character_document');
+    const label = editor.documentLabel?.();
     const choice = await window.electronAPI.confirmUnsaved({
-      documentName: name === 'castle' ? tr('details:castle_document') : name === 'content' ? 'lines.json' : tr('details:character_document'),
+      documentName: label ? `${documentName} (${label})` : documentName,
       action
     });
     if (choice === 'cancel') return false;

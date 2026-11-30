@@ -11,6 +11,7 @@ opening_another_character_file: 打开另一个角色文件
 creating_a_new_character: 创建新角色
 removing_this_column: 移除此列
 leaving_the_compare_view: 退出对比视图
+file_open_in_column: '此文件已在 {{column}} 列中打开。'
 new_character_added_to_the_loaded_ai: 已向当前 AI 添加新角色
 new_character: 新角色
 saving: 正在保存…
