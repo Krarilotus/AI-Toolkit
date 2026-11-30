@@ -55,8 +55,9 @@ problem_total: With Weighted roles, the four shares at this strength must total 
 problem_implicit_weighted: A sortie share above 0 switches this lord to Weighted roles.
 problem_conflict: Conflicts with “{{field}}”; set one of them to vanilla.
 problem_provocation_unused: Has no effect without After provocation, Last aggressor or a Home under threat row; only the vanilla values are allowed.
-problem_group_capacity: During attack allows at most {{value}} in “{{field}}”.
 save_blocked: 'Not saved. Fix these fields first:
 
   {{fields}}'
 remove_tactics_fields: Also remove the {{number}} AIC Tactics fields from this character? OK removes them; Cancel only hides them.
+problem_share_range: With Weighted roles, each share at this strength must be a whole number from 0 to 100.
+problem_group_capacity: During attack needs a whole number of at most {{value}} in “{{field}}”.

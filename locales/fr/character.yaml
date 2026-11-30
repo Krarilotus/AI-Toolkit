@@ -55,8 +55,9 @@ problem_total: Avec Rôles pondérés, les quatre parts à cette force doivent f
 problem_implicit_weighted: Une part de sortie supérieure à 0 fait passer ce seigneur en Rôles pondérés.
 problem_conflict: Contredit « {{field}} » ; remettez l’un des deux sur vanilla.
 problem_provocation_unused: Sans effet sans Après provocation, Dernier agresseur ou une ligne Château menacé ; seules les valeurs vanilla sont admises.
-problem_group_capacity: Pendant l’attaque admet au plus {{value}} dans « {{field}} ».
 save_blocked: 'Non enregistré. Corrigez d’abord ces champs :
 
   {{fields}}'
 remove_tactics_fields: Retirer aussi les {{number}} champs AIC Tactics de ce personnage ? OK les retire ; Annuler les masque seulement.
+problem_share_range: Avec Rôles pondérés, chaque part à cette force doit être un nombre entier de 0 à 100.
+problem_group_capacity: Pendant l’attaque exige dans « {{field}} » un nombre entier d’au plus {{value}}.

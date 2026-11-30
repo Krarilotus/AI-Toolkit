@@ -55,8 +55,9 @@ problem_total: Súlyozott szerepeknél a négy arány ennél az erőnél 100 kel
 problem_implicit_weighted: A 0-nál nagyobb kitörési arány Súlyozott szerepekre váltja ezt a lordot.
 problem_conflict: 'Ütközik ezzel: „{{field}}”; az egyiket állítsa eredetire.'
 problem_provocation_unused: Provokáció után, Utolsó támadó vagy Vár veszélyben sor nélkül hatástalan; csak az eredeti értékek megengedettek.
-problem_group_capacity: A Támadás közben legfeljebb {{value}} értéket enged a(z) „{{field}}” mezőben.
 save_blocked: 'Nincs mentve. Előbb javítsa ezeket a mezőket:
 
   {{fields}}'
 remove_tactics_fields: A(z) {{number}} AIC Tactics mezőt is eltávolítja ebből a karakterből? Az OK eltávolítja őket; a Mégse csak elrejti.
+problem_share_range: Súlyozott szerepeknél minden arány ennél az erőnél 0 és 100 közötti egész szám kell legyen.
+problem_group_capacity: A Támadás közben legfeljebb {{value}} értékű egész számot igényel a(z) „{{field}}” mezőben.

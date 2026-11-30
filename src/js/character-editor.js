@@ -543,7 +543,6 @@ function buildForm(obj, container) {
 function render(){
   const c = document.getElementById("form");
   c.innerHTML = "";
-  rejectedDrafts.clear();
   buildForm(data, c);
   window.toolkitI18n.applyTextDirection(c);
   updateHeaderInfo();
@@ -583,6 +582,7 @@ function loadFromContent(content, path, options = {}) {
   followCastlePopulation = true;
   data = JSON.parse(content);
   hasCharacterDocument = true;
+  rejectedDrafts.clear();
   for (const [id, plugin] of Object.entries(rememberedPluginToggles)) {
     document.getElementById(id).checked = loadPluginPreference(plugin, path);
   }
@@ -655,6 +655,7 @@ async function newCharacterFile() {
   activeSections = sections;
   data = JSON.parse(JSON.stringify(template));
   hasCharacterDocument = true;
+  rejectedDrafts.clear();
   currentFilePath = projectPath;
   followCastlePopulation = true;
   AIName = projectPath ? projectPath.split(/[\\/]/).slice(-2, -1)[0] || '' : '';
@@ -760,18 +761,22 @@ const provocationDefaults = { ThreatPower: 100, CombatTicks: 200, LossPower: 100
 const integerInRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 
-function validProvocationRules(rules) {
+function validProvocationRules(value) {
+  const rules = isRecord(value) ? withoutNulls(value) : value;
   return isRecord(rules) && Object.keys(rules).length === 4
     && integerInRange(rules.ThreatPower, 1, 100000) && integerInRange(rules.LossPower, 1, 100000)
     && integerInRange(rules.WindowTicks, 32, 9600) && rules.WindowTicks % 32 === 0
     && integerInRange(rules.CombatTicks, 1, rules.WindowTicks);
 }
 
-// The game's JSON reader reads null as an absent key.
+// The game's JSON reader drops null members and reads {} and [] as the same
+// empty table.
 const withoutNulls = record => Object.fromEntries(Object.entries(record).filter(([, item]) => item !== null));
+const isEmptyTable = value => value !== null && typeof value === "object" && Object.keys(withoutNulls(value)).length === 0;
 
-function validTargetPolicy(value) {
-  if (typeof value === "string") return value === "InheritPerAttack" || targetChoices.includes(value);
+function validTargetPolicy(policy) {
+  if (typeof policy === "string") return policy === "InheritPerAttack" || targetChoices.includes(policy);
+  const value = isRecord(policy) ? withoutNulls(policy) : policy;
   return isRecord(value) && targetChoices.includes(value.Choice)
     && Object.keys(value).every(key => ["Choice", "UntilDefeated", "Provocation"].includes(key))
     && (value.UntilDefeated == null || typeof value.UntilDefeated === "boolean")
@@ -784,7 +789,8 @@ const recruitFacts = ["HomeUnderThreat", "AttackActive", "DefenseIncomplete", "E
 const recruitStrengths = ["Default", "Weak", "Strong"];
 
 function validRecruitConditions(value) {
-  return Array.isArray(value) && value.length <= 8 && value.every(row =>
+  if (isEmptyTable(value)) return true;
+  return Array.isArray(value) && value.length <= 8 && value.map(row => isRecord(row) ? withoutNulls(row) : row).every(row =>
     isRecord(row) && Object.keys(row).length === 5 && isRecord(row.When)
     && Object.entries(withoutNulls(row.When)).every(([key, fact]) => key === "Strength"
       ? recruitStrengths.includes(fact) : recruitFacts.includes(key) && typeof fact === "boolean")
@@ -794,7 +800,8 @@ function validRecruitConditions(value) {
 
 function validRaidFocus(value) {
   if (typeof value === "string") return value === "Any" || raidFocusCategories.includes(value);
-  if (!isRecord(value) || !Object.keys(value).every(key => raidFocusCategories.includes(key))) return false;
+  if (isEmptyTable(value)) return true;
+  if (!isRecord(value) || !Object.keys(withoutNulls(value)).every(key => raidFocusCategories.includes(key))) return false;
   const weights = Object.values(withoutNulls(value));
   return weights.every(weight => integerInRange(weight, 0, 100)) && weights.reduce((total, weight) => total + weight, 0) <= 100;
 }
@@ -955,15 +962,17 @@ function aicTacticsProblems(aic) {
   if (weighted && !has("RecruitPolicy")) add("RecruitPolicy", "character:problem_implicit_weighted", {}, false);
   if (weighted) {
     for (const strength of recruitStrengths) {
-      const total = ["Def", "Raid", "Attack", "Sortie"].reduce((sum, role) => sum + (Number(aic[`RecruitProb${role}${strength}`]) || 0), 0);
-      if (total !== 100) add(`RecruitProbSortie${strength}`, "character:problem_total", { total });
+      const shares = ["Def", "Raid", "Attack", "Sortie"].map(role => aic[`RecruitProb${role}${strength}`] ?? 0);
+      const total = shares.reduce((sum, share) => sum + share, 0);
+      if (!shares.every(share => integerInRange(share, 0, 100))) add(`RecruitProbSortie${strength}`, "character:problem_share_range");
+      else if (total !== 100) add(`RecruitProbSortie${strength}`, "character:problem_total", { total });
     }
   } else {
     const nativeValues = { RecruitConditions: [], DefRecruitComposition: "Native", RecruitInitialDefenseMonths: "Native",
       ...Object.fromEntries(sorties.map(key => [key, 0])) };
     for (const [key, native] of Object.entries(nativeValues)) {
       const value = aic[key];
-      if (value != null && value !== native && !(Array.isArray(value) && value.length === 0)) {
+      if (value != null && value !== native && !isEmptyTable(value)) {
         add(key, "character:problem_needs", { field: "RecruitPolicy", value: "options:WeightedRoles" });
       }
     }
@@ -980,7 +989,7 @@ function aicTacticsProblems(aic) {
 
   const policy = aic.AttackTargetPolicy;
   const choice = isRecord(policy) ? policy.Choice : policy ?? "Inherit";
-  const vanillaRules = rules => isRecord(rules) && Object.keys(rules).every(key => Object.hasOwn(provocationDefaults, key))
+  const vanillaRules = rules => isRecord(rules) && Object.keys(withoutNulls(rules)).every(key => Object.hasOwn(provocationDefaults, key))
     && Object.entries(provocationDefaults).every(([key, number]) => rules[key] === number);
   if (isRecord(policy) && policy.Provocation != null && has("ProvocationRules") && !vanillaRules(aic.ProvocationRules)) {
     add("AttackTargetPolicy", "character:problem_conflict", { field: "ProvocationRules" });
@@ -1003,7 +1012,7 @@ function aicTacticsProblems(aic) {
 
   if (aic.AttackPreparation === "DuringAttack") {
     for (const [key, maximum] of Object.entries({ AttUnitPatrolGroupsCount: 2, AttUnitBackupGroupsCount: 3, AttUnitSiegeDefGroupsCount: 2, AttMainGroupsCount: 8 })) {
-      if (Number(aic[key]) > maximum) add("AttackPreparation", "character:problem_group_capacity", { field: key, value: maximum });
+      if (!Number.isInteger(aic[key]) || aic[key] > maximum) add("AttackPreparation", "character:problem_group_capacity", { field: key, value: maximum });
     }
   }
   return problems;
@@ -1034,10 +1043,17 @@ function refreshAicProblems() {
   }
 }
 
+// Every write of the character (Save, Save as, Update My AI) passes here.
 function characterSaveAllowed() {
+  // The focused input commits its typed value first.
+  const active = document.activeElement;
+  if (active && document.getElementById("form")?.contains(active)) {
+    active.dispatchEvent(new Event("change", { bubbles: true }));
+    active.blur();
+  }
   const blocking = aicTacticsProblems(data?.aic || {}).filter(problem => problem.block);
   if (blocking.length === 0) return true;
-  if (!document.getElementById("toggleTactics").checked && rejectedDrafts.size === 0) {
+  if (!document.getElementById("toggleTactics").checked) {
     document.getElementById("toggleTactics").checked = true;
     render();
   }
@@ -1048,10 +1064,11 @@ function characterSaveAllowed() {
 
 // Whether every key and value type of an object or list has a control.
 function subvalueShapeKnown(spec, value) {
+  if ((spec.item || spec.parts) && isEmptyTable(value)) return true;
   if (spec.item) return Array.isArray(value) && value.every(entry => subvalueShapeKnown(spec.item, entry));
   if (spec.parts) return isRecord(value) && Object.entries(value).every(([key, item]) => {
     const part = spec.parts.find(candidate => candidate.key === key);
-    return part !== undefined && (item === null ? Boolean(part.optional) : subvalueShapeKnown(part, item));
+    return item === null ? part === undefined || Boolean(part.optional) : part !== undefined && subvalueShapeKnown(part, item);
   });
   if (spec.bool) return typeof value === "boolean";
   if (spec.values) return value === null || typeof value !== "object";
@@ -1285,7 +1302,8 @@ function createOptionalCharacterInput(key, value, parent) {
       input.subvalues = next;
       body = draft === null ? null : next;
     };
-    if (compound) showSubvalues(selected === record ? copyValue(value) : null);
+    const draftOf = current => isEmptyTable(current) ? (field.item ? [] : {}) : copyValue(current);
+    if (compound) showSubvalues(selected === record ? draftOf(value) : null);
     input.onchange = () => {
       const choice = input.choices[input.selectedIndex];
       const draft = choice === record ? copyValue(field.initial) : null;
@@ -1781,7 +1799,8 @@ window.characterEditor = {
     getDefensePreview: () => hasCharacterDocument && data?.aic
       ? {...Object.fromEntries(window.castleTroops.fields.map(key=>[key,data.aic[key]])),
         lordType:data.lord?.Type} : null,
-    markSaved: markCharacterSaved
+    markSaved: markCharacterSaved,
+    saveAllowed: characterSaveAllowed
 };
 
 document.getElementById("useCastlePopulationBtn").addEventListener("click", () => {

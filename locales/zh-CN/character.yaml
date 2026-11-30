@@ -55,8 +55,9 @@ problem_total: 使用按权重分配兵种职责时，此强度的四项比例�
 problem_implicit_weighted: 出击比例大于 0 会使此领主改用按权重分配兵种职责。
 problem_conflict: 与“{{field}}”冲突；请将其中之一设为原版值。
 problem_provocation_unused: 没有受到挑衅后、最近的进攻者或本城受威胁的行时无效；只允许原版值。
-problem_group_capacity: 进攻期间最多允许“{{field}}”为 {{value}}。
 save_blocked: '未保存。请先修正以下字段：
 
   {{fields}}'
 remove_tactics_fields: 是否同时从此角色中移除 {{number}} 个 AIC Tactics 字段？确定将移除；取消仅隐藏。
+problem_share_range: 使用按权重分配兵种职责时，此强度的每项比例须为 0 到 100 的整数。
+problem_group_capacity: 进攻期间要求“{{field}}”为不超过 {{value}} 的整数。

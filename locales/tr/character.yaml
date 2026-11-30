@@ -55,8 +55,9 @@ problem_total: Ağırlıklı rollerde bu güçteki dört pay toplam 100 olmalı,
 problem_implicit_weighted: 0'dan büyük bir çıkış payı bu lordu Ağırlıklı rollere geçirir.
 problem_conflict: “{{field}}” ile çelişir; birini orijinal değere döndürün.
 problem_provocation_unused: Kışkırtmadan sonra, Son saldıran ya da Kale tehdit altında satırı olmadan etkisizdir; yalnızca orijinal değerlere izin verilir.
-problem_group_capacity: Saldırı sırasında, “{{field}}” alanında en fazla {{value}} kabul eder.
 save_blocked: 'Kaydedilmedi. Önce şu alanları düzeltin:
 
   {{fields}}'
 remove_tactics_fields: Bu karakterden {{number}} AIC Tactics alanı da kaldırılsın mı? Tamam kaldırır; İptal yalnızca gizler.
+problem_share_range: Ağırlıklı rollerde bu güçteki her pay 0 ile 100 arasında bir tam sayı olmalı.
+problem_group_capacity: Saldırı sırasında, “{{field}}” alanında en fazla {{value}} olan bir tam sayı gerekir.

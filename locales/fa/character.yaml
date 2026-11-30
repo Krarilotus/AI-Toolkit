@@ -55,8 +55,9 @@ problem_total: با نقش‌های وزن‌دار، چهار سهم این ح�
 problem_implicit_weighted: سهم یورش بیش از ۰ این لرد را به نقش‌های وزن‌دار می‌برد.
 problem_conflict: با «{{field}}» ناسازگار است؛ یکی را روی مقدار اصلی بگذارید.
 problem_provocation_unused: بدون پس از تحریک، آخرین مهاجم یا ردیف قلعه در خطر اثری ندارد؛ فقط مقدارهای اصلی مجازند.
-problem_group_capacity: حین حمله حداکثر {{value}} را در «{{field}}» می‌پذیرد.
 save_blocked: 'ذخیره نشد. نخست این فیلدها را درست کنید:
 
   {{fields}}'
 remove_tactics_fields: '{{number}} فیلد AIC Tactics هم از این شخصیت حذف شوند؟ تأیید آن‌ها را حذف می‌کند؛ لغو فقط پنهانشان می‌کند.'
+problem_share_range: با نقش‌های وزن‌دار، هر سهم این حالت قدرت باید عددی صحیح از ۰ تا ۱۰۰ باشد.
+problem_group_capacity: حین حمله در «{{field}}» عددی صحیح و حداکثر {{value}} لازم دارد.
