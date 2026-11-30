@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.13.0 - 2026-11-30
+
+### Added
+
+- Character editor: Compare view (switch top right) shows up to three
+  Character files side by side. Each column names its file by its folders
+  (for example `story/Sultan`, `hard/Sultan`), has its own Open, Save and
+  Remove, and values that differ from the other columns are marked. The
+  active column drives Save, Save as and the side panels.
+
+### Changed
+
+- Character editor: AIC Tactics settings have their own section with
+  topics (Recruitment, Raids, Attacks and targets, Sieges, Patrols, Lord
+  hunt, Ally support). Settings that change how a vanilla value is read stay
+  beside that value.
+
 ## 0.12.3 - 2026-11-30
 
 ### Fixed
