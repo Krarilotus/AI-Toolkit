@@ -26,8 +26,11 @@ let activeGroupBreaks;
 let activeSections;
 
 let pendingLoad = null;
-// Optional fields whose shown edit is invalid and therefore not in `data`.
-const rejectedDrafts = new Set();
+// Optional fields whose shown edit is invalid and therefore not in `data`:
+// field → the edit as shown, so a rebuilt form shows it again.
+const rejectedDrafts = new Map();
+// A text field typed into since its last commit.
+let uncommittedInput = null;
 
 let availablePopulation = 10;
 let followCastlePopulation = true;
@@ -954,7 +957,7 @@ function aicTacticsProblems(aic) {
     if (isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key)
       && !optionalCharacterValueValid(optionalCharacterFields[key], aic[key])) add(key, "character:problem_invalid");
   }
-  for (const key of rejectedDrafts) add(key, "character:problem_not_saved");
+  for (const key of rejectedDrafts.keys()) add(key, "character:problem_not_saved");
 
   const sorties = recruitStrengths.map(strength => `RecruitProbSortie${strength}`);
   const weighted = aic.RecruitPolicy === "WeightedRoles"
@@ -1045,11 +1048,12 @@ function refreshAicProblems() {
 
 // Every write of the character (Save, Save as, Update My AI) passes here.
 function characterSaveAllowed() {
-  // The focused input commits its typed value first.
-  const active = document.activeElement;
-  if (active && document.getElementById("form")?.contains(active)) {
-    active.dispatchEvent(new Event("change", { bubbles: true }));
-    active.blur();
+  // A text field with typed, uncommitted input commits it first.
+  const typed = uncommittedInput;
+  uncommittedInput = null;
+  if (typed?.isConnected) {
+    typed.dispatchEvent(new Event("change", { bubbles: true }));
+    typed.blur();
   }
   const blocking = aicTacticsProblems(data?.aic || {}).filter(problem => problem.block);
   if (blocking.length === 0) return true;
@@ -1274,13 +1278,14 @@ function createOptionalCharacterInput(key, value, parent) {
     : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
   const compound = Boolean(field.parts || field.item);
   let body = null;
-  const commit = next => {
+  const pending = rejectedDrafts.get(key);
+  const commit = (next, shown = next) => {
     const valid = optionalCharacterValueValid(field, next);
     markInvalid(input, !valid);
     if (body) markInvalid(body, !valid);
     if (valid) rejectedDrafts.delete(key);
     else {
-      rejectedDrafts.add(key);
+      rejectedDrafts.set(key, shown);
       return refreshAicProblems();
     }
     if (next === undefined) delete parent[key];
@@ -1292,7 +1297,8 @@ function createOptionalCharacterInput(key, value, parent) {
 
   if (field.values || (compound && !raw)) {
     const record = Symbol("record");
-    const selected = compound && value !== null && typeof value === "object" ? record : value ?? undefined;
+    const draftValue = compound && pending !== null && typeof pending === "object" ? pending : value;
+    const selected = compound && draftValue !== null && typeof draftValue === "object" ? record : value ?? undefined;
     input = createChoiceSelect(field, [undefined, ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
     // The sub-values of an object or list value, below the dropdown.
     const showSubvalues = draft => {
@@ -1303,9 +1309,13 @@ function createOptionalCharacterInput(key, value, parent) {
       body = draft === null ? null : next;
     };
     const draftOf = current => isEmptyTable(current) ? (field.item ? [] : {}) : copyValue(current);
-    if (compound) showSubvalues(selected === record ? draftOf(value) : null);
+    if (compound) showSubvalues(selected === record ? draftOf(draftValue) : null);
+    // Picking the shown choice again keeps the sub-values.
+    let shownChoice = selected;
     input.onchange = () => {
       const choice = input.choices[input.selectedIndex];
+      if (Object.is(choice, shownChoice)) return;
+      shownChoice = choice;
       const draft = choice === record ? copyValue(field.initial) : null;
       if (compound) showSubvalues(draft);
       commit(draft === null ? choice : copyValue(draft));
@@ -1318,19 +1328,19 @@ function createOptionalCharacterInput(key, value, parent) {
       // Keys without a control stay editable as JSON and are flagged.
       input.rows = 3;
       input.dir = "ltr";
-      input.value = JSON.stringify(value, null, 2);
+      input.value = pending ?? JSON.stringify(value, null, 2);
       input.onchange = () => {
         const text = input.value.trim();
         if (text === "") return commit(undefined);
         let next;
         try { next = JSON.parse(text); } catch { next = text; }
-        commit(next);
+        commit(next, input.value);
       };
     } else {
       input.type = "text";
       input.inputMode = field.decimal ? "decimal" : field.keywords ? "text" : "numeric";
       input.title = field.max === undefined ? `≥ ${field.min}` : `${field.min}–${field.max}`;
-      input.value = value ?? "";
+      input.value = pending ?? value ?? "";
       if (field.vanilla !== undefined) {
         // The game's value, offered in the input's suggestion list.
         const list = document.createElement("datalist");
@@ -1344,15 +1354,16 @@ function createOptionalCharacterInput(key, value, parent) {
       }
       input.onchange = () => {
         const text = input.value.trim();
-        commit(text === "" ? undefined : field.keywords?.includes(text) ? text : Number(text));
+        commit(text === "" ? undefined : field.keywords?.includes(text) ? text : Number(text), input.value);
       };
     }
   }
   input.dataset.optionalCharacterField = key;
   input.setAttribute("aria-label", characterFieldLabel(key));
   input.dataset.i18nAttrs = [input.dataset.i18nAttrs, `aria-label=fields:${key}`].filter(Boolean).join(";");
-  markInvalid(input, raw || !optionalCharacterValueValid(field, value));
-  if (body) markInvalid(body, !optionalCharacterValueValid(field, value));
+  const invalid = pending !== undefined || !optionalCharacterValueValid(field, value);
+  markInvalid(input, raw || invalid);
+  if (body) markInvalid(body, invalid);
   return input;
 }
 
@@ -1389,7 +1400,7 @@ function characterSnapshot() {
 }
 
 function isCharacterDirty() {
-  return savedCharacterSnapshot !== null && characterSnapshot() !== savedCharacterSnapshot;
+  return savedCharacterSnapshot !== null && (rejectedDrafts.size > 0 || characterSnapshot() !== savedCharacterSnapshot);
 }
 
 function markCharacterSaved() {
@@ -1894,6 +1905,12 @@ const characterWorkspace = document.getElementById("characterWorkspace");
 const refreshCharacterDirtyDisplay = () => queueMicrotask(updateFilePathDisplay);
 characterWorkspace.addEventListener("input", refreshCharacterDirtyDisplay);
 characterWorkspace.addEventListener("change", refreshCharacterDirtyDisplay);
+document.getElementById("form").addEventListener("input", event => {
+  if (event.target.matches("input[type='text'], textarea")) uncommittedInput = event.target;
+});
+document.getElementById("form").addEventListener("change", event => {
+  if (event.target === uncommittedInput) uncommittedInput = null;
+}, true);
 
 document.getElementById('characterOpenBtn').addEventListener('click', loadFile);
 document.getElementById('saveBtn').addEventListener('click', quickSaveFile);
@@ -1917,7 +1934,10 @@ document.getElementById("toggleTactics").onchange = event => {
   const keys = Object.keys(data?.aic || {}).filter(key => isAicTacticsField(key) && Object.hasOwn(optionalCharacterFields, key));
   if (!event.currentTarget.checked && keys.length
     && window.confirm(trCharacter("character:remove_tactics_fields", { number: keys.length }))) {
-    for (const key of keys) delete data.aic[key];
+    for (const key of keys) {
+      delete data.aic[key];
+      rejectedDrafts.delete(key);
+    }
   }
   render();
 };
