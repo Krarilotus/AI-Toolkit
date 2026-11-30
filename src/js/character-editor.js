@@ -1137,6 +1137,7 @@ function validRaidFocus(value) {
 // installed module's setting when absent, the others to the game's behaviour.
 // Object and list values are edited through `parts` (a record) and `item`
 // (a list of records); a part with `optional` is added from the "+" menu.
+// With `list`, the `parts` are checkboxes and the value lists the ticked keys.
 // `absent` is what the reader takes for a missing key: the field shows it, and
 // entering it or nothing removes the key.
 // `shownWhen(record)` tells whether the reader uses the field in the record
@@ -1150,6 +1151,7 @@ const provocationParts = optional => Object.entries(provocationDefaults).map(([k
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
 const tacticsSetting = { moduleSetting: true };
+const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
 const weightedRoles = { shownWhen: recruitWeighted };
 const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
 const optionalCharacterFields = {
@@ -1240,6 +1242,15 @@ const optionalCharacterFields = {
   AICTactics_AllyReliefGates: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
   AICTactics_AllyReliefKeep: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
   AICTactics_AllyReliefMinMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
+  AICTactics_AllyReliefMaxMonths: { topic: "Allies", after: "TargetChoice", min: 1, max: 12, vanilla: 12, ...tacticsSetting },
+  AICTactics_AllyReliefEnds: {
+    topic: "Allies", after: "TargetChoice", record: "character:custom", initial: reliefEnds, list: true, ...tacticsSetting,
+    validate: value => isEmptyTable(value)
+      || Array.isArray(value) && new Set(value).size === value.length && value.every(item => reliefEnds.includes(item)),
+    parts: reliefEnds.map(key => ({ key, name: `AICTactics_AllyReliefEnds_${key}`, bool: true }))
+  },
+  AICTactics_AllyReliefTopUp: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: true, ...tacticsSetting },
+  AICTactics_AllyReliefPauseMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 3, ...tacticsSetting },
   AIOxTethers_DisableInitialOxTether: { after: "TargetChoice", values: [0, 1], labels: ["False", "True"] },
   AIOxTethers_Logic: { after: "TargetChoice", values: [0, 1], labels: ["Native", "Dynamic"] },
   AIOxTethers_MaxOxTethers: { after: "TargetChoice", min: 0, max: Number.MAX_SAFE_INTEGER },
@@ -1426,6 +1437,7 @@ function characterSaveAllowed() {
 // Whether every key and value type of an object or list has a control.
 function subvalueShapeKnown(spec, value) {
   if ((spec.item || spec.parts) && isEmptyTable(value)) return true;
+  if (spec.list) return Array.isArray(value) && value.every(item => spec.parts.some(part => part.key === item));
   if (spec.item) return Array.isArray(value) && value.every(entry => subvalueShapeKnown(spec.item, entry));
   if (spec.parts) return isRecord(value) && Object.entries(value).every(([key, item]) => {
     const part = spec.parts.find(candidate => candidate.key === key);
@@ -1609,7 +1621,13 @@ function subvalueBody(spec, value, changed) {
   const body = document.createElement("div");
   body.className = "characterSubvalues";
   if (spec.item) fillListBody(body, spec.item, value, changed);
-  else fillRecordBody(body, spec, value, changed);
+  else if (spec.list) {
+    const ticked = Object.fromEntries(spec.parts.map(part => [part.key, value.includes(part.key)]));
+    fillRecordBody(body, spec, ticked, () => {
+      value.splice(0, value.length, ...spec.parts.filter(part => ticked[part.key]).map(part => part.key));
+      changed();
+    });
+  } else fillRecordBody(body, spec, value, changed);
   return body;
 }
 
@@ -1707,7 +1725,7 @@ function createOptionalCharacterInput(key, value, parent) {
       input.subvalues = next;
       body = draft === null ? null : next;
     };
-    const draftOf = current => isEmptyTable(current) ? (field.item ? [] : {}) : copyValue(current);
+    const draftOf = current => isEmptyTable(current) ? (field.item || field.list ? [] : {}) : copyValue(current);
     if (compound) showSubvalues(selected === record ? draftOf(draftValue) : null);
     // Picking the shown choice again keeps the sub-values.
     let shownChoice = selected;

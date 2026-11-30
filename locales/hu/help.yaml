@@ -961,6 +961,15 @@ AICTactics_AllyRelief_true: A tétlen támadó sereg egy részét a megtámadott
 AICTactics_AllyRelief_false: 'Ahogy a játék: kérésre minden támadó csapat, MI-szövetségesnek semmi.'
 AICTactics_AllyArmySharePercent: A tétlen támadó sereg segítségül küldött százaléka. 0 senkit sem küld, kérésre sem. Csapatok küldése a szövetségeseknek kell hozzá.
 AICTactics_AllyReliefMinMonths: 'Hány hónapig marad legalább a segítség, ha a szövetségesnél nyugalom van. 0: egy nyugodt hónap után haza. Csapatok küldése a szövetségeseknek kell hozzá.'
+AICTactics_AllyReliefMaxMonths: 'Hány hónap után tér haza a segítség legkésőbb. Csapatok küldése a szövetségeseknek kell hozzá.'
+AICTactics_AllyReliefEnds: 'Események, amelyek hazahozzák a segítséget. Akkor is hazatér, ha a szövetséges elveszett vagy lordja meghalt, ha nincs út, és a leghosszabb tartózkodás után; ha egy sincs bejelölve, csak ekkor. Csapatok küldése a szövetségeseknek kell hozzá.'
+AICTactics_AllyReliefEnds_Threatened: 'Saját otthonát veszély fenyegeti.'
+AICTactics_AllyReliefEnds_WaveReady: 'Saját támadása indul, vagy következő hulláma kész.'
+AICTactics_AllyReliefEnds_AllyCalm: 'A szövetségesnél egy hónapja nyugalom van, és letelt a legrövidebb tartózkodás.'
+AICTactics_AllyReliefTopUp: 'Csatlakoznak-e az új újoncok a segítséghez. Csapatok küldése a szövetségeseknek kell hozzá.'
+AICTactics_AllyReliefTopUp_true: 'Az érkező újoncok a seregrészig feltöltik a segítséget.'
+AICTactics_AllyReliefTopUp_false: 'Egy csoport, az induláskori rész; a későbbi újoncok otthon maradnak.'
+AICTactics_AllyReliefPauseMonths: 'Hány hónapig nem segít ez a lord kérés nélkül egy segítség után. Csapatok küldése a szövetségeseknek kell hozzá.'
 AICTactics_AllyReliefGates: Kinyílnak-e a szövetséges kapui e lord segítségének. Csapatok küldése a szövetségeseknek kell hozzá.
 AICTactics_AllyReliefGates_true: A szövetséges zárt kapuja kinyílik a segítségnek.
 AICTactics_AllyReliefGates_false: A kapuk úgy maradnak, ahogy vannak.

@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Part de l’armée envoyée en renfort (%)
 AICTactics_AllyReliefGates: Ouvrir les portes alliées aux renforts
 AICTactics_AllyReliefKeep: Poster les renforts sur les donjons alliés
 AICTactics_AllyReliefMinMonths: Durée minimale du renfort (mois)
+AICTactics_AllyReliefMaxMonths: 'Durée maximale du renfort (mois)'
+AICTactics_AllyReliefEnds: 'Le renfort rentre quand'
+AICTactics_AllyReliefEnds_Threatened: 'Son propre domaine menacé'
+AICTactics_AllyReliefEnds_WaveReady: 'Sa propre attaque ou vague suivante prête'
+AICTactics_AllyReliefEnds_AllyCalm: 'Allié tranquille'
+AICTactics_AllyReliefTopUp: 'Compléter le renfort avec les nouvelles recrues'
+AICTactics_AllyReliefPauseMonths: 'Pause après un renfort (mois)'
 Tunneler: Tunnelier
 ProvocationRules_ThreatPower: Puissance de menace
 ProvocationRules_CombatTicks: Durée du combat (ticks)

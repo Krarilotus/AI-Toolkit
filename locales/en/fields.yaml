@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Army share for allied relief (%)
 AICTactics_AllyReliefGates: Open allied gates for relief troops
 AICTactics_AllyReliefKeep: Station relief on allied keeps
 AICTactics_AllyReliefMinMonths: Minimum relief stay (months)
+AICTactics_AllyReliefMaxMonths: 'Maximum relief stay (months)'
+AICTactics_AllyReliefEnds: 'Relief returns home when'
+AICTactics_AllyReliefEnds_Threatened: 'Own home threatened'
+AICTactics_AllyReliefEnds_WaveReady: 'Own attack or next wave ready'
+AICTactics_AllyReliefEnds_AllyCalm: 'Ally calm'
+AICTactics_AllyReliefTopUp: 'Refill relief with new recruits'
+AICTactics_AllyReliefPauseMonths: 'Pause after relief (months)'
 Tunneler: Tunneler
 ProvocationRules_ThreatPower: Threat power
 ProvocationRules_CombatTicks: Fight duration (ticks)

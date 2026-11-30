@@ -769,6 +769,15 @@ AICTactics_AllyRelief_true: 将部分空闲进攻部队派给遭到进攻的盟�
 AICTactics_AllyRelief_false: 与游戏相同：你请求时派出全部进攻部队，AI 盟友则不派。
 AICTactics_AllyArmySharePercent: 作为援军派出的空闲进攻部队百分比。0 不派，请求时也不派。需要派兵支援盟友。
 AICTactics_AllyReliefMinMonths: 盟友平静后援军至少停留的月数。0：平静一个月后回家。需要派兵支援盟友。
+AICTactics_AllyReliefMaxMonths: '援军最晚在多少个月后回家。需要派兵支援盟友。'
+AICTactics_AllyReliefEnds: '让援军回家的事件。盟友失败或其领主阵亡、无路可走以及达到最长驻留时间时也会回家；一项都不勾选时仅在这些情况下回家。需要派兵支援盟友。'
+AICTactics_AllyReliefEnds_Threatened: '自家受到威胁。'
+AICTactics_AllyReliefEnds_WaveReady: '自己的进攻开始或下一波已就绪。'
+AICTactics_AllyReliefEnds_AllyCalm: '盟友已平静一个月且达到最短驻留时间。'
+AICTactics_AllyReliefTopUp: '新兵是否加入援军。需要派兵支援盟友。'
+AICTactics_AllyReliefTopUp_true: '新兵到达后将援军补充到军队占比。'
+AICTactics_AllyReliefTopUp_false: '只派一批，即出发时的份额；之后的新兵留在家中。'
+AICTactics_AllyReliefPauseMonths: '一次支援后，此领主多少个月内不会主动再次支援。需要派兵支援盟友。'
 AICTactics_AllyReliefGates: 盟友的城门是否为此领主的援军打开。需要派兵支援盟友。
 AICTactics_AllyReliefGates_true: 盟友关闭的城门为援军打开。
 AICTactics_AllyReliefGates_false: 城门保持原状。

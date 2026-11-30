@@ -955,6 +955,15 @@ AICTactics_AllyRelief_true: Schickt einen Teil der ruhenden Angriffsarmee zu ein
 AICTactics_AllyRelief_false: 'Wie im Spiel: Alle Angriffstruppen, wenn du bittest, nichts für KI-Verbündete.'
 AICTactics_AllyArmySharePercent: Prozent der ruhenden Angriffsarmee, die als Hilfe geht. 0 schickt keine, auch auf Bitte nicht. Braucht Truppenhilfe für Verbündete.
 AICTactics_AllyReliefMinMonths: 'Monate, die die Hilfe mindestens bleibt, sobald es beim Verbündeten ruhig ist. 0: heim nach einem ruhigen Monat. Braucht Truppenhilfe für Verbündete.'
+AICTactics_AllyReliefMaxMonths: 'Monate, nach denen die Hilfe spätestens heimkehrt. Braucht Truppenhilfe für Verbündete.'
+AICTactics_AllyReliefEnds: 'Ereignisse, die die Hilfe heimholen. Sie kehrt auch heim, wenn der Verbündete verloren oder sein Lord tot ist, wenn kein Weg bleibt und nach der Höchstdauer; ohne Haken nur dann. Braucht Truppenhilfe für Verbündete.'
+AICTactics_AllyReliefEnds_Threatened: 'Die eigene Heimat ist bedroht.'
+AICTactics_AllyReliefEnds_WaveReady: 'Der eigene Angriff beginnt oder seine nächste Welle ist bereit.'
+AICTactics_AllyReliefEnds_AllyCalm: 'Beim Verbündeten ist es seit einem Monat ruhig und die Mindestdauer ist erreicht.'
+AICTactics_AllyReliefTopUp: 'Ob neue Rekruten zur Hilfe stoßen. Braucht Truppenhilfe für Verbündete.'
+AICTactics_AllyReliefTopUp_true: 'Eintreffende Rekruten füllen die Hilfe bis zum Truppenanteil auf.'
+AICTactics_AllyReliefTopUp_false: 'Eine Gruppe, der Anteil beim Aufbruch; spätere Rekruten bleiben daheim.'
+AICTactics_AllyReliefPauseMonths: 'Monate nach einer Truppenhilfe, bevor dieser Lord wieder ungefragt hilft. Braucht Truppenhilfe für Verbündete.'
 AICTactics_AllyReliefGates: Ob sich die Tore des Verbündeten für die Hilfe öffnen. Braucht Truppenhilfe für Verbündete.
 AICTactics_AllyReliefGates_true: Das geschlossene Tor des Verbündeten öffnet sich für die Hilfe.
 AICTactics_AllyReliefGates_false: Tore bleiben, wie sie sind.

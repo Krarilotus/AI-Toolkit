@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Доля армии для помощи сою�
 AICTactics_AllyReliefGates: Открывать союзные ворота для подкреплений
 AICTactics_AllyReliefKeep: Размещать подкрепления на цитаделях союзников
 AICTactics_AllyReliefMinMonths: Минимальный срок пребывания подкреплений (месяцы)
+AICTactics_AllyReliefMaxMonths: 'Максимальный срок пребывания подкреплений (месяцы)'
+AICTactics_AllyReliefEnds: 'Подкрепления возвращаются, когда'
+AICTactics_AllyReliefEnds_Threatened: 'Своему дому угрожают'
+AICTactics_AllyReliefEnds_WaveReady: 'Своя атака или следующая волна готова'
+AICTactics_AllyReliefEnds_AllyCalm: 'У союзника спокойно'
+AICTactics_AllyReliefTopUp: 'Пополнять подкрепления новыми рекрутами'
+AICTactics_AllyReliefPauseMonths: 'Пауза после помощи (месяцы)'
 Tunneler: Туннелепроходчик
 ProvocationRules_ThreatPower: Сила угрозы
 ProvocationRules_CombatTicks: Длительность боя (тики)

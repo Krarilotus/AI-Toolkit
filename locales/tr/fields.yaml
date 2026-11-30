@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Müttefik desteğine ayrılan ordu payı (%)
 AICTactics_AllyReliefGates: Destek birlikleri için müttefik kapılarını aç
 AICTactics_AllyReliefKeep: Destek birliklerini müttefik iç kalelerine yerleştir
 AICTactics_AllyReliefMinMonths: Desteğin asgari kalış süresi (ay)
+AICTactics_AllyReliefMaxMonths: 'Desteğin azami kalış süresi (ay)'
+AICTactics_AllyReliefEnds: 'Destek şu durumlarda döner'
+AICTactics_AllyReliefEnds_Threatened: 'Kendi yurdu tehdit altında'
+AICTactics_AllyReliefEnds_WaveReady: 'Kendi saldırısı ya da sonraki dalgası hazır'
+AICTactics_AllyReliefEnds_AllyCalm: 'Müttefik sakin'
+AICTactics_AllyReliefTopUp: 'Desteği yeni askerlerle tamamla'
+AICTactics_AllyReliefPauseMonths: 'Destekten sonra ara (ay)'
 Tunneler: Tünelci
 ProvocationRules_ThreatPower: Tehdit gücü
 ProvocationRules_CombatTicks: Çatışma süresi (tik)

@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: سهم ارتش برای پشتیبانی از 
 AICTactics_AllyReliefGates: باز کردن دروازه‌های متحدان برای نیروهای کمکی
 AICTactics_AllyReliefKeep: استقرار نیروهای کمکی روی دژهای متحدان
 AICTactics_AllyReliefMinMonths: حداقل مدت استقرار نیروهای کمکی (ماه)
+AICTactics_AllyReliefMaxMonths: 'حداکثر مدت استقرار نیروهای کمکی (ماه)'
+AICTactics_AllyReliefEnds: 'نیروهای کمکی بازمی‌گردند وقتی'
+AICTactics_AllyReliefEnds_Threatened: 'خانهٔ خودش در خطر است'
+AICTactics_AllyReliefEnds_WaveReady: 'حملهٔ خودش یا موج بعدی آماده است'
+AICTactics_AllyReliefEnds_AllyCalm: 'متحد آرام است'
+AICTactics_AllyReliefTopUp: 'تکمیل نیروهای کمکی با سربازان تازه'
+AICTactics_AllyReliefPauseMonths: 'مکث پس از کمک (ماه)'
 Tunneler: تونل‌کن
 ProvocationRules_ThreatPower: قدرت تهدید
 ProvocationRules_CombatTicks: مدت نبرد (تیک)
