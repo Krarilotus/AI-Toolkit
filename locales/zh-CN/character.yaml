@@ -30,6 +30,34 @@ positive_negative: 正面 / 负面
 net_buildings: 净建筑数
 population_groups_of_16: 人口 / 每 16 人一组
 movement: 移动方式
-module_setting: Module setting
 inherit_starting_troops: 默认
 optional_override: 清空字段即可使用已安装模块的默认值。明确填写的值仅适用于此角色。
+module_setting: 模块设置
+optional_vanilla: 留空则按游戏原有行为。填写的值仅适用于此角色。
+vanilla_value: '{{value}}（原版）'
+custom: 自定义
+percentages: 百分比
+combined_rule: 组合规则
+condition_entry: 第 {{number}} 行
+no_conditions: 无行：按各强度的比例。
+matches_always: 无条件：此行始终适用。
+rest_any_building: 无百分比：袭扰任意建筑。
+uses_provocation_rules: 未添加：使用挑衅判定阈值。
+add_value: 添加
+move_up: 上移
+move_down: 下移
+remove_value: 移除
+problem_invalid: AIC Tactics 不接受此值。
+problem_not_saved: 此修改无效，不会保存。
+problem_needs: 需要将“{{field}}”设为{{value}}。
+problem_needs_other: 需要将“{{field}}”设为{{value}}以外的规则，或此处使用原版值。
+problem_total: 使用按权重分配兵种职责时，此强度的四项比例合计须为 100，而不是 {{total}}。
+problem_implicit_weighted: 出击比例大于 0 会使此领主改用按权重分配兵种职责。
+problem_conflict: 与“{{field}}”冲突；请将其中之一设为原版值。
+problem_provocation_unused: 没有受到挑衅后、最近的进攻者或本城受威胁的行时无效；只允许原版值。
+save_blocked: '未保存。请先修正以下字段：
+
+  {{fields}}'
+remove_tactics_fields: 是否同时从此角色中移除 {{number}} 个 AIC Tactics 字段？确定将移除；取消仅隐藏。
+problem_share_range: 使用按权重分配兵种职责时，此强度的每项比例须为 0 到 100 的整数。
+problem_group_capacity: 进攻期间要求“{{field}}”为不超过 {{value}} 的整数。

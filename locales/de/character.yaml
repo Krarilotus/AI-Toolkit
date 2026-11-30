@@ -30,6 +30,34 @@ positive_negative: Positiv / negativ
 net_buildings: Gebäudebilanz
 population_groups_of_16: Bevölkerung / angefangene 16er-Gruppen
 movement: Bewegung
-module_setting: Module setting
 inherit_starting_troops: Standard
 optional_override: Feld leeren, um den Standard des installierten Moduls zu verwenden. Ein gesetzter Wert gilt für diesen Charakter.
+module_setting: Moduleinstellung
+optional_vanilla: Feld leer lassen für das Verhalten des Spiels. Ein gesetzter Wert gilt für diesen Charakter.
+vanilla_value: '{{value}} (Vanilla)'
+custom: Eigene Werte
+percentages: Prozentanteile
+combined_rule: Kombinierte Regel
+condition_entry: Zeile {{number}}
+no_conditions: 'Keine Zeilen: Es gelten die Anteile je Stärke.'
+matches_always: 'Keine Bedingungen: Diese Zeile gilt immer.'
+rest_any_building: 'Keine Anteile: Überfälle gelten beliebigen Gebäuden.'
+uses_provocation_rules: 'Nichts hinzugefügt: Es gelten die Schwellen für Provokation.'
+add_value: Hinzufügen
+move_up: Nach oben
+move_down: Nach unten
+remove_value: Entfernen
+problem_invalid: AIC Tactics nimmt diesen Wert nicht an.
+problem_not_saved: Diese Änderung ist ungültig und wird nicht gespeichert.
+problem_needs: Braucht {{value}} in „{{field}}“.
+problem_needs_other: Braucht eine andere Regel als {{value}} in „{{field}}“ oder hier den Vanilla-Wert.
+problem_total: Mit Gewichteten Rollen müssen die vier Anteile bei dieser Stärke 100 ergeben, nicht {{total}}.
+problem_implicit_weighted: Ein Ausfallanteil über 0 schaltet diesen Lord auf Gewichtete Rollen.
+problem_conflict: Widerspricht „{{field}}“; eines davon auf Vanilla setzen.
+problem_provocation_unused: Wirkt nur mit Nach Provokation, Letzter Angreifer oder einer Zeile mit Heimat bedroht; sonst sind nur die Vanilla-Werte erlaubt.
+save_blocked: 'Nicht gespeichert. Zuerst diese Felder korrigieren:
+
+  {{fields}}'
+remove_tactics_fields: Auch die {{number}} AIC-Tactics-Felder aus diesem Charakter entfernen? OK entfernt sie; Abbrechen blendet sie nur aus.
+problem_share_range: Mit Gewichteten Rollen muss jeder Anteil bei dieser Stärke eine ganze Zahl von 0 bis 100 sein.
+problem_group_capacity: Während des Angriffs braucht in „{{field}}“ eine ganze Zahl von höchstens {{value}}.

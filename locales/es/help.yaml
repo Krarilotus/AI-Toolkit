@@ -773,18 +773,123 @@ AIVTroops_Movement_FireThrower: >-
   cambiarlo.
 BuildingRepairInterval: Segundos entre comprobaciones. Se aplica con la reparación de IA activada en Smarter Buildings.
 BuildingRepairMinimumGold: La IA espera a que el tesoro alcance esta cantidad para reparar.
-RecruitPolicy: Con roles ponderados, defensa, incursión, ataque y salida deben sumar 100 para cada nivel de fuerza.
-RecruitConditions: 'Introduce una matriz JSON de hasta ocho reglas. Cada regla lleva When y cuatro pesos que suman 100. Ejemplo: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Requiere roles ponderados.'
-DefRecruitComposition: Con roles ponderados, conservar los puestos mantiene la combinación de defensores definida.
-RecruitInitialDefenseMonths: Con roles ponderados, cero omite la espera inicial. En blanco se usa el tiempo del juego o de Legacy.
-RaidTargetPolicy: Selecciona una regla distinta a la del juego para ajustar grupos, prioridades, riesgo o enemigos.
-RaidFocus: Usa Any, Food, Industry, HighValue o un objeto JSON como {"Food":60,"HighValue":20}. La suma máxima es 100. NearestReachable requiere Any.
-SafeSiegePlacement: Elige emplazamientos accesibles. Lo requieren el pago con recursos, el hostigamiento coordinado y las fuerzas ampliadas.
-AttackTargetPolicy: Introduce Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random o LastAggressor. Un objeto JSON puede combinar Choice con UntilDefeated o con Provocation para LastAggressor.
-ProvocationRules: Introduce un objeto JSON con ThreatPower y LossPower (1–100000), WindowTicks (32–9600, múltiplo de 32) y CombatTicks (1–WindowTicks). Requiere AfterProvocation, LastAggressor o una condición HomeUnderThreat.
-AICTactics_LordHuntSwitchPercent: Durante el ataque debe quedar esta proporción del ejército para cambiar de castillo.
-AICTactics_LordHuntSplitShare: Proporción del ejército principal destinada al castillo que no sufre el asedio completo.
 Tunneler: Requiere AI Swapper con este personaje como fuente de tropas iniciales. Introduce 0–2499. Sin un número en el personaje o el lanzador, no aparecen zapadores.
-AICTactics_PatrolOrders: Todas las patrullas pueden recibir órdenes de ataque, incluidas las posteriores a la primera.
-AICTactics_PatrolFormation: El ala avanza junto al grupo de cabeza, el espejo llega desde el otro lado y las rutas independientes reparten a los grupos por distintos accesos.
-AICTactics_PatrolSpacing: Distancia entre patrullas vecinas en las formaciones de ala y espejo.
+RecruitPolicy: Cómo decide este señor qué tropas contratar.
+RecruitPolicy_Native: El reclutamiento del juego.
+RecruitPolicy_WeightedRoles: 'Recluta según cuatro cuotas: defensa, incursión, ataque y salida.'
+RecruitProbSortieDefault: Cuota de salida con fuerza normal. Con las cuotas de defensa, incursión y ataque debe sumar 100. Requiere Roles ponderados; una cuota mayor que 0 sola activa Roles ponderados.
+RecruitProbSortieWeak: Cuota de salida cuando es débil. Las cuatro cuotas de debilidad deben sumar 100. Requiere Roles ponderados; una cuota mayor que 0 sola activa Roles ponderados.
+RecruitProbSortieStrong: Cuota de salida cuando es fuerte. Las cuatro cuotas de fuerza deben sumar 100. Requiere Roles ponderados; una cuota mayor que 0 sola activa Roles ponderados.
+RecruitConditions: Cuotas para situaciones especiales, como contratar defensores mientras el castillo está amenazado. Hasta 8 filas; gana la primera fila que coincida. Requiere Roles ponderados.
+RecruitConditions_When: La fila se aplica cuando se cumplen todas las condiciones indicadas.
+RecruitConditions_Strength: Se aplica solo con esta fuerza.
+RecruitConditions_HomeUnderThreat: 'Marcada: solo mientras atacan su castillo. Sin marcar: solo mientras no lo atacan.'
+RecruitConditions_AttackActive: 'Marcada: solo durante el ataque de este señor. Sin marcar: solo sin ataque.'
+RecruitConditions_DefenseIncomplete: 'Marcada: solo mientras faltan defensores. Sin marcar: solo con la defensa completa.'
+RecruitConditions_EquipmentSurplus: 'Marcada: solo si sobra el equipo completo de una tropa tras la defensa del castillo. Sin marcar: solo sin ese excedente.'
+RecruitConditions_Defense: Cuota de defensores. Las cuatro cuotas de una fila suman 100.
+RecruitConditions_Raid: Cuota de saqueadores. Las cuatro cuotas de una fila suman 100.
+RecruitConditions_Attack: Cuota del ejército de ataque. Las cuatro cuotas de una fila suman 100.
+RecruitConditions_Sortie: Cuota de tropas de salida. Las cuatro cuotas de una fila suman 100.
+DefRecruitComposition: Cómo elige este señor el tipo de cada nuevo defensor. Conservar puestos defensivos requiere Roles ponderados.
+DefRecruitComposition_Native: El juego elige el tipo de defensor.
+DefRecruitComposition_PreserveSlots: Mantiene la mezcla de DefUnit1 a DefUnit8 al contratar defensores.
+RecruitInitialDefenseMonths: 'Meses iniciales en que este señor completa su defensa antes de incursiones y ataques. 0 quita la espera. Native: el temporizador del juego (6 meses o el ajuste de Legacy). Un número requiere Roles ponderados.'
+AttackTargetPolicy: Qué oponente ataca este señor. Una regla combinada fija también cuánto tiempo mantiene al oponente y los umbrales de provocación.
+AttackTargetPolicy_Inherit: La elección del juego según la elección del objetivo.
+AttackTargetPolicy_InheritPerAttack: La elección del juego, mantenida todo el ataque.
+AttackTargetPolicy_LowestPopulation: El oponente con menos campesinos.
+AttackTargetPolicy_FewestTroops: El oponente con menos tropas.
+AttackTargetPolicy_LowestCombatPower: El oponente con el ejército más débil.
+AttackTargetPolicy_Random: Un oponente al azar en cada ataque.
+AttackTargetPolicy_LastAggressor: El último jugador que atacó a este señor; si no, la elección del juego.
+AttackTargetPolicy_Choice: El oponente al que ataca este señor.
+AttackTargetPolicy_UntilDefeated: Mantiene al oponente hasta que ese jugador sea derrotado.
+AttackTargetPolicy_Provocation: Umbrales para Último agresor. Los valores no añadidos aquí vienen de los umbrales de provocación.
+AttackTargetCommitment: Cuánto tiempo sigue este señor con el oponente elegido. Campo antiguo; una regla de objetivos combinada lo sustituye.
+AttackTargetCommitment_Default: Como el juego, o como diga la regla de objetivos.
+AttackTargetCommitment_PerAttack: Mantiene un oponente durante todo el ataque.
+AttackTargetCommitment_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
+AttackActivation: Cuándo empieza a atacar este señor.
+AttackActivation_Immediate: Ataca y saquea como el juego.
+AttackActivation_AfterProvocation: Sin ataques ni incursiones hasta que un jugador dañe sus tropas; después, el resto de la partida.
+ProvocationRules: Qué cuenta como ataque contra este señor, para Tras una provocación, Último agresor y las filas de Castillo amenazado. Sin ellos solo se aceptan los valores originales.
+ProvocationRules_ThreatPower: Poder de combate enemigo junto a su castillo que cuenta como combate. 1–100000.
+ProvocationRules_CombatTicks: Cuánto debe durar ese combate. 1–9600, como máximo la ventana de tiempo.
+ProvocationRules_LossPower: Poder de combate que debe perder dentro de la ventana de tiempo. 1–100000.
+ProvocationRules_WindowTicks: Ventana de tiempo de ambas comprobaciones. 32–9600, múltiplo de 32.
+AttackPreparation: Si este señor forma su siguiente oleada mientras ataca.
+AttackPreparation_Native: 'Como el juego: la siguiente oleada se prepara tras el ataque.'
+AttackPreparation_DuringAttack: Prepara una siguiente oleada en casa mientras el ejército ataca; mantiene el objetivo del ataque.
+RaidTargetPolicy: A qué edificios van los saqueadores de este señor.
+RaidTargetPolicy_Native: Las incursiones del juego; los demás campos de incursión no hacen nada.
+RaidTargetPolicy_NearestReachable: Saquea el edificio más cercano al que llegan los saqueadores.
+RaidTargetPolicy_Opportunistic: Saquea edificios poco defendidos, según prioridades y tolerancia al riesgo.
+RaidTargetPolicy_RandomNearby: Saquea un edificio accesible al azar y luego los edificios cercanos.
+RaidGroupCount: Divide las tropas de incursión en hasta 4 grupos. No contrata tropas extra. Requiere una regla de objetivos de incursión distinta de Original.
+RaidMinGroupSize: Tropas que necesita un grupo de incursión antes de salir. Requiere una regla de objetivos de incursión distinta de Original.
+RaidFocus: Qué tipo de edificio prefieren las incursiones. Los porcentajes fijan una cuota por tipo, 100 como máximo en total; el resto va a cualquier edificio. Requiere incursiones Según la oportunidad u Objetivo cercano al azar.
+RaidFocus_Any: Cualquier edificio.
+RaidFocus_Food: Granjas y edificios de comida.
+RaidFocus_Industry: Edificios de recursos y producción.
+RaidFocus_HighValue: Edificios valiosos.
+RaidRiskTolerance: Cuánta defensa cerca de un edificio aceptan los saqueadores. Requiere una regla de objetivos de incursión distinta de Original.
+RaidRiskTolerance_Low: Evita edificios defendidos.
+RaidRiskTolerance_Medium: Acepta algo de defensa cercana.
+RaidRiskTolerance_High: Acepta una defensa cercana fuerte.
+RaidEnemyScope: A quién saquea este señor. No cambia el objetivo del ejército. Requiere una regla de objetivos de incursión distinta de Original.
+RaidEnemyScope_PrimeTarget: Saquea al oponente al que ataca el ejército.
+RaidEnemyScope_AnyEnemy: Saquea a cualquier enemigo.
+SafeSiegePlacement: Mantiene sus tropas lejos de los lugares de construcción de máquinas de asedio. Pagar el asedio, el hostigamiento coordinado y las fuerzas de asedio ampliadas lo necesitan y lo activan.
+ActualSiegeResourcePayment: Las máquinas de asedio cuestan sus materiales y oro antes de construirse.
+CoordinatedSiegeHarassment: Reúne máquinas de asedio y las envía juntas contra objetivos alcanzables.
+SiegeHarassMinEngines: Máquinas de asedio listas antes de que salga un grupo de hostigamiento. Requiere Hostigamiento de asedio coordinado.
+LargerSiegeForces: Construye más máquinas de asedio mientras queden ingenieros libres.
+SiegeForceMax: 'Máximo de máquinas de asedio a la vez. 0: tantas como permitan los ingenieros libres. Requiere Fuerzas de asedio ampliadas.'
+AICTactics_PatrolOrders: Qué grupos de patrulla se unen a un ataque.
+AICTactics_PatrolOrders_Native: 'Como el juego: solo el primer grupo de patrulla se une al ataque.'
+AICTactics_PatrolOrders_AllGroups: Todos los grupos de patrulla se unen al ataque.
+AICTactics_PatrolFormation: Adónde van los grupos de patrulla tras el primero. Requiere Todos los grupos.
+AICTactics_PatrolFormation_Native: Cada grupo busca su camino, como en el juego.
+AICTactics_PatrolFormation_Wing: En línea junto al primer grupo.
+AICTactics_PatrolFormation_Mirror: Al otro lado de la torre del homenaje objetivo.
+AICTactics_PatrolFormation_Routes: Alrededor y delante del castillo objetivo.
+AICTactics_PatrolSpacing: Casillas entre grupos de patrulla en Ala y Espejo.
+AICTactics_PatrolExtraGroups: Grupos de patrulla extra que se separan durante un ataque. 0 mantiene los grupos propios del señor.
+AICTactics_PatrolMinSize: Grupo más pequeño que puede dejar una división. Se aplica a grupos extra de patrulla y de escolta.
+AICTactics_PatrolRadius: Distancia al castillo objetivo del anillo de Rutas independientes. 12 es el anillo de patrulla del juego.
+AICTactics_SiegeScreen: Dónde se coloca la escolta de asedio durante un asedio.
+AICTactics_SiegeScreen_Native: La escolta de asedio se reúne como en el juego.
+AICTactics_SiegeScreen_EngineApproach: La escolta de asedio se coloca delante de las máquinas mientras trabajan.
+AICTactics_SiegeScreenForward: Casillas delante de las máquinas donde se coloca la escolta cuerpo a cuerpo. Requiere Por delante de las máquinas de asedio.
+AICTactics_SiegeScreenExtraGroups: Grupos de escolta extra, cada uno en su máquina. 0 mantiene los grupos propios del señor. Requiere Por delante de las máquinas de asedio.
+AICTactics_SiegeTowerCrew: Si las tropas de escolta suben a las torres de asedio.
+AICTactics_SiegeTowerCrew_true: Las tropas de escolta suben a las torres de asedio de este señor.
+AICTactics_SiegeTowerCrew_false: Como el juego.
+AICTactics_LordHuntRetarget: Si este señor sigue a un señor humano que se esconde en el castillo de un aliado.
+AICTactics_LordHuntRetarget_true: Asedia el castillo donde se esconde el señor.
+AICTactics_LordHuntRetarget_false: 'Como el juego: ataca el castillo propio del señor.'
+AICTactics_LordHuntSiege: Qué castillo recibe el asedio completo cuando el ejército se divide. Requiere Perseguir al señor que huye.
+AICTactics_LordHuntSiege_HidingCastle: El asedio completo va al castillo donde se esconde el señor.
+AICTactics_LordHuntSiege_HomeCastle: El asedio completo va al castillo propio del señor.
+AICTactics_LordHuntSwitchPercent: Cambia de castillo durante un ataque solo mientras quede este porcentaje del ejército. Requiere Perseguir al señor que huye.
+AICTactics_LordHuntShare: 'Porcentaje del ejército que va a por el señor humano cuando el camino está abierto. 0: sin caza, como el juego.'
+AICTactics_LordHuntSplitShare: Porcentaje del ejército enviado al castillo sin el asedio completo. Requiere Perseguir al señor que huye.
+AICTactics_AllyRelief: Si este señor ayuda a sus aliados con tropas.
+AICTactics_AllyRelief_true: Envía parte del ejército de ataque inactivo a un aliado atacado, y cuando lo pide un aliado humano.
+AICTactics_AllyRelief_false: 'Como el juego: todas las tropas de ataque cuando lo pides, nada para aliados IA.'
+AICTactics_AllyArmySharePercent: Porcentaje del ejército de ataque inactivo enviado como ayuda. 0 no envía nada, ni siquiera si se pide. Requiere Enviar tropas para ayudar a aliados.
+AICTactics_AllyReliefMinMonths: 'Meses que la ayuda se queda como mínimo cuando el aliado está tranquilo. 0: vuelve tras un mes tranquilo. Requiere Enviar tropas para ayudar a aliados.'
+AICTactics_AllyReliefGates: Si las puertas del aliado se abren para la ayuda de este señor. Requiere Enviar tropas para ayudar a aliados.
+AICTactics_AllyReliefGates_true: La puerta cerrada del aliado se abre para la ayuda.
+AICTactics_AllyReliefGates_false: Las puertas quedan como están.
+AICTactics_AllyReliefKeep: Dónde se coloca la ayuda de este señor. Requiere Enviar tropas para ayudar a aliados.
+AICTactics_AllyReliefKeep_true: Sobre la torre del homenaje del aliado, como la ayuda del juego.
+AICTactics_AllyReliefKeep_false: En la entrada de la torre del homenaje.
+AICTactics_AllyGoods: Si este señor comparte bienes y oro con sus aliados.
+AICTactics_AllyGoods_true: Intercambia bienes y oro con aliados IA y envía oro a un aliado humano que lo pide.
+AICTactics_AllyGoods_false: Como el juego.
+AICTactics_AllyGoldKeep: Oro que este señor guarda antes de dar nada, también cuando se le pide. Requiere Suministrar bienes a los aliados.
+AICTactics_AllyRecruitGoldBuffer: Cuando es débil o está amenazado, los aliados le dan oro hasta su umbral de oro para reclutar más este valor. Requiere Suministrar bienes a los aliados.
+AICTactics_AllyGoldSharePercent: Porcentaje de su oro sobrante que añade sin que se lo pidan a un regalo. 0 no añade nada. Requiere Suministrar bienes a los aliados.
+AICTactics_AllyMonthlyGivePercent: 'Porcentaje de cada bien, oro incluido, que regala por mes. 100: sin límite mensual. Requiere Suministrar bienes a los aliados.'

@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Szövetséges kapuk megnyitása a segítségnek
 AICTactics_AllyReliefKeep: Segítség állomásoztatása a szövetséges vártornyokon
 AICTactics_AllyReliefMinMonths: A segítség legrövidebb tartózkodása (hónap)
 Tunneler: Alagútásó
+ProvocationRules_ThreatPower: Fenyegetés ereje
+ProvocationRules_CombatTicks: Harc hossza (tick)
+ProvocationRules_LossPower: Veszteség ereje
+ProvocationRules_WindowTicks: Időablak (tick)
+AttackTargetPolicy_Choice: Ellenfél
+AttackTargetPolicy_UntilDefeated: Legyőzésig
+AttackTargetPolicy_Provocation: Provokációs küszöbök
+RaidFocus_Food: Élelem (%)
+RaidFocus_Industry: Ipar (%)
+RaidFocus_HighValue: Értékes épületek (%)
+RecruitConditions_When: Feltételek
+RecruitConditions_Strength: Erő
+RecruitConditions_HomeUnderThreat: Vár veszélyben
+RecruitConditions_AttackActive: Támadás folyik
+RecruitConditions_DefenseIncomplete: Hiányos védelem
+RecruitConditions_EquipmentSurplus: Felszerelés-többlet
+RecruitConditions_Defense: Védelem (%)
+RecruitConditions_Raid: Portya (%)
+RecruitConditions_Attack: Támadás (%)
+RecruitConditions_Sortie: Kitörés (%)

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.12.0 - 2026-11-30
+
+### Changed
+
+- Character editor: every AIC Tactics field has a dropdown or a number input
+  with its range, its description and the meaning of each choice in all
+  interface languages. Dropdowns start with Vanilla or Module setting, which
+  leaves the field out of the file, and mark the game's value.
+- Object and list values (provocation thresholds, combined targeting rule,
+  raid percentages, recruitment rows) are edited as labelled sub-values under
+  their field. Rows can be added, removed and reordered; optional keys are
+  added from a list. Values the editor cannot show stay editable as JSON and
+  are flagged.
+- The AIC Tactics switch on the Plugins card follows the file and hides all
+  AIC Tactics fields; they leave the file only after a confirmed removal.
+- Saving stops with the field names when AIC Tactics would reject the
+  combination or an edit is invalid.
+
 ## 0.10.0 - 2026-09-08
 
 ### Added

@@ -89,3 +89,15 @@ AfterProvocation: После провокации
 Dynamic: Динамический
 Run: Бежать
 Walk: Идти шагом
+Inherit: Выбор игры
+InheritPerAttack: Выбор игры, на атаку
+LowestPopulation: Меньше всего населения
+FewestTroops: Меньше всего войск
+LowestCombatPower: Самая слабая армия
+Random: Случайно
+LastAggressor: Последний нападавший
+Food: Еда
+Industry: Производство
+HighValue: Ценные здания
+Weak: Слабый
+Strong: Сильный

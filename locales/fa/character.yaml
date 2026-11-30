@@ -30,6 +30,34 @@ positive_negative: مثبت / منفی
 net_buildings: خالص ساختمان‌ها
 population_groups_of_16: جمعیت / گروه‌های ۱۶تایی
 movement: حرکت
-module_setting: Module setting
 inherit_starting_troops: پیش‌فرض
 optional_override: برای استفاده از پیش‌فرض ماژول نصب‌شده، کادر را خالی بگذارید. مقدار تعیین‌شده برای همین شخصیت اعمال می‌شود.
+module_setting: تنظیم ماژول
+optional_vanilla: برای رفتار خود بازی این فیلد را خالی بگذارید. مقدار واردشده برای این شخصیت اعمال می‌شود.
+vanilla_value: '{{value}} (اصلی)'
+custom: مقادیر دلخواه
+percentages: درصدها
+combined_rule: قاعدهٔ ترکیبی
+condition_entry: ردیف {{number}}
+no_conditions: 'ردیفی نیست: سهم‌های هر حالت قدرت اعمال می‌شوند.'
+matches_always: 'شرطی نیست: این ردیف همیشه اعمال می‌شود.'
+rest_any_building: 'درصدی نیست: تاخت‌وتازها به هر ساختمانی می‌روند.'
+uses_provocation_rules: 'چیزی افزوده نشده: آستانه‌های تحریک اعمال می‌شوند.'
+add_value: افزودن
+move_up: بالاتر
+move_down: پایین‌تر
+remove_value: حذف
+problem_invalid: AIC Tactics این مقدار را نمی‌پذیرد.
+problem_not_saved: این تغییر نامعتبر است و ذخیره نمی‌شود.
+problem_needs: «{{field}}» باید {{value}} باشد.
+problem_needs_other: «{{field}}» باید قاعده‌ای غیر از {{value}} باشد، یا این‌جا مقدار اصلی را بگذارید.
+problem_total: با نقش‌های وزن‌دار، چهار سهم این حالت قدرت باید ۱۰۰ شوند، نه {{total}}.
+problem_implicit_weighted: سهم یورش بیش از ۰ این لرد را به نقش‌های وزن‌دار می‌برد.
+problem_conflict: با «{{field}}» ناسازگار است؛ یکی را روی مقدار اصلی بگذارید.
+problem_provocation_unused: بدون پس از تحریک، آخرین مهاجم یا ردیف قلعه در خطر اثری ندارد؛ فقط مقدارهای اصلی مجازند.
+save_blocked: 'ذخیره نشد. نخست این فیلدها را درست کنید:
+
+  {{fields}}'
+remove_tactics_fields: '{{number}} فیلد AIC Tactics هم از این شخصیت حذف شوند؟ تأیید آن‌ها را حذف می‌کند؛ لغو فقط پنهانشان می‌کند.'
+problem_share_range: با نقش‌های وزن‌دار، هر سهم این حالت قدرت باید عددی صحیح از ۰ تا ۱۰۰ باشد.
+problem_group_capacity: حین حمله در «{{field}}» عددی صحیح و حداکثر {{value}} لازم دارد.

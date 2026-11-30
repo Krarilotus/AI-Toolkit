@@ -943,18 +943,123 @@ AIVTroops_Movement_FireThrower: >-
   settings and Use AIC overrides enabled. Restart UCP and start a new match after changes.
 BuildingRepairInterval: Seconds between repair checks. Applies when Smarter Buildings enables AI repair.
 BuildingRepairMinimumGold: AI repair waits until the treasury reaches this amount.
-RecruitPolicy: Weighted roles uses the four recruitment shares. Defence, raid, attack and sortie must total 100 for each strength.
-RecruitConditions: 'Enter a JSON array of up to eight rows. Each row has When and four weights totalling 100. Example: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Requires weighted roles.'
-DefRecruitComposition: With weighted roles, preserve defender slots to keep the authored mix of defensive troop types.
-RecruitInitialDefenseMonths: With weighted roles, zero skips the initial defence timer. Leaving this blank uses the game or Legacy timer.
-RaidTargetPolicy: Choose a rule other than Native to set raid group count, group size, priorities, risk or eligible enemies.
-RaidFocus: Use Any, Food, Industry, HighValue or a JSON object like {"Food":60,"HighValue":20}. Weights can total up to 100. NearestReachable requires Any.
-SafeSiegePlacement: Choose reachable build sites. Payment, coordinated harassment and larger siege forces require safe placement.
-AttackTargetPolicy: Enter Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random or LastAggressor. A JSON object can also combine Choice with UntilDefeated or, for LastAggressor, Provocation.
-ProvocationRules: Enter a JSON object with ThreatPower and LossPower (1–100000), WindowTicks (32–9600, multiple of 32), and CombatTicks (1–WindowTicks). Requires AfterProvocation, LastAggressor or a HomeUnderThreat recruitment condition.
-AICTactics_LordHuntSwitchPercent: During an attack, this much of the army must remain to change castles.
-AICTactics_LordHuntSplitShare: Share of the main army sent to the castle that does not receive the full siege.
 Tunneler: Requires AI Swapper with this character selected for Starting troops. Enter 0–2499. With no count in the character or launcher override, no tunnelers spawn.
-AICTactics_PatrolOrders: All groups can receive attack orders, including patrol groups beyond the first.
-AICTactics_PatrolFormation: Wing stays beside the lead group, Mirror approaches from the other side, and Independent routes splits groups across approaches.
-AICTactics_PatrolSpacing: Distance between neighbouring patrol groups in Wing and Mirror formations.
+RecruitPolicy: How this lord decides which troops to hire.
+RecruitPolicy_Native: The game's recruiter.
+RecruitPolicy_WeightedRoles: 'Recruits by four shares: defense, raid, attack and sortie.'
+RecruitProbSortieDefault: Sortie share at normal strength. With the defense, raid and attack shares it must total 100. Needs Weighted roles; a share above 0 alone switches to Weighted roles.
+RecruitProbSortieWeak: Sortie share when weak. The four weak shares must total 100. Needs Weighted roles; a share above 0 alone switches to Weighted roles.
+RecruitProbSortieStrong: Sortie share when strong. The four strong shares must total 100. Needs Weighted roles; a share above 0 alone switches to Weighted roles.
+RecruitConditions: Shares for special situations, such as hiring defenders while the home is under threat. Up to 8 rows; the first matching row wins. Needs Weighted roles.
+RecruitConditions_When: The row applies when every listed condition holds.
+RecruitConditions_Strength: Applies only at this strength.
+RecruitConditions_HomeUnderThreat: 'Ticked: only while the home is under attack. Unticked: only while it is not.'
+RecruitConditions_AttackActive: 'Ticked: only while this lord''s attack is under way. Unticked: only while it is not.'
+RecruitConditions_DefenseIncomplete: 'Ticked: only while defenders are missing. Unticked: only while the defense is complete.'
+RecruitConditions_EquipmentSurplus: 'Ticked: only while complete equipment for a troop is left over after home defense. Unticked: only without it.'
+RecruitConditions_Defense: Share for defenders. The four shares of a row total 100.
+RecruitConditions_Raid: Share for raiders. The four shares of a row total 100.
+RecruitConditions_Attack: Share for the attack army. The four shares of a row total 100.
+RecruitConditions_Sortie: Share for sortie troops. The four shares of a row total 100.
+DefRecruitComposition: How this lord picks the type of each new defender. Preserve defender slots needs Weighted roles.
+DefRecruitComposition_Native: The game picks the defender type.
+DefRecruitComposition_PreserveSlots: Keeps the mix of DefUnit1 to DefUnit8 while hiring defenders.
+RecruitInitialDefenseMonths: 'Months at the start in which this lord fills his defense before raids and attacks. 0 removes the wait. Native: the game''s timer (6 months, or Legacy''s setting). A number needs Weighted roles.'
+AttackTargetPolicy: Which opponent this lord attacks. A combined rule also sets how long he keeps the opponent and the provocation thresholds.
+AttackTargetPolicy_Inherit: The game's choice from Target choice.
+AttackTargetPolicy_InheritPerAttack: The game's choice, kept for the whole attack.
+AttackTargetPolicy_LowestPopulation: The opponent with the fewest peasants.
+AttackTargetPolicy_FewestTroops: The opponent with the fewest troops.
+AttackTargetPolicy_LowestCombatPower: The opponent with the weakest army.
+AttackTargetPolicy_Random: A random opponent for each attack.
+AttackTargetPolicy_LastAggressor: The last player who attacked this lord; else the game's choice.
+AttackTargetPolicy_Choice: The opponent this lord attacks.
+AttackTargetPolicy_UntilDefeated: Keeps the opponent until that player is defeated.
+AttackTargetPolicy_Provocation: Thresholds for Last aggressor. Values not added here come from Provocation thresholds.
+AttackTargetCommitment: How long this lord stays with the chosen opponent. Older field; a combined targeting rule replaces it.
+AttackTargetCommitment_Default: As the game does, or as the targeting rule says.
+AttackTargetCommitment_PerAttack: Keeps one opponent for the whole attack.
+AttackTargetCommitment_UntilDefeated: Keeps one opponent until that player is defeated.
+AttackActivation: When this lord starts attacking.
+AttackActivation_Immediate: Attacks and raids as the game does.
+AttackActivation_AfterProvocation: No attacks or raids until a player hurts this lord's troops; then for the rest of the match.
+ProvocationRules: What counts as an attack on this lord, for After provocation, Last aggressor and Home under threat rows. Without those, only the vanilla values are accepted.
+ProvocationRules_ThreatPower: Hostile combat power at his home that counts as a fight. 1–100000.
+ProvocationRules_CombatTicks: How long such a fight must last. 1–9600, at most the time window.
+ProvocationRules_LossPower: Combat power he must lose within the time window. 1–100000.
+ProvocationRules_WindowTicks: Time window for both checks. 32–9600, a multiple of 32.
+AttackPreparation: Whether this lord raises his next wave while attacking.
+AttackPreparation_Native: 'As the game does: the next wave is prepared after the attack.'
+AttackPreparation_DuringAttack: Prepares one next wave at home while the army attacks; keeps the target for the attack.
+RaidTargetPolicy: Which buildings this lord's raiders go for.
+RaidTargetPolicy_Native: The game's raids; the other raid fields do nothing.
+RaidTargetPolicy_NearestReachable: Raids the nearest building the raiders can reach.
+RaidTargetPolicy_Opportunistic: Raids weakly defended buildings, by raid priorities and risk tolerance.
+RaidTargetPolicy_RandomNearby: Raids a random reachable building, then clears the buildings near it.
+RaidGroupCount: Splits the raid troops into up to 4 groups. Hires no extra troops. Needs a raid targeting rule other than Native.
+RaidMinGroupSize: Troops a raid group needs before it leaves. Needs a raid targeting rule other than Native.
+RaidFocus: Which kind of building raids prefer. Percentages set a share per kind, at most 100 in total; the rest goes to any building. Needs Opportunistic or Random nearby raids.
+RaidFocus_Any: Any building.
+RaidFocus_Food: Farms and food buildings.
+RaidFocus_Industry: Resource and production buildings.
+RaidFocus_HighValue: Valuable buildings.
+RaidRiskTolerance: How much defense near a building the raiders accept. Needs a raid targeting rule other than Native.
+RaidRiskTolerance_Low: Avoids defended buildings.
+RaidRiskTolerance_Medium: Accepts some nearby defense.
+RaidRiskTolerance_High: Accepts strong nearby defense.
+RaidEnemyScope: Whom this lord raids. Does not change the army's target. Needs a raid targeting rule other than Native.
+RaidEnemyScope_PrimeTarget: Raids the opponent the army attacks.
+RaidEnemyScope_AnyEnemy: Raids any enemy.
+SafeSiegePlacement: Keeps own troops clear of siege engine building sites. Paying siege costs, coordinated harassment and larger siege forces need it and switch it on.
+ActualSiegeResourcePayment: Siege engines cost their materials and gold before they are built.
+CoordinatedSiegeHarassment: Gathers siege engines and sends them against reachable targets together.
+SiegeHarassMinEngines: Ready siege engines before a harassment group leaves. Needs Coordinated siege harassment.
+LargerSiegeForces: Builds more siege engines while free engineers remain.
+SiegeForceMax: 'Most siege engines at once. 0: as many as free engineers allow. Needs Larger siege forces.'
+AICTactics_PatrolOrders: Which patrol groups join an attack.
+AICTactics_PatrolOrders_Native: 'As the game does: only the first patrol group joins the attack.'
+AICTactics_PatrolOrders_AllGroups: Every patrol group joins the attack.
+AICTactics_PatrolFormation: Where the patrol groups after the first go. Needs All groups.
+AICTactics_PatrolFormation_Native: Each group finds its own way, as the game does.
+AICTactics_PatrolFormation_Wing: Beside the first group in a line.
+AICTactics_PatrolFormation_Mirror: On the other side of the target keep.
+AICTactics_PatrolFormation_Routes: Around and in front of the target castle.
+AICTactics_PatrolSpacing: Tiles between patrol groups in Wing and Mirror.
+AICTactics_PatrolExtraGroups: Extra patrol groups split off during an attack. 0 keeps the lord's own groups.
+AICTactics_PatrolMinSize: Smallest group a split may leave. Applies to extra patrol and siege escort groups.
+AICTactics_PatrolRadius: Distance from the target castle of the Independent routes ring. 12 is the game's patrol ring.
+AICTactics_SiegeScreen: Where the siege escort stands during a siege.
+AICTactics_SiegeScreen_Native: The siege escort gathers as the game does.
+AICTactics_SiegeScreen_EngineApproach: The siege escort stands in front of the siege engines while they work.
+AICTactics_SiegeScreenForward: Tiles in front of the engines where the melee siege escort stands. Needs Ahead of siege engines.
+AICTactics_SiegeScreenExtraGroups: Extra siege escort groups, each at its own engine. 0 keeps the lord's own groups. Needs Ahead of siege engines.
+AICTactics_SiegeTowerCrew: Whether siege escort troops ride the siege towers.
+AICTactics_SiegeTowerCrew_true: Siege escort troops board this lord's siege towers.
+AICTactics_SiegeTowerCrew_false: As the game does.
+AICTactics_LordHuntRetarget: Whether this lord follows a human lord who hides in an ally's castle.
+AICTactics_LordHuntRetarget_true: Sieges the castle where the lord hides.
+AICTactics_LordHuntRetarget_false: 'As the game does: attacks the lord''s own castle.'
+AICTactics_LordHuntSiege: Which castle gets the full siege when the army splits. Needs Pursue a fleeing lord.
+AICTactics_LordHuntSiege_HidingCastle: The full siege goes to the castle where the lord hides.
+AICTactics_LordHuntSiege_HomeCastle: The full siege goes to the lord's own castle.
+AICTactics_LordHuntSwitchPercent: Changes castles during an attack only while this percent of the army remains. Needs Pursue a fleeing lord.
+AICTactics_LordHuntShare: 'Percent of the army that goes for the human lord once the way to him is open. 0: no hunt, as the game does.'
+AICTactics_LordHuntSplitShare: Percent of the army sent to the castle without the full siege. Needs Pursue a fleeing lord.
+AICTactics_AllyRelief: Whether this lord helps allies with troops.
+AICTactics_AllyRelief_true: Sends part of the idle attack army to an ally under attack, and when a human ally asks.
+AICTactics_AllyRelief_false: 'As the game does: every attack troop when you ask, nothing for AI allies.'
+AICTactics_AllyArmySharePercent: Percent of the idle attack army sent as help. 0 sends none, also when asked. Needs Send troops to help allies.
+AICTactics_AllyReliefMinMonths: 'Months the help stays at least once the ally is calm. 0: home after one calm month. Needs Send troops to help allies.'
+AICTactics_AllyReliefGates: Whether the ally's gates open for this lord's help. Needs Send troops to help allies.
+AICTactics_AllyReliefGates_true: The ally's shut gate opens for the help.
+AICTactics_AllyReliefGates_false: Gates stay as they are.
+AICTactics_AllyReliefKeep: Where this lord's help stands. Needs Send troops to help allies.
+AICTactics_AllyReliefKeep_true: On the ally's keep, as the game's help does.
+AICTactics_AllyReliefKeep_false: At the keep's entrance.
+AICTactics_AllyGoods: Whether this lord shares goods and gold with allies.
+AICTactics_AllyGoods_true: Trades goods and gold with AI allies and sends gold to a human ally who asks.
+AICTactics_AllyGoods_false: As the game does.
+AICTactics_AllyGoldKeep: Gold this lord keeps before giving any away, also when asked. Needs Supply allies with goods.
+AICTactics_AllyRecruitGoldBuffer: When he is weak or threatened, allies give him gold up to his recruitment gold threshold plus this. Needs Supply allies with goods.
+AICTactics_AllyGoldSharePercent: Percent of his spare gold added unasked to a gift. 0 adds none. Needs Supply allies with goods.
+AICTactics_AllyMonthlyGivePercent: 'Percent of each good, gold included, he gives away per month. 100: no monthly limit. Needs Supply allies with goods.'

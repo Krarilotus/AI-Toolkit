@@ -30,6 +30,34 @@ positive_negative: Pozitív / negatív
 net_buildings: Épületek egyenlege
 population_groups_of_16: Népesség / 16 fős csoportok
 movement: Mozgás
-module_setting: Module setting
 inherit_starting_troops: Alapértelmezett
 optional_override: Ürítsd ki a mezőt a telepített modul alapértékének használatához. A megadott érték erre a karakterre érvényes.
+module_setting: Modulbeállítás
+optional_vanilla: Hagyja üresen a mezőt a játék viselkedéséhez. A megadott érték erre a karakterre vonatkozik.
+vanilla_value: '{{value}} (eredeti)'
+custom: Saját értékek
+percentages: Százalékok
+combined_rule: Összetett szabály
+condition_entry: '{{number}}. sor'
+no_conditions: 'Nincs sor: az erő szerinti arányok érvényesek.'
+matches_always: 'Nincs feltétel: ez a sor mindig érvényes.'
+rest_any_building: 'Nincs százalék: a portyák bármely épületre mennek.'
+uses_provocation_rules: 'Nincs hozzáadva: a provokációs küszöbök érvényesek.'
+add_value: Hozzáadás
+move_up: Feljebb
+move_down: Lejjebb
+remove_value: Eltávolítás
+problem_invalid: Az AIC Tactics nem fogadja el ezt az értéket.
+problem_not_saved: Ez a módosítás érvénytelen, és nem kerül mentésre.
+problem_needs: A(z) „{{field}}” mezőben {{value}} kell.
+problem_needs_other: A(z) „{{field}}” mezőben {{value}} helyett más szabály kell, vagy itt az eredeti érték.
+problem_total: Súlyozott szerepeknél a négy arány ennél az erőnél 100 kell legyen, nem {{total}}.
+problem_implicit_weighted: A 0-nál nagyobb kitörési arány Súlyozott szerepekre váltja ezt a lordot.
+problem_conflict: 'Ütközik ezzel: „{{field}}”; az egyiket állítsa eredetire.'
+problem_provocation_unused: Provokáció után, Utolsó támadó vagy Vár veszélyben sor nélkül hatástalan; csak az eredeti értékek megengedettek.
+save_blocked: 'Nincs mentve. Előbb javítsa ezeket a mezőket:
+
+  {{fields}}'
+remove_tactics_fields: A(z) {{number}} AIC Tactics mezőt is eltávolítja ebből a karakterből? Az OK eltávolítja őket; a Mégse csak elrejti.
+problem_share_range: Súlyozott szerepeknél minden arány ennél az erőnél 0 és 100 közötti egész szám kell legyen.
+problem_group_capacity: A Támadás közben legfeljebb {{value}} értékű egész számot igényel a(z) „{{field}}” mezőben.

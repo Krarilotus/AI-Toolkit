@@ -801,18 +801,123 @@ AIVTroops_Movement_FireThrower: >-
   remplacements AIC activés. Redémarrez UCP et lancez une nouvelle partie après modification.
 BuildingRepairInterval: Secondes entre les vérifications. S’applique si la réparation par l’IA est activée dans Smarter Buildings.
 BuildingRepairMinimumGold: L’IA attend que le trésor atteigne ce montant avant de réparer.
-RecruitPolicy: Avec les rôles pondérés, défense, raid, attaque et sortie doivent totaliser 100 pour chaque niveau de force.
-RecruitConditions: 'Saisissez un tableau JSON de huit règles au plus. Chaque règle contient When et quatre poids dont la somme vaut 100. Exemple : [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Requiert les rôles pondérés.'
-DefRecruitComposition: Avec les rôles pondérés, préservez les postes pour conserver la composition prévue des défenseurs.
-RecruitInitialDefenseMonths: Avec les rôles pondérés, zéro supprime l’attente initiale. Laissez vide pour suivre la durée du jeu ou de Legacy.
-RaidTargetPolicy: Choisissez une autre règle que celle du jeu pour régler les groupes, les priorités, le risque ou les ennemis.
-RaidFocus: Saisissez Any, Food, Industry, HighValue ou un objet JSON comme {"Food":60,"HighValue":20}. Total maximal de 100. NearestReachable exige Any.
-SafeSiegePlacement: Choisit des emplacements accessibles. Cette option est nécessaire au paiement en ressources, au harcèlement coordonné et aux forces renforcées.
-AttackTargetPolicy: Saisissez Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random ou LastAggressor. Un objet JSON peut associer Choice à UntilDefeated ou à Provocation avec LastAggressor.
-ProvocationRules: Saisissez un objet JSON avec ThreatPower et LossPower (1–100000), WindowTicks (32–9600, multiple de 32) et CombatTicks (1–WindowTicks). Requiert AfterProvocation, LastAggressor ou une condition HomeUnderThreat.
-AICTactics_LordHuntSwitchPercent: Pendant l’attaque, cette part de l’armée doit subsister pour changer de château cible.
-AICTactics_LordHuntSplitShare: Part de l’armée principale détachée vers le château qui ne subit pas le siège complet.
 Tunneler: Requiert AI Swapper et ce personnage comme source des troupes de départ. Saisissez 0–2499. Sans nombre dans le personnage ni dans le lanceur, aucun tunnelier n’apparaît.
-AICTactics_PatrolOrders: Toutes les patrouilles peuvent recevoir des ordres d’attaque, y compris celles au-delà de la première.
-AICTactics_PatrolFormation: En aile, une patrouille longe le groupe de tête. En miroir, elle approche par l’autre côté. Les itinéraires distincts répartissent les groupes entre les accès.
-AICTactics_PatrolSpacing: Distance entre patrouilles voisines en formations d’aile et en miroir.
+RecruitPolicy: Comment ce seigneur choisit les troupes qu’il recrute.
+RecruitPolicy_Native: Le recrutement du jeu.
+RecruitPolicy_WeightedRoles: 'Recrute selon quatre parts : défense, raid, attaque et sortie.'
+RecruitProbSortieDefault: Part de sortie à force normale. Avec les parts de défense, de raid et d’attaque, le total doit faire 100. Nécessite Rôles pondérés ; une part supérieure à 0 seule passe en Rôles pondérés.
+RecruitProbSortieWeak: Part de sortie quand il est faible. Les quatre parts à faible force doivent faire 100. Nécessite Rôles pondérés ; une part supérieure à 0 seule passe en Rôles pondérés.
+RecruitProbSortieStrong: Part de sortie quand il est fort. Les quatre parts à force élevée doivent faire 100. Nécessite Rôles pondérés ; une part supérieure à 0 seule passe en Rôles pondérés.
+RecruitConditions: Parts pour des situations particulières, par exemple recruter des défenseurs quand le château est menacé. Jusqu’à 8 lignes ; la première ligne qui correspond l’emporte. Nécessite Rôles pondérés.
+RecruitConditions_When: La ligne s’applique quand toutes les conditions indiquées sont remplies.
+RecruitConditions_Strength: S’applique seulement à cette force.
+RecruitConditions_HomeUnderThreat: 'Cochée : seulement pendant une attaque contre le château. Décochée : seulement hors attaque.'
+RecruitConditions_AttackActive: 'Cochée : seulement pendant l’attaque de ce seigneur. Décochée : seulement hors attaque.'
+RecruitConditions_DefenseIncomplete: 'Cochée : seulement s’il manque des défenseurs. Décochée : seulement si la défense est complète.'
+RecruitConditions_EquipmentSurplus: 'Cochée : seulement s’il reste un équipement complet pour une troupe après la défense du château. Décochée : seulement sans ce surplus.'
+RecruitConditions_Defense: Part des défenseurs. Les quatre parts d’une ligne font 100.
+RecruitConditions_Raid: Part des pillards. Les quatre parts d’une ligne font 100.
+RecruitConditions_Attack: Part de l’armée d’attaque. Les quatre parts d’une ligne font 100.
+RecruitConditions_Sortie: Part des troupes de sortie. Les quatre parts d’une ligne font 100.
+DefRecruitComposition: Comment ce seigneur choisit le type de chaque nouveau défenseur. Préserver les postes de défense nécessite Rôles pondérés.
+DefRecruitComposition_Native: Le jeu choisit le type de défenseur.
+DefRecruitComposition_PreserveSlots: Garde le mélange de DefUnit1 à DefUnit8 en recrutant les défenseurs.
+RecruitInitialDefenseMonths: 'Mois au début pendant lesquels ce seigneur complète sa défense avant raids et attaques. 0 supprime l’attente. Native : le minuteur du jeu (6 mois ou le réglage de Legacy). Un nombre nécessite Rôles pondérés.'
+AttackTargetPolicy: Quel adversaire ce seigneur attaque. Une règle combinée fixe aussi la durée pendant laquelle il garde l’adversaire et les seuils de provocation.
+AttackTargetPolicy_Inherit: Le choix du jeu selon le choix de la cible.
+AttackTargetPolicy_InheritPerAttack: Le choix du jeu, gardé pour toute l’attaque.
+AttackTargetPolicy_LowestPopulation: L’adversaire qui a le moins de paysans.
+AttackTargetPolicy_FewestTroops: L’adversaire qui a le moins de troupes.
+AttackTargetPolicy_LowestCombatPower: L’adversaire à l’armée la plus faible.
+AttackTargetPolicy_Random: Un adversaire au hasard à chaque attaque.
+AttackTargetPolicy_LastAggressor: Le dernier joueur qui a attaqué ce seigneur ; sinon le choix du jeu.
+AttackTargetPolicy_Choice: L’adversaire que ce seigneur attaque.
+AttackTargetPolicy_UntilDefeated: Garde l’adversaire jusqu’à la défaite de ce joueur.
+AttackTargetPolicy_Provocation: Seuils pour Dernier agresseur. Les valeurs non ajoutées ici viennent des seuils de provocation.
+AttackTargetCommitment: Combien de temps ce seigneur reste sur l’adversaire choisi. Ancien champ ; une règle de ciblage combinée le remplace.
+AttackTargetCommitment_Default: Comme le jeu, ou comme le dit la règle de ciblage.
+AttackTargetCommitment_PerAttack: Garde un adversaire pour toute l’attaque.
+AttackTargetCommitment_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
+AttackActivation: Quand ce seigneur commence à attaquer.
+AttackActivation_Immediate: Attaque et pille comme le jeu.
+AttackActivation_AfterProvocation: Ni attaque ni raid tant qu’aucun joueur ne blesse ses troupes ; ensuite pour le reste de la partie.
+ProvocationRules: Ce qui compte comme une attaque contre ce seigneur, pour Après provocation, Dernier agresseur et les lignes Château menacé. Sans eux, seules les valeurs vanilla sont acceptées.
+ProvocationRules_ThreatPower: Puissance de combat ennemie près de son château qui compte comme combat. 1–100000.
+ProvocationRules_CombatTicks: Durée minimale d’un tel combat. 1–9600, au plus la fenêtre de temps.
+ProvocationRules_LossPower: Puissance de combat qu’il doit perdre dans la fenêtre de temps. 1–100000.
+ProvocationRules_WindowTicks: Fenêtre de temps des deux contrôles. 32–9600, un multiple de 32.
+AttackPreparation: Si ce seigneur lève sa vague suivante pendant qu’il attaque.
+AttackPreparation_Native: 'Comme le jeu : la vague suivante est préparée après l’attaque.'
+AttackPreparation_DuringAttack: Prépare une vague suivante au château pendant que l’armée attaque ; garde la cible pour l’attaque.
+RaidTargetPolicy: Quels bâtiments visent les pillards de ce seigneur.
+RaidTargetPolicy_Native: Les raids du jeu ; les autres champs de raid sont sans effet.
+RaidTargetPolicy_NearestReachable: Pille le bâtiment le plus proche que les pillards peuvent atteindre.
+RaidTargetPolicy_Opportunistic: Pille les bâtiments peu défendus, selon les priorités et la tolérance au risque.
+RaidTargetPolicy_RandomNearby: Pille un bâtiment accessible au hasard, puis les bâtiments voisins.
+RaidGroupCount: Répartit les troupes de raid en 4 groupes au plus. Ne recrute pas de troupes en plus. Nécessite une règle de ciblage des raids autre que Natif.
+RaidMinGroupSize: Troupes nécessaires à un groupe de raid avant son départ. Nécessite une règle de ciblage des raids autre que Natif.
+RaidFocus: Quel type de bâtiment les raids préfèrent. Les pourcentages fixent une part par type, 100 au plus au total ; le reste va à n’importe quel bâtiment. Nécessite les raids Selon l’occasion ou Cible proche au hasard.
+RaidFocus_Any: N’importe quel bâtiment.
+RaidFocus_Food: Fermes et bâtiments de nourriture.
+RaidFocus_Industry: Bâtiments de ressources et de production.
+RaidFocus_HighValue: Bâtiments précieux.
+RaidRiskTolerance: Quelle défense près d’un bâtiment les pillards acceptent. Nécessite une règle de ciblage des raids autre que Natif.
+RaidRiskTolerance_Low: Évite les bâtiments défendus.
+RaidRiskTolerance_Medium: Accepte un peu de défense proche.
+RaidRiskTolerance_High: Accepte une forte défense proche.
+RaidEnemyScope: Qui ce seigneur pille. Ne change pas la cible de l’armée. Nécessite une règle de ciblage des raids autre que Natif.
+RaidEnemyScope_PrimeTarget: Pille l’adversaire que l’armée attaque.
+RaidEnemyScope_AnyEnemy: Pille n’importe quel ennemi.
+SafeSiegePlacement: Tient ses troupes à l’écart des chantiers d’engins de siège. Le paiement du siège, le harcèlement coordonné et les forces de siège renforcées en ont besoin et l’activent.
+ActualSiegeResourcePayment: Les engins de siège coûtent leurs matériaux et leur or avant leur construction.
+CoordinatedSiegeHarassment: Rassemble les engins de siège et les envoie ensemble contre des cibles accessibles.
+SiegeHarassMinEngines: Engins de siège prêts avant le départ d’un groupe de harcèlement. Nécessite Tirs de harcèlement coordonnés.
+LargerSiegeForces: Construit plus d’engins de siège tant qu’il reste des ingénieurs libres.
+SiegeForceMax: 'Nombre maximal d’engins de siège à la fois. 0 : autant que les ingénieurs libres le permettent. Nécessite Forces de siège renforcées.'
+AICTactics_PatrolOrders: Quels groupes de patrouille rejoignent une attaque.
+AICTactics_PatrolOrders_Native: 'Comme le jeu : seul le premier groupe de patrouille rejoint l’attaque.'
+AICTactics_PatrolOrders_AllGroups: Chaque groupe de patrouille rejoint l’attaque.
+AICTactics_PatrolFormation: Où vont les groupes de patrouille après le premier. Nécessite Tous les groupes.
+AICTactics_PatrolFormation_Native: Chaque groupe trouve son chemin, comme dans le jeu.
+AICTactics_PatrolFormation_Wing: En ligne à côté du premier groupe.
+AICTactics_PatrolFormation_Mirror: De l’autre côté du donjon visé.
+AICTactics_PatrolFormation_Routes: Autour et devant le château visé.
+AICTactics_PatrolSpacing: Cases entre les groupes de patrouille en Aile et Miroir.
+AICTactics_PatrolExtraGroups: Groupes de patrouille supplémentaires détachés pendant une attaque. 0 garde les groupes du seigneur.
+AICTactics_PatrolMinSize: Plus petit groupe qu’une division peut laisser. S’applique aux groupes supplémentaires de patrouille et d’escorte.
+AICTactics_PatrolRadius: Distance au château visé de l’anneau Itinéraires distincts. 12 est l’anneau de patrouille du jeu.
+AICTactics_SiegeScreen: Où se tient l’escorte de siège pendant un siège.
+AICTactics_SiegeScreen_Native: L’escorte de siège se rassemble comme dans le jeu.
+AICTactics_SiegeScreen_EngineApproach: L’escorte de siège se tient devant les engins pendant qu’ils travaillent.
+AICTactics_SiegeScreenForward: Cases devant les engins où se tient l’escorte de mêlée. Nécessite Devant les engins de siège.
+AICTactics_SiegeScreenExtraGroups: Groupes d’escorte supplémentaires, chacun à son engin. 0 garde les groupes du seigneur. Nécessite Devant les engins de siège.
+AICTactics_SiegeTowerCrew: Si les troupes d’escorte montent dans les tours de siège.
+AICTactics_SiegeTowerCrew_true: Les troupes d’escorte montent dans les tours de siège de ce seigneur.
+AICTactics_SiegeTowerCrew_false: Comme le jeu.
+AICTactics_LordHuntRetarget: Si ce seigneur suit un seigneur humain caché dans le château d’un allié.
+AICTactics_LordHuntRetarget_true: Assiège le château où le seigneur se cache.
+AICTactics_LordHuntRetarget_false: 'Comme le jeu : attaque le château du seigneur.'
+AICTactics_LordHuntSiege: Quel château reçoit le siège complet quand l’armée se divise. Nécessite Poursuivre le seigneur en fuite.
+AICTactics_LordHuntSiege_HidingCastle: Le siège complet va au château où le seigneur se cache.
+AICTactics_LordHuntSiege_HomeCastle: Le siège complet va au château du seigneur.
+AICTactics_LordHuntSwitchPercent: Change de château pendant une attaque seulement s’il reste ce pourcentage de l’armée. Nécessite Poursuivre le seigneur en fuite.
+AICTactics_LordHuntShare: 'Pourcentage de l’armée qui part vers le seigneur humain dès que le chemin est ouvert. 0 : pas de traque, comme le jeu.'
+AICTactics_LordHuntSplitShare: Pourcentage de l’armée envoyé au château sans le siège complet. Nécessite Poursuivre le seigneur en fuite.
+AICTactics_AllyRelief: Si ce seigneur aide ses alliés avec des troupes.
+AICTactics_AllyRelief_true: Envoie une partie de l’armée d’attaque au repos à un allié attaqué, et quand un allié humain le demande.
+AICTactics_AllyRelief_false: 'Comme le jeu : toutes les troupes d’attaque quand vous demandez, rien pour les alliés IA.'
+AICTactics_AllyArmySharePercent: Pourcentage de l’armée d’attaque au repos envoyé en aide. 0 n’envoie rien, même sur demande. Nécessite Envoyer des troupes aider les alliés.
+AICTactics_AllyReliefMinMonths: 'Mois minimum de présence de l’aide une fois l’allié tranquille. 0 : retour après un mois calme. Nécessite Envoyer des troupes aider les alliés.'
+AICTactics_AllyReliefGates: Si les portes de l’allié s’ouvrent pour l’aide de ce seigneur. Nécessite Envoyer des troupes aider les alliés.
+AICTactics_AllyReliefGates_true: La porte fermée de l’allié s’ouvre pour l’aide.
+AICTactics_AllyReliefGates_false: Les portes restent telles quelles.
+AICTactics_AllyReliefKeep: Où se tient l’aide de ce seigneur. Nécessite Envoyer des troupes aider les alliés.
+AICTactics_AllyReliefKeep_true: Sur le donjon de l’allié, comme l’aide du jeu.
+AICTactics_AllyReliefKeep_false: À l’entrée du donjon.
+AICTactics_AllyGoods: Si ce seigneur partage marchandises et or avec ses alliés.
+AICTactics_AllyGoods_true: Échange marchandises et or avec les alliés IA et envoie de l’or à un allié humain qui le demande.
+AICTactics_AllyGoods_false: Comme le jeu.
+AICTactics_AllyGoldKeep: Or que ce seigneur garde avant d’en donner, même sur demande. Nécessite Fournir des marchandises aux alliés.
+AICTactics_AllyRecruitGoldBuffer: Quand il est faible ou menacé, les alliés lui donnent de l’or jusqu’à son seuil d’or du recrutement plus cette valeur. Nécessite Fournir des marchandises aux alliés.
+AICTactics_AllyGoldSharePercent: Pourcentage de son or disponible ajouté sans demande à un don. 0 n’ajoute rien. Nécessite Fournir des marchandises aux alliés.
+AICTactics_AllyMonthlyGivePercent: 'Pourcentage de chaque marchandise, or compris, qu’il donne par mois. 100 : pas de limite mensuelle. Nécessite Fournir des marchandises aux alliés.'

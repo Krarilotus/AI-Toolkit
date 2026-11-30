@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Destek birlikleri için müttefik kapılarını aç
 AICTactics_AllyReliefKeep: Destek birliklerini müttefik iç kalelerine yerleştir
 AICTactics_AllyReliefMinMonths: Desteğin asgari kalış süresi (ay)
 Tunneler: Tünelci
+ProvocationRules_ThreatPower: Tehdit gücü
+ProvocationRules_CombatTicks: Çatışma süresi (tik)
+ProvocationRules_LossPower: Kayıp gücü
+ProvocationRules_WindowTicks: Zaman aralığı (tik)
+AttackTargetPolicy_Choice: Rakip
+AttackTargetPolicy_UntilDefeated: Yenilene kadar
+AttackTargetPolicy_Provocation: Kışkırtma eşikleri
+RaidFocus_Food: Yiyecek (%)
+RaidFocus_Industry: Sanayi (%)
+RaidFocus_HighValue: Değerli binalar (%)
+RecruitConditions_When: Koşullar
+RecruitConditions_Strength: Güç
+RecruitConditions_HomeUnderThreat: Kale tehdit altında
+RecruitConditions_AttackActive: Saldırı sürüyor
+RecruitConditions_DefenseIncomplete: Savunma eksik
+RecruitConditions_EquipmentSurplus: Teçhizat fazlası
+RecruitConditions_Defense: Savunma (%)
+RecruitConditions_Raid: Akın (%)
+RecruitConditions_Attack: Saldırı (%)
+RecruitConditions_Sortie: Çıkış (%)

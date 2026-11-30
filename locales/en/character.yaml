@@ -30,6 +30,34 @@ positive_negative: Positive / negative
 net_buildings: Net buildings
 population_groups_of_16: Population / groups of 16
 movement: Movement
-module_setting: Module setting
 inherit_starting_troops: Default
 optional_override: Clear this field to use the installed module’s default. Explicit values apply to this character.
+module_setting: Module setting
+optional_vanilla: Leave this field empty for the game's behaviour. Explicit values apply to this character.
+vanilla_value: '{{value}} (vanilla)'
+custom: Custom
+percentages: Percentages
+combined_rule: Combined rule
+condition_entry: Row {{number}}
+no_conditions: 'No rows: the strength shares apply.'
+matches_always: 'No conditions: this row always applies.'
+rest_any_building: 'No percentages: raids go for any building.'
+uses_provocation_rules: 'Nothing added: the provocation thresholds apply.'
+add_value: Add
+move_up: Move up
+move_down: Move down
+remove_value: Remove
+problem_invalid: AIC Tactics does not accept this value.
+problem_not_saved: This edit is invalid and is not saved.
+problem_needs: Needs {{value}} in “{{field}}”.
+problem_needs_other: Needs a rule other than {{value}} in “{{field}}”, or the vanilla value here.
+problem_total: With Weighted roles, the four shares at this strength must total 100, not {{total}}.
+problem_implicit_weighted: A sortie share above 0 switches this lord to Weighted roles.
+problem_conflict: Conflicts with “{{field}}”; set one of them to vanilla.
+problem_provocation_unused: Has no effect without After provocation, Last aggressor or a Home under threat row; only the vanilla values are allowed.
+save_blocked: 'Not saved. Fix these fields first:
+
+  {{fields}}'
+remove_tactics_fields: Also remove the {{number}} AIC Tactics fields from this character? OK removes them; Cancel only hides them.
+problem_share_range: With Weighted roles, each share at this strength must be a whole number from 0 to 100.
+problem_group_capacity: During attack needs a whole number of at most {{value}} in “{{field}}”.

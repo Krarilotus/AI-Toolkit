@@ -767,6 +767,7 @@
       return false;
     }
 
+    if (window.characterEditor.saveAllowed && !window.characterEditor.saveAllowed()) return false;
     setBusy(true);
     setStatus(() => tr("library:updating_value_through_a_staging_folder", { name: ai.name }));
     try {

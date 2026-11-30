@@ -30,6 +30,34 @@ positive_negative: Olumlu / olumsuz
 net_buildings: Net bina sayısı
 population_groups_of_16: Nüfus / 16 kişilik gruplar
 movement: Hareket
-module_setting: Module setting
 inherit_starting_troops: Varsayılan
 optional_override: Kurulu modülün varsayılanını kullanmak için alanı boş bırak. Girilen değer bu karaktere uygulanır.
+module_setting: Modül ayarı
+optional_vanilla: Oyunun davranışı için bu alanı boş bırakın. Girilen değer bu karaktere uygulanır.
+vanilla_value: '{{value}} (orijinal)'
+custom: Özel değerler
+percentages: Yüzdeler
+combined_rule: Birleşik kural
+condition_entry: Satır {{number}}
+no_conditions: 'Satır yok: güce göre paylar geçerli.'
+matches_always: 'Koşul yok: bu satır her zaman geçerli.'
+rest_any_building: 'Yüzde yok: akınlar herhangi bir binaya gider.'
+uses_provocation_rules: 'Bir şey eklenmedi: kışkırtma eşikleri geçerli.'
+add_value: Ekle
+move_up: Yukarı taşı
+move_down: Aşağı taşı
+remove_value: Kaldır
+problem_invalid: AIC Tactics bu değeri kabul etmez.
+problem_not_saved: Bu değişiklik geçersiz ve kaydedilmez.
+problem_needs: “{{field}}” alanında {{value}} gerekir.
+problem_needs_other: “{{field}}” alanında {{value}} dışında bir kural ya da burada orijinal değer gerekir.
+problem_total: Ağırlıklı rollerde bu güçteki dört pay toplam 100 olmalı, {{total}} değil.
+problem_implicit_weighted: 0'dan büyük bir çıkış payı bu lordu Ağırlıklı rollere geçirir.
+problem_conflict: “{{field}}” ile çelişir; birini orijinal değere döndürün.
+problem_provocation_unused: Kışkırtmadan sonra, Son saldıran ya da Kale tehdit altında satırı olmadan etkisizdir; yalnızca orijinal değerlere izin verilir.
+save_blocked: 'Kaydedilmedi. Önce şu alanları düzeltin:
+
+  {{fields}}'
+remove_tactics_fields: Bu karakterden {{number}} AIC Tactics alanı da kaldırılsın mı? Tamam kaldırır; İptal yalnızca gizler.
+problem_share_range: Ağırlıklı rollerde bu güçteki her pay 0 ile 100 arasında bir tam sayı olmalı.
+problem_group_capacity: Saldırı sırasında, “{{field}}” alanında en fazla {{value}} olan bir tam sayı gerekir.

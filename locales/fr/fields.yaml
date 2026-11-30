@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Ouvrir les portes alliées aux renforts
 AICTactics_AllyReliefKeep: Poster les renforts sur les donjons alliés
 AICTactics_AllyReliefMinMonths: Durée minimale du renfort (mois)
 Tunneler: Tunnelier
+ProvocationRules_ThreatPower: Puissance de menace
+ProvocationRules_CombatTicks: Durée du combat (ticks)
+ProvocationRules_LossPower: Puissance perdue
+ProvocationRules_WindowTicks: Fenêtre de temps (ticks)
+AttackTargetPolicy_Choice: Adversaire
+AttackTargetPolicy_UntilDefeated: Jusqu’à la défaite
+AttackTargetPolicy_Provocation: Seuils de provocation
+RaidFocus_Food: Nourriture (%)
+RaidFocus_Industry: Industrie (%)
+RaidFocus_HighValue: Bâtiments précieux (%)
+RecruitConditions_When: Conditions
+RecruitConditions_Strength: Force
+RecruitConditions_HomeUnderThreat: Château menacé
+RecruitConditions_AttackActive: Attaque en cours
+RecruitConditions_DefenseIncomplete: Défense incomplète
+RecruitConditions_EquipmentSurplus: Surplus d’équipement
+RecruitConditions_Defense: Défense (%)
+RecruitConditions_Raid: Raid (%)
+RecruitConditions_Attack: Attaque (%)
+RecruitConditions_Sortie: Sortie (%)

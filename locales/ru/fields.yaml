@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Открывать союзные ворота дл�
 AICTactics_AllyReliefKeep: Размещать подкрепления на цитаделях союзников
 AICTactics_AllyReliefMinMonths: Минимальный срок пребывания подкреплений (месяцы)
 Tunneler: Туннелепроходчик
+ProvocationRules_ThreatPower: Сила угрозы
+ProvocationRules_CombatTicks: Длительность боя (тики)
+ProvocationRules_LossPower: Сила потерь
+ProvocationRules_WindowTicks: Окно времени (тики)
+AttackTargetPolicy_Choice: Противник
+AttackTargetPolicy_UntilDefeated: До поражения цели
+AttackTargetPolicy_Provocation: Пороги провокации
+RaidFocus_Food: Еда (%)
+RaidFocus_Industry: Производство (%)
+RaidFocus_HighValue: Ценные здания (%)
+RecruitConditions_When: Условия
+RecruitConditions_Strength: Сила
+RecruitConditions_HomeUnderThreat: Угроза замку
+RecruitConditions_AttackActive: Идёт атака
+RecruitConditions_DefenseIncomplete: Оборона не укомплектована
+RecruitConditions_EquipmentSurplus: Излишек снаряжения
+RecruitConditions_Defense: Оборона (%)
+RecruitConditions_Raid: Набег (%)
+RecruitConditions_Attack: Атака (%)
+RecruitConditions_Sortie: Вылазка (%)

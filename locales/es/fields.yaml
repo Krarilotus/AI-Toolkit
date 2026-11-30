@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Abrir puertas aliadas a los refuerzos
 AICTactics_AllyReliefKeep: Apostar refuerzos en las torres del homenaje aliadas
 AICTactics_AllyReliefMinMonths: Estancia mínima de los refuerzos (meses)
 Tunneler: Zapador
+ProvocationRules_ThreatPower: Poder de amenaza
+ProvocationRules_CombatTicks: Duración del combate (ticks)
+ProvocationRules_LossPower: Poder perdido
+ProvocationRules_WindowTicks: Ventana de tiempo (ticks)
+AttackTargetPolicy_Choice: Oponente
+AttackTargetPolicy_UntilDefeated: Hasta derrotarlo
+AttackTargetPolicy_Provocation: Umbrales de provocación
+RaidFocus_Food: Comida (%)
+RaidFocus_Industry: Industria (%)
+RaidFocus_HighValue: Edificios valiosos (%)
+RecruitConditions_When: Condiciones
+RecruitConditions_Strength: Fuerza
+RecruitConditions_HomeUnderThreat: Castillo amenazado
+RecruitConditions_AttackActive: Ataque en curso
+RecruitConditions_DefenseIncomplete: Defensa incompleta
+RecruitConditions_EquipmentSurplus: Excedente de equipo
+RecruitConditions_Defense: Defensa (%)
+RecruitConditions_Raid: Incursión (%)
+RecruitConditions_Attack: Ataque (%)
+RecruitConditions_Sortie: Salida (%)

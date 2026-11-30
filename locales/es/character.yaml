@@ -30,6 +30,34 @@ positive_negative: Positivos / negativos
 net_buildings: Edificios netos
 population_groups_of_16: Población / grupos de 16
 movement: Movimiento
-module_setting: Module setting
 inherit_starting_troops: Predeterminado
 optional_override: Vacía el campo para usar el valor predeterminado del módulo instalado. El valor indicado se aplica a este personaje.
+module_setting: Ajuste del módulo
+optional_vanilla: Deja este campo vacío para el comportamiento del juego. Un valor explícito se aplica a este personaje.
+vanilla_value: '{{value}} (original)'
+custom: Valores propios
+percentages: Porcentajes
+combined_rule: Regla combinada
+condition_entry: Fila {{number}}
+no_conditions: 'Sin filas: se aplican las cuotas por fuerza.'
+matches_always: 'Sin condiciones: esta fila se aplica siempre.'
+rest_any_building: 'Sin porcentajes: las incursiones van a cualquier edificio.'
+uses_provocation_rules: 'Nada añadido: se aplican los umbrales de provocación.'
+add_value: Añadir
+move_up: Subir
+move_down: Bajar
+remove_value: Quitar
+problem_invalid: AIC Tactics no acepta este valor.
+problem_not_saved: Este cambio no es válido y no se guarda.
+problem_needs: Requiere {{value}} en «{{field}}».
+problem_needs_other: Requiere una regla distinta de {{value}} en «{{field}}», o aquí el valor original.
+problem_total: Con Roles ponderados, las cuatro cuotas de esta fuerza deben sumar 100, no {{total}}.
+problem_implicit_weighted: Una cuota de salida mayor que 0 pasa a este señor a Roles ponderados.
+problem_conflict: Choca con «{{field}}»; pon uno de los dos en el valor original.
+problem_provocation_unused: Sin Tras una provocación, Último agresor o una fila de Castillo amenazado no tiene efecto; solo se admiten los valores originales.
+save_blocked: 'No se ha guardado. Corrige primero estos campos:
+
+  {{fields}}'
+remove_tactics_fields: ¿Quitar también los {{number}} campos de AIC Tactics de este personaje? Aceptar los quita; Cancelar solo los oculta.
+problem_share_range: Con Roles ponderados, cada cuota de esta fuerza debe ser un número entero de 0 a 100.
+problem_group_capacity: Durante el ataque requiere en «{{field}}» un número entero de como máximo {{value}}.
