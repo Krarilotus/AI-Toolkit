@@ -89,3 +89,15 @@ AfterProvocation: Kışkırtmadan sonra
 Dynamic: Dinamik
 Run: Koş
 Walk: Yürü
+Inherit: Oyunun seçimi
+InheritPerAttack: Oyunun seçimi, saldırı başına
+LowestPopulation: En az nüfus
+FewestTroops: En az asker
+LowestCombatPower: En zayıf ordu
+Random: Rastgele
+LastAggressor: Son saldıran
+Food: Yiyecek
+Industry: Sanayi
+HighValue: Değerli binalar
+Weak: Zayıf
+Strong: Güçlü

@@ -89,3 +89,15 @@ AfterProvocation: After provocation
 Dynamic: Dynamic
 Run: Run
 Walk: Walk
+Inherit: Game's choice
+InheritPerAttack: Game's choice, per attack
+LowestPopulation: Lowest population
+FewestTroops: Fewest troops
+LowestCombatPower: Weakest army
+Random: Random
+LastAggressor: Last aggressor
+Food: Food
+Industry: Industry
+HighValue: High value
+Weak: Weak
+Strong: Strong

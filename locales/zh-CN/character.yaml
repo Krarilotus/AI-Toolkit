@@ -30,6 +30,20 @@ positive_negative: 正面 / 负面
 net_buildings: 净建筑数
 population_groups_of_16: 人口 / 每 16 人一组
 movement: 移动方式
-module_setting: Module setting
 inherit_starting_troops: 默认
 optional_override: 清空字段即可使用已安装模块的默认值。明确填写的值仅适用于此角色。
+module_setting: 模块设置
+optional_vanilla: 留空则按游戏原有行为。填写的值仅适用于此角色。
+vanilla_value: '{{value}}（原版）'
+custom: 自定义
+percentages: 百分比
+combined_rule: 组合规则
+condition_entry: 第 {{number}} 行
+no_conditions: 无行：按各强度的比例。
+matches_always: 无条件：此行始终适用。
+rest_any_building: 无百分比：袭扰任意建筑。
+uses_provocation_rules: 未添加：使用挑衅判定阈值。
+add_value: 添加
+move_up: 上移
+move_down: 下移
+remove_value: 移除

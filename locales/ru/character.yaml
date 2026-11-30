@@ -30,6 +30,20 @@ positive_negative: Положительные / отрицательные
 net_buildings: Разница построек
 population_groups_of_16: Население / группы по 16
 movement: Передвижение
-module_setting: Module setting
 inherit_starting_troops: По умолчанию
 optional_override: Очистите поле, чтобы использовать значение установленного модуля. Заданный параметр применяется к этому персонажу.
+module_setting: Настройка модуля
+optional_vanilla: Оставьте поле пустым, чтобы было как в игре. Заданное значение применяется к этому персонажу.
+vanilla_value: '{{value}} (стандарт)'
+custom: Свои значения
+percentages: Проценты
+combined_rule: Совмещённое правило
+condition_entry: Строка {{number}}
+no_conditions: 'Строк нет: действуют доли по силе.'
+matches_always: 'Условий нет: строка действует всегда.'
+rest_any_building: 'Процентов нет: набеги идут на любые здания.'
+uses_provocation_rules: 'Ничего не добавлено: действуют пороги провокации.'
+add_value: Добавить
+move_up: Выше
+move_down: Ниже
+remove_value: Удалить

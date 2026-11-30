@@ -2123,6 +2123,29 @@ html.dockResizing * { user-select: none !important; }
 .workspaceTabs .releaseUpdateButton:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
 
 .characterFieldGroup { font-size: 12px; color: var(--accent-strong); border-top: 1px solid var(--line); margin: 14px 0 6px; padding-top: 10px; }
+/* Object and list values: their sub-values sit below the field as a nested group. */
+.characterFieldGrid > .field.characterRecordField { grid-column: 1 / -1; }
+#characterWorkspace .characterSubvalues {
+  grid-column: 1 / -1; display: grid; gap: 2px; margin: 2px 0 4px 10px; padding: 2px 0 2px 10px;
+  border: 1px solid transparent; border-inline-start: 2px solid var(--accent-soft); border-radius: var(--radius-sm);
+}
+#characterWorkspace .characterSubvalues[aria-invalid="true"] { border-color: var(--danger); }
+#characterWorkspace .characterSubvalues .field { grid-template-columns: minmax(0, 1fr) minmax(120px, 220px) auto; min-height: 34px; }
+#characterWorkspace .characterSubvalues .field > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+#characterWorkspace .field input[type="checkbox"] { width: 18px; min-height: 18px; justify-self: start; accent-color: var(--accent); }
+.characterSubvalueActions { display: flex; gap: 4px; align-items: center; }
+.characterListEntry { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.characterListHead { display: flex; gap: 4px; align-items: center; color: var(--accent-strong); font-size: 12px; padding: 4px 0 2px; }
+.characterListHead > span { flex: 1; }
+#characterWorkspace .characterSubvalueButton {
+  width: 24px; height: 24px; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text-soft); font: 700 1.4rem/1 var(--font-data);
+}
+#characterWorkspace .characterSubvalueButton:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+#characterWorkspace .characterSubvalueButton:disabled { opacity: .35; }
+#characterWorkspace .characterSubvalues > .characterSubvalueButton { margin: 4px 0; }
+#characterWorkspace .characterSubvalues > select.characterSubvalueAdd { justify-self: start; width: auto; max-width: 260px; margin: 4px 0; }
+.characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
 .workspaceTabs .releaseSourceSelect { max-width: 185px; align-self: center; margin-bottom: 5px; padding: 4px 6px; font: 11px var(--font-ui); background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); -webkit-app-region: no-drag; }
 .releaseSourceDialog { max-width: 430px; padding: 20px; background: var(--surface-1, #20282c); color: var(--text-main); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .releaseSourceDialog::backdrop { background: #0008; }

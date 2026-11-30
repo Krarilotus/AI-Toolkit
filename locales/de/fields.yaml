@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Verbündete Tore für Entsatz öffnen
 AICTactics_AllyReliefKeep: Entsatz auf verbündeten Bergfrieden stationieren
 AICTactics_AllyReliefMinMonths: Mindestdauer der Truppenhilfe (Monate)
 Tunneler: Tunnelgräber
+ProvocationRules_ThreatPower: Bedrohungsstärke
+ProvocationRules_CombatTicks: Kampfdauer (Ticks)
+ProvocationRules_LossPower: Verluststärke
+ProvocationRules_WindowTicks: Zeitfenster (Ticks)
+AttackTargetPolicy_Choice: Gegner
+AttackTargetPolicy_UntilDefeated: Bis zur Niederlage
+AttackTargetPolicy_Provocation: Schwellen für Provokation
+RaidFocus_Food: Nahrung (%)
+RaidFocus_Industry: Industrie (%)
+RaidFocus_HighValue: Wertvolle Gebäude (%)
+RecruitConditions_When: Bedingungen
+RecruitConditions_Strength: Stärke
+RecruitConditions_HomeUnderThreat: Heimat bedroht
+RecruitConditions_AttackActive: Angriff läuft
+RecruitConditions_DefenseIncomplete: Verteidigung unvollständig
+RecruitConditions_EquipmentSurplus: Ausrüstungsüberschuss
+RecruitConditions_Defense: Verteidigung (%)
+RecruitConditions_Raid: Überfall (%)
+RecruitConditions_Attack: Angriff (%)
+RecruitConditions_Sortie: Ausfall (%)

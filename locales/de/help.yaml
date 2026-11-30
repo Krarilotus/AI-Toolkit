@@ -848,18 +848,123 @@ AIVTroops_Movement_FireThrower: >-
   Partie beginnen.
 BuildingRepairInterval: Sekunden zwischen Reparaturprüfungen. Gilt bei aktivierter KI-Reparatur in Smarter Buildings.
 BuildingRepairMinimumGold: Die KI wartet mit Reparaturen, bis die Schatzkammer diesen Betrag enthält.
-RecruitPolicy: Bei gewichteten Rollen müssen Verteidigung, Überfall, Angriff und Ausfall für jede Stärke zusammen 100 ergeben.
-RecruitConditions: 'JSON-Liste mit bis zu acht Regeln. Jede Regel enthält When und vier Gewichte mit der Summe 100. Beispiel: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Erfordert gewichtete Rollen.'
-DefRecruitComposition: Mit gewichteten Rollen bleibt bei Erhalt der Verteidigerpositionen die vorgesehene Mischung der Truppentypen bestehen.
-RecruitInitialDefenseMonths: Bei gewichteten Rollen überspringt null die anfängliche Verteidigungszeit. Leer gilt die Zeit aus dem Spiel oder aus Legacy.
-RaidTargetPolicy: Für Gruppenanzahl, Gruppengröße, Prioritäten, Risiko oder Gegner eine andere Regel als das Spielverhalten wählen.
-RaidFocus: Any, Food, Industry, HighValue oder ein JSON-Objekt wie {"Food":60,"HighValue":20} eingeben. Summe höchstens 100. NearestReachable erfordert Any.
-SafeSiegePlacement: Wählt erreichbare Bauplätze. Rohstoffzahlung, koordinierter Beschuss und größere Belagerungstrupps setzen diese Aufstellung voraus.
-AttackTargetPolicy: Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random oder LastAggressor eingeben. Ein JSON-Objekt kann Choice mit UntilDefeated oder bei LastAggressor mit Provocation kombinieren.
-ProvocationRules: JSON-Objekt mit ThreatPower und LossPower (1–100000), WindowTicks (32–9600, Vielfaches von 32) und CombatTicks (1–WindowTicks). Erfordert AfterProvocation, LastAggressor oder eine Rekrutierungsregel mit HomeUnderThreat.
-AICTactics_LordHuntSwitchPercent: Beim Angriff muss dieser Anteil des Heers übrig sein, damit das Belagerungsziel wechselt.
-AICTactics_LordHuntSplitShare: Anteil des Hauptheers für die Burg ohne vollständige Belagerung.
 Tunneler: Erfordert AI Swapper mit diesem Charakter als Quelle der Starttruppen. 0–2499 eingeben. Ohne Anzahl im Charakter oder im Launcher erscheinen keine Tunnelgräber.
-AICTactics_PatrolOrders: Alle Gruppen können Angriffsbefehle erhalten, auch Patrouillen nach der ersten.
-AICTactics_PatrolFormation: Flügel bleibt neben der ersten Gruppe. Spiegel nähert sich von der Gegenseite. Getrennte Wege verteilen die Gruppen auf mehrere Zugänge.
-AICTactics_PatrolSpacing: Abstand zwischen benachbarten Patrouillen in Flügel- und Spiegelformation.
+RecruitPolicy: Wie dieser Lord entscheidet, welche Truppen er anwirbt.
+RecruitPolicy_Native: Die Rekrutierung des Spiels.
+RecruitPolicy_WeightedRoles: 'Rekrutiert nach vier Anteilen: Verteidigung, Überfall, Angriff und Ausfall.'
+RecruitProbSortieDefault: Ausfallanteil bei normaler Stärke. Mit den Anteilen für Verteidigung, Überfall und Angriff muss er 100 ergeben. Braucht Gewichtete Rollen; ein Anteil über 0 allein schaltet auf Gewichtete Rollen um.
+RecruitProbSortieWeak: Ausfallanteil bei Schwäche. Die vier Anteile bei Schwäche müssen 100 ergeben. Braucht Gewichtete Rollen; ein Anteil über 0 allein schaltet auf Gewichtete Rollen um.
+RecruitProbSortieStrong: Ausfallanteil bei Stärke. Die vier Anteile bei Stärke müssen 100 ergeben. Braucht Gewichtete Rollen; ein Anteil über 0 allein schaltet auf Gewichtete Rollen um.
+RecruitConditions: Anteile für besondere Lagen, etwa Verteidiger anwerben, solange die Heimat bedroht ist. Bis zu 8 Zeilen; die erste passende Zeile gilt. Braucht Gewichtete Rollen.
+RecruitConditions_When: Die Zeile gilt, wenn alle aufgeführten Bedingungen zutreffen.
+RecruitConditions_Strength: Gilt nur bei dieser Stärke.
+RecruitConditions_HomeUnderThreat: 'Angehakt: nur solange die Heimat angegriffen wird. Nicht angehakt: nur solange nicht.'
+RecruitConditions_AttackActive: 'Angehakt: nur solange der Angriff dieses Lords läuft. Nicht angehakt: nur solange nicht.'
+RecruitConditions_DefenseIncomplete: 'Angehakt: nur solange Verteidiger fehlen. Nicht angehakt: nur bei vollständiger Verteidigung.'
+RecruitConditions_EquipmentSurplus: 'Angehakt: nur solange nach der Heimatverteidigung eine vollständige Ausrüstung für eine Truppe übrig ist. Nicht angehakt: nur ohne sie.'
+RecruitConditions_Defense: Anteil für Verteidiger. Die vier Anteile einer Zeile ergeben 100.
+RecruitConditions_Raid: Anteil für Plünderer. Die vier Anteile einer Zeile ergeben 100.
+RecruitConditions_Attack: Anteil für die Angriffsarmee. Die vier Anteile einer Zeile ergeben 100.
+RecruitConditions_Sortie: Anteil für Ausfalltruppen. Die vier Anteile einer Zeile ergeben 100.
+DefRecruitComposition: Wie dieser Lord die Art jedes neuen Verteidigers wählt. Verteidigerpositionen erhalten braucht Gewichtete Rollen.
+DefRecruitComposition_Native: Das Spiel wählt die Art des Verteidigers.
+DefRecruitComposition_PreserveSlots: Hält beim Anwerben die Mischung aus DefUnit1 bis DefUnit8.
+RecruitInitialDefenseMonths: 'Monate zu Beginn, in denen dieser Lord seine Verteidigung auffüllt, bevor er überfällt und angreift. 0 entfernt die Wartezeit. Native: der Zeitgeber des Spiels (6 Monate oder die Legacy-Einstellung). Eine Zahl braucht Gewichtete Rollen.'
+AttackTargetPolicy: Welchen Gegner dieser Lord angreift. Eine kombinierte Regel legt auch fest, wie lange er beim Gegner bleibt, und die Schwellen für Provokation.
+AttackTargetPolicy_Inherit: Die Wahl des Spiels aus der Zielwahl.
+AttackTargetPolicy_InheritPerAttack: Die Wahl des Spiels, für den ganzen Angriff beibehalten.
+AttackTargetPolicy_LowestPopulation: Der Gegner mit den wenigsten Bauern.
+AttackTargetPolicy_FewestTroops: Der Gegner mit den wenigsten Truppen.
+AttackTargetPolicy_LowestCombatPower: Der Gegner mit der schwächsten Armee.
+AttackTargetPolicy_Random: Ein zufälliger Gegner für jeden Angriff.
+AttackTargetPolicy_LastAggressor: Der Spieler, der diesen Lord zuletzt angegriffen hat; sonst die Wahl des Spiels.
+AttackTargetPolicy_Choice: Der Gegner, den dieser Lord angreift.
+AttackTargetPolicy_UntilDefeated: Bleibt beim Gegner, bis dieser Spieler besiegt ist.
+AttackTargetPolicy_Provocation: Schwellen für Letzter Angreifer. Hier nicht hinzugefügte Werte kommen aus den Schwellen für Provokation.
+AttackTargetCommitment: Wie lange dieser Lord beim gewählten Gegner bleibt. Älteres Feld; eine kombinierte Zielregel ersetzt es.
+AttackTargetCommitment_Default: Wie im Spiel oder wie die Zielregel es vorgibt.
+AttackTargetCommitment_PerAttack: Behält einen Gegner für den ganzen Angriff.
+AttackTargetCommitment_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
+AttackActivation: Wann dieser Lord mit Angriffen beginnt.
+AttackActivation_Immediate: Greift an und überfällt wie im Spiel.
+AttackActivation_AfterProvocation: Keine Angriffe oder Überfälle, bis ein Spieler die Truppen dieses Lords verletzt; danach für den Rest der Partie.
+ProvocationRules: Was als Angriff auf diesen Lord zählt, für Nach Provokation, Letzter Angreifer und Zeilen mit Heimat bedroht. Ohne diese werden nur die Vanilla-Werte angenommen.
+ProvocationRules_ThreatPower: Feindliche Kampfstärke bei seiner Heimat, die als Kampf zählt. 1–100000.
+ProvocationRules_CombatTicks: Wie lange ein solcher Kampf dauern muss. 1–9600, höchstens das Zeitfenster.
+ProvocationRules_LossPower: Kampfstärke, die er innerhalb des Zeitfensters verlieren muss. 1–100000.
+ProvocationRules_WindowTicks: Zeitfenster für beide Prüfungen. 32–9600, ein Vielfaches von 32.
+AttackPreparation: Ob dieser Lord seine nächste Welle aufstellt, während er angreift.
+AttackPreparation_Native: 'Wie im Spiel: Die nächste Welle wird nach dem Angriff aufgestellt.'
+AttackPreparation_DuringAttack: Stellt eine nächste Welle daheim auf, während die Armee angreift; behält das Ziel für den Angriff.
+RaidTargetPolicy: Welche Gebäude die Plünderer dieses Lords angehen.
+RaidTargetPolicy_Native: Die Überfälle des Spiels; die anderen Überfallfelder wirken nicht.
+RaidTargetPolicy_NearestReachable: Überfällt das nächste Gebäude, das die Plünderer erreichen.
+RaidTargetPolicy_Opportunistic: Überfällt schwach verteidigte Gebäude, nach Zielprioritäten und Risikobereitschaft.
+RaidTargetPolicy_RandomNearby: Überfällt ein zufälliges erreichbares Gebäude und räumt dann die Gebäude daneben.
+RaidGroupCount: Teilt die Überfalltruppen in bis zu 4 Gruppen. Wirbt keine zusätzlichen Truppen an. Braucht eine Zielwahl für Überfälle außer Original.
+RaidMinGroupSize: Truppen, die eine Überfallgruppe braucht, bevor sie aufbricht. Braucht eine Zielwahl für Überfälle außer Original.
+RaidFocus: Welche Art von Gebäuden Überfälle bevorzugen. Prozentanteile legen einen Anteil je Art fest, zusammen höchstens 100; der Rest gilt beliebigen Gebäuden. Braucht Nach Gelegenheit oder Zufälliges Ziel in der Nähe.
+RaidFocus_Any: Beliebige Gebäude.
+RaidFocus_Food: Höfe und Nahrungsgebäude.
+RaidFocus_Industry: Rohstoff- und Produktionsgebäude.
+RaidFocus_HighValue: Wertvolle Gebäude.
+RaidRiskTolerance: Wie viel Verteidigung nahe einem Gebäude die Plünderer hinnehmen. Braucht eine Zielwahl für Überfälle außer Original.
+RaidRiskTolerance_Low: Meidet verteidigte Gebäude.
+RaidRiskTolerance_Medium: Nimmt etwas Verteidigung in der Nähe hin.
+RaidRiskTolerance_High: Nimmt starke Verteidigung in der Nähe hin.
+RaidEnemyScope: Wen dieser Lord überfällt. Ändert das Ziel der Armee nicht. Braucht eine Zielwahl für Überfälle außer Original.
+RaidEnemyScope_PrimeTarget: Überfällt den Gegner, den die Armee angreift.
+RaidEnemyScope_AnyEnemy: Überfällt jeden Feind.
+SafeSiegePlacement: Hält eigene Truppen von Bauplätzen der Belagerungsgeräte fern. Bezahlte Belagerungskosten, koordinierter Beschuss und größere Belagerungstrupps brauchen es und schalten es ein.
+ActualSiegeResourcePayment: Belagerungsgeräte kosten ihr Material und Gold, bevor sie gebaut werden.
+CoordinatedSiegeHarassment: Sammelt Belagerungsgeräte und schickt sie gemeinsam gegen erreichbare Ziele.
+SiegeHarassMinEngines: Bereite Belagerungsgeräte, bevor eine Störgruppe aufbricht. Braucht Koordinierter Beschuss.
+LargerSiegeForces: Baut mehr Belagerungsgeräte, solange freie Ingenieure da sind.
+SiegeForceMax: 'Höchstens so viele Belagerungsgeräte zugleich. 0: so viele, wie freie Ingenieure erlauben. Braucht Größere Belagerungstrupps.'
+AICTactics_PatrolOrders: Welche Patrouillengruppen sich einem Angriff anschließen.
+AICTactics_PatrolOrders_Native: 'Wie im Spiel: Nur die erste Patrouillengruppe greift mit an.'
+AICTactics_PatrolOrders_AllGroups: Jede Patrouillengruppe greift mit an.
+AICTactics_PatrolFormation: Wohin die Patrouillengruppen nach der ersten gehen. Braucht Alle Gruppen.
+AICTactics_PatrolFormation_Native: Jede Gruppe sucht ihren eigenen Weg, wie im Spiel.
+AICTactics_PatrolFormation_Wing: In einer Linie neben der ersten Gruppe.
+AICTactics_PatrolFormation_Mirror: Auf der anderen Seite des Ziel-Bergfrieds.
+AICTactics_PatrolFormation_Routes: Rund um und vor der Zielburg.
+AICTactics_PatrolSpacing: Felder zwischen Patrouillengruppen bei Flügel und Gespiegelt.
+AICTactics_PatrolExtraGroups: Zusätzliche Patrouillengruppen, die sich im Angriff abspalten. 0 behält die eigenen Gruppen des Lords.
+AICTactics_PatrolMinSize: Kleinste Gruppe, die eine Teilung übrig lassen darf. Gilt für zusätzliche Patrouillen- und Eskortgruppen.
+AICTactics_PatrolRadius: Abstand des Rings Getrennte Wege von der Zielburg. 12 ist der Patrouillenring des Spiels.
+AICTactics_SiegeScreen: Wo die Belagerungseskorte während einer Belagerung steht.
+AICTactics_SiegeScreen_Native: Die Belagerungseskorte sammelt sich wie im Spiel.
+AICTactics_SiegeScreen_EngineApproach: Die Belagerungseskorte steht vor den arbeitenden Belagerungsgeräten.
+AICTactics_SiegeScreenForward: Felder vor den Geräten, auf denen die Nahkampf-Eskorte steht. Braucht Vor den Belagerungsgeräten.
+AICTactics_SiegeScreenExtraGroups: Zusätzliche Eskortgruppen, je eine an einem eigenen Gerät. 0 behält die eigenen Gruppen des Lords. Braucht Vor den Belagerungsgeräten.
+AICTactics_SiegeTowerCrew: Ob Eskorttruppen in den Belagerungstürmen mitfahren.
+AICTactics_SiegeTowerCrew_true: Eskorttruppen besteigen die Belagerungstürme dieses Lords.
+AICTactics_SiegeTowerCrew_false: Wie im Spiel.
+AICTactics_LordHuntRetarget: Ob dieser Lord einem menschlichen Lord folgt, der sich in der Burg eines Verbündeten versteckt.
+AICTactics_LordHuntRetarget_true: Belagert die Burg, in der sich der Lord versteckt.
+AICTactics_LordHuntRetarget_false: 'Wie im Spiel: Greift die eigene Burg des Lords an.'
+AICTactics_LordHuntSiege: Welche Burg die volle Belagerung erhält, wenn sich die Armee teilt. Braucht Fliehenden Lord verfolgen.
+AICTactics_LordHuntSiege_HidingCastle: Die volle Belagerung geht an die Burg, in der sich der Lord versteckt.
+AICTactics_LordHuntSiege_HomeCastle: Die volle Belagerung geht an die eigene Burg des Lords.
+AICTactics_LordHuntSwitchPercent: Wechselt im Angriff die Burg nur, solange dieser Prozentsatz der Armee übrig ist. Braucht Fliehenden Lord verfolgen.
+AICTactics_LordHuntShare: 'Prozent der Armee, die den menschlichen Lord angeht, sobald der Weg zu ihm offen ist. 0: keine Jagd, wie im Spiel.'
+AICTactics_LordHuntSplitShare: Prozent der Armee, die zur Burg ohne volle Belagerung geht. Braucht Fliehenden Lord verfolgen.
+AICTactics_AllyRelief: Ob dieser Lord Verbündeten mit Truppen hilft.
+AICTactics_AllyRelief_true: Schickt einen Teil der ruhenden Angriffsarmee zu einem angegriffenen Verbündeten und wenn ein menschlicher Verbündeter bittet.
+AICTactics_AllyRelief_false: 'Wie im Spiel: Alle Angriffstruppen, wenn du bittest, nichts für KI-Verbündete.'
+AICTactics_AllyArmySharePercent: Prozent der ruhenden Angriffsarmee, die als Hilfe geht. 0 schickt keine, auch auf Bitte nicht. Braucht Truppenhilfe für Verbündete.
+AICTactics_AllyReliefMinMonths: 'Monate, die die Hilfe mindestens bleibt, sobald es beim Verbündeten ruhig ist. 0: heim nach einem ruhigen Monat. Braucht Truppenhilfe für Verbündete.'
+AICTactics_AllyReliefGates: Ob sich die Tore des Verbündeten für die Hilfe öffnen. Braucht Truppenhilfe für Verbündete.
+AICTactics_AllyReliefGates_true: Das geschlossene Tor des Verbündeten öffnet sich für die Hilfe.
+AICTactics_AllyReliefGates_false: Tore bleiben, wie sie sind.
+AICTactics_AllyReliefKeep: Wo die Hilfe dieses Lords steht. Braucht Truppenhilfe für Verbündete.
+AICTactics_AllyReliefKeep_true: Auf dem Bergfried des Verbündeten, wie die Hilfe im Spiel.
+AICTactics_AllyReliefKeep_false: Am Eingang des Bergfrieds.
+AICTactics_AllyGoods: Ob dieser Lord Waren und Gold mit Verbündeten teilt.
+AICTactics_AllyGoods_true: Handelt Waren und Gold mit KI-Verbündeten und schickt Gold an einen menschlichen Verbündeten, der bittet.
+AICTactics_AllyGoods_false: Wie im Spiel.
+AICTactics_AllyGoldKeep: Gold, das dieser Lord behält, bevor er etwas abgibt, auch auf Bitte. Braucht Verbündete mit Waren versorgen.
+AICTactics_AllyRecruitGoldBuffer: Ist er schwach oder bedroht, geben Verbündete ihm Gold bis zu seiner Goldschwelle für Rekrutierung plus diesem Wert. Braucht Verbündete mit Waren versorgen.
+AICTactics_AllyGoldSharePercent: Prozent seines übrigen Goldes, das er ungefragt einem Geschenk beilegt. 0 legt nichts bei. Braucht Verbündete mit Waren versorgen.
+AICTactics_AllyMonthlyGivePercent: 'Prozent jeder Ware, Gold eingeschlossen, die er im Monat abgibt. 100: keine Monatsgrenze. Braucht Verbündete mit Waren versorgen.'

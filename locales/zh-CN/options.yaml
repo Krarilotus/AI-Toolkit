@@ -89,3 +89,15 @@ AfterProvocation: 受到挑衅后
 Dynamic: 动态
 Run: 奔跑
 Walk: 步行
+Inherit: 游戏选择
+InheritPerAttack: 游戏选择，按每次进攻
+LowestPopulation: 人口最少
+FewestTroops: 部队最少
+LowestCombatPower: 军队最弱
+Random: 随机
+LastAggressor: 最近的进攻者
+Food: 食物
+Industry: 工业
+HighValue: 高价值建筑
+Weak: 弱
+Strong: 强

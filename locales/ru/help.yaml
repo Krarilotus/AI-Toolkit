@@ -878,18 +878,123 @@ AIVTroops_Movement_FireThrower: >-
   начните новый матч.
 BuildingRepairInterval: Секунды между проверками. Действует при включённом ремонте ИИ в Smarter Buildings.
 BuildingRepairMinimumGold: ИИ начинает ремонт, когда в казне накопится эта сумма.
-RecruitPolicy: Для ролей с весами сумма долей обороны, набега, атаки и вылазки при каждом уровне силы должна быть равна 100.
-RecruitConditions: 'Введите JSON-массив из восьми правил или меньше. В каждом правиле есть When и четыре веса с суммой 100. Пример: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Нужны роли с весами.'
-DefRecruitComposition: При ролях с весами сохранение мест поддерживает заданный состав защитников.
-RecruitInitialDefenseMonths: При ролях с весами ноль пропускает начальную оборону. Пустое поле использует таймер игры или Legacy.
-RaidTargetPolicy: Выберите правило, отличное от игрового, чтобы настроить размер и число групп, приоритеты, риск и выбор врагов.
-RaidFocus: Введите Any, Food, Industry, HighValue или объект JSON, например {"Food":60,"HighValue":20}. Сумма весов до 100. Для NearestReachable нужно Any.
-SafeSiegePlacement: Выбирает доступные места постройки. Нужно для расходования ресурсов, согласованного обстрела и увеличенных осадных сил.
-AttackTargetPolicy: Введите Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random или LastAggressor. В объекте JSON можно добавить к Choice ключ UntilDefeated либо Provocation для LastAggressor.
-ProvocationRules: Введите объект JSON с ThreatPower и LossPower (1–100000), WindowTicks (32–9600, кратно 32) и CombatTicks (1–WindowTicks). Требуется AfterProvocation, LastAggressor или условие HomeUnderThreat.
-AICTactics_LordHuntSwitchPercent: Во время атаки для смены замка должна остаться такая доля войска.
-AICTactics_LordHuntSplitShare: Доля главного войска для замка, который не подвергнется полной осаде.
 Tunneler: Нужен AI Swapper с этим персонажем в качестве источника начальных войск. Введите 0–2499. Без числа в персонаже или лаунчере подкопщики не появятся.
-AICTactics_PatrolOrders: Приказы об атаке могут получать все патрули, включая второй и последующие.
-AICTactics_PatrolFormation: Крыло держится рядом с головной группой, зеркало заходит с другой стороны, а разные маршруты разводят группы по подходам.
-AICTactics_PatrolSpacing: Расстояние между соседними патрулями в строю «Крыло» и «Зеркало».
+RecruitPolicy: Как этот лорд решает, какие войска нанимать.
+RecruitPolicy_Native: Набор войск, как в игре.
+RecruitPolicy_WeightedRoles: 'Нанимает по четырём долям: оборона, набег, атака и вылазка.'
+RecruitProbSortieDefault: Доля вылазки при обычной силе. Вместе с долями обороны, набега и атаки должна давать 100. Нужны Роли с весами; одна доля больше 0 включает Роли с весами.
+RecruitProbSortieWeak: Доля вылазки при слабости. Четыре доли при слабости должны давать 100. Нужны Роли с весами; одна доля больше 0 включает Роли с весами.
+RecruitProbSortieStrong: Доля вылазки при силе. Четыре доли при силе должны давать 100. Нужны Роли с весами; одна доля больше 0 включает Роли с весами.
+RecruitConditions: Доли для особых случаев, например найм защитников, пока замку угрожают. До 8 строк; действует первая подходящая. Нужны Роли с весами.
+RecruitConditions_When: Строка действует, когда выполнены все указанные условия.
+RecruitConditions_Strength: Действует только при этой силе.
+RecruitConditions_HomeUnderThreat: 'Отмечено: только пока замок атакуют. Не отмечено: только пока не атакуют.'
+RecruitConditions_AttackActive: 'Отмечено: только пока идёт атака этого лорда. Не отмечено: только без атаки.'
+RecruitConditions_DefenseIncomplete: 'Отмечено: только пока не хватает защитников. Не отмечено: только при полной обороне.'
+RecruitConditions_EquipmentSurplus: 'Отмечено: только если после обороны замка остаётся полный комплект снаряжения для отряда. Не отмечено: только без излишка.'
+RecruitConditions_Defense: Доля защитников. Четыре доли строки дают 100.
+RecruitConditions_Raid: Доля налётчиков. Четыре доли строки дают 100.
+RecruitConditions_Attack: Доля атакующей армии. Четыре доли строки дают 100.
+RecruitConditions_Sortie: Доля войск для вылазок. Четыре доли строки дают 100.
+DefRecruitComposition: Как этот лорд выбирает тип каждого нового защитника. Для «Сохранять места защитников» нужны Роли с весами.
+DefRecruitComposition_Native: Тип защитника выбирает игра.
+DefRecruitComposition_PreserveSlots: Сохраняет состав DefUnit1–DefUnit8 при найме защитников.
+RecruitInitialDefenseMonths: Месяцы в начале, когда лорд набирает оборону до набегов и атак. 0 убирает ожидание. Native — таймер игры (6 месяцев или настройка Legacy). Для числа нужны Роли с весами.
+AttackTargetPolicy: Какого противника атакует этот лорд. Совмещённое правило также задаёт, как долго держать противника, и пороги провокации.
+AttackTargetPolicy_Inherit: Выбор игры по полю «Выбор цели».
+AttackTargetPolicy_InheritPerAttack: Выбор игры, сохраняемый на всю атаку.
+AttackTargetPolicy_LowestPopulation: Противник с наименьшим числом крестьян.
+AttackTargetPolicy_FewestTroops: Противник с наименьшим числом войск.
+AttackTargetPolicy_LowestCombatPower: Противник с самой слабой армией.
+AttackTargetPolicy_Random: Случайный противник для каждой атаки.
+AttackTargetPolicy_LastAggressor: Последний игрок, напавший на этого лорда; иначе выбор игры.
+AttackTargetPolicy_Choice: Противник, которого атакует этот лорд.
+AttackTargetPolicy_UntilDefeated: Держится противника, пока тот не будет побеждён.
+AttackTargetPolicy_Provocation: Пороги для «Последний нападавший». Значения, не добавленные здесь, берутся из порогов провокации.
+AttackTargetCommitment: Как долго лорд держится выбранного противника. Старое поле; его заменяет совмещённое правило выбора цели.
+AttackTargetCommitment_Default: Как в игре или как задаёт правило выбора цели.
+AttackTargetCommitment_PerAttack: Держит одного противника всю атаку.
+AttackTargetCommitment_UntilDefeated: Держит одного противника до его поражения.
+AttackActivation: Когда этот лорд начинает атаковать.
+AttackActivation_Immediate: Атакует и устраивает набеги как в игре.
+AttackActivation_AfterProvocation: Без атак и набегов, пока игрок не нанесёт урон его войскам; затем до конца партии.
+ProvocationRules: Что считается нападением на этого лорда — для «После провокации», «Последний нападавший» и строк «Угроза замку». Без них допускаются только стандартные значения.
+ProvocationRules_ThreatPower: Вражеская боевая сила у его замка, которая считается боем. 1–100000.
+ProvocationRules_CombatTicks: Сколько должен длиться такой бой. 1–9600, не больше окна времени.
+ProvocationRules_LossPower: Боевая сила, которую он должен потерять за окно времени. 1–100000.
+ProvocationRules_WindowTicks: Окно времени для обеих проверок. 32–9600, кратно 32.
+AttackPreparation: Собирает ли лорд следующую волну во время атаки.
+AttackPreparation_Native: 'Как в игре: следующая волна готовится после атаки.'
+AttackPreparation_DuringAttack: Готовит следующую волну дома, пока армия атакует; держит цель на всю атаку.
+RaidTargetPolicy: Какие здания выбирают налётчики этого лорда.
+RaidTargetPolicy_Native: Набеги как в игре; остальные поля набегов не действуют.
+RaidTargetPolicy_NearestReachable: Нападает на ближайшее здание, до которого могут дойти налётчики.
+RaidTargetPolicy_Opportunistic: Нападает на слабо защищённые здания с учётом приоритетов и риска.
+RaidTargetPolicy_RandomNearby: Нападает на случайное доступное здание, затем на соседние.
+RaidGroupCount: Делит налётчиков на группы, до 4. Не нанимает дополнительных войск. Нужен выбор целей для набегов не «Как в игре».
+RaidMinGroupSize: Сколько войск нужно группе набега перед выходом. Нужен выбор целей для набегов не «Как в игре».
+RaidFocus: Какие здания предпочитают набеги. Проценты задают долю каждого вида, в сумме не больше 100; остаток идёт на любые здания. Нужны набеги «По обстановке» или «Случайная цель поблизости».
+RaidFocus_Any: Любые здания.
+RaidFocus_Food: Фермы и здания с едой.
+RaidFocus_Industry: Здания ресурсов и производства.
+RaidFocus_HighValue: Ценные здания.
+RaidRiskTolerance: Сколько обороны у здания готовы терпеть налётчики. Нужен выбор целей для набегов не «Как в игре».
+RaidRiskTolerance_Low: Избегает защищённых зданий.
+RaidRiskTolerance_Medium: Терпит небольшую оборону рядом.
+RaidRiskTolerance_High: Терпит сильную оборону рядом.
+RaidEnemyScope: Кого грабит этот лорд. Цель армии не меняется. Нужен выбор целей для набегов не «Как в игре».
+RaidEnemyScope_PrimeTarget: Грабит противника, которого атакует армия.
+RaidEnemyScope_AnyEnemy: Грабит любого врага.
+SafeSiegePlacement: Держит свои войска в стороне от мест постройки осадных орудий. Оплате осады, согласованному обстрелу и увеличенным осадным силам он нужен, и они его включают.
+ActualSiegeResourcePayment: Осадные орудия стоят материалов и золота до постройки.
+CoordinatedSiegeHarassment: Собирает осадные орудия и посылает их вместе на доступные цели.
+SiegeHarassMinEngines: Сколько осадных орудий должно быть готово до выхода группы. Нужен «Согласованный осадный обстрел».
+LargerSiegeForces: Строит больше осадных орудий, пока есть свободные инженеры.
+SiegeForceMax: 'Наибольшее число осадных орудий одновременно. 0: сколько позволяют свободные инженеры. Нужны «Увеличенные осадные силы».'
+AICTactics_PatrolOrders: Какие группы патруля присоединяются к атаке.
+AICTactics_PatrolOrders_Native: 'Как в игре: к атаке присоединяется только первая группа патруля.'
+AICTactics_PatrolOrders_AllGroups: К атаке присоединяются все группы патруля.
+AICTactics_PatrolFormation: Куда идут группы патруля после первой. Нужно «Все группы».
+AICTactics_PatrolFormation_Native: Каждая группа ищет свой путь, как в игре.
+AICTactics_PatrolFormation_Wing: В линию рядом с первой группой.
+AICTactics_PatrolFormation_Mirror: С другой стороны донжона цели.
+AICTactics_PatrolFormation_Routes: Вокруг и перед замком цели.
+AICTactics_PatrolSpacing: Клетки между группами патруля во «Фланг» и «Зеркально».
+AICTactics_PatrolExtraGroups: Дополнительные группы патруля, отделяемые во время атаки. 0 оставляет собственные группы лорда.
+AICTactics_PatrolMinSize: Наименьшая группа, которую может оставить разделение. Для дополнительных групп патруля и прикрытия.
+AICTactics_PatrolRadius: Расстояние кольца «Разные маршруты» от замка цели. 12 — кольцо патруля игры.
+AICTactics_SiegeScreen: Где стоит осадное прикрытие во время осады.
+AICTactics_SiegeScreen_Native: Осадное прикрытие собирается как в игре.
+AICTactics_SiegeScreen_EngineApproach: Осадное прикрытие стоит перед работающими осадными орудиями.
+AICTactics_SiegeScreenForward: Клетки перед орудиями, где стоит ближнее прикрытие. Нужно «Впереди осадных орудий».
+AICTactics_SiegeScreenExtraGroups: Дополнительные группы прикрытия, каждая у своего орудия. 0 оставляет собственные группы лорда. Нужно «Впереди осадных орудий».
+AICTactics_SiegeTowerCrew: Едут ли войска прикрытия в осадных башнях.
+AICTactics_SiegeTowerCrew_true: Войска прикрытия садятся в осадные башни этого лорда.
+AICTactics_SiegeTowerCrew_false: Как в игре.
+AICTactics_LordHuntRetarget: Следует ли лорд за лордом-человеком, который прячется в замке союзника.
+AICTactics_LordHuntRetarget_true: Осаждает замок, где прячется лорд.
+AICTactics_LordHuntRetarget_false: 'Как в игре: атакует собственный замок лорда.'
+AICTactics_LordHuntSiege: Какой замок получает полную осаду, когда армия делится. Нужно «Преследовать бегущего лорда».
+AICTactics_LordHuntSiege_HidingCastle: Полная осада идёт на замок, где прячется лорд.
+AICTactics_LordHuntSiege_HomeCastle: Полная осада идёт на собственный замок лорда.
+AICTactics_LordHuntSwitchPercent: Меняет замок во время атаки, только пока осталось столько процентов армии. Нужно «Преследовать бегущего лорда».
+AICTactics_LordHuntShare: 'Процент армии, идущий за лордом-человеком, когда путь к нему открыт. 0: без охоты, как в игре.'
+AICTactics_LordHuntSplitShare: Процент армии, посылаемый к замку без полной осады. Нужно «Преследовать бегущего лорда».
+AICTactics_AllyRelief: Помогает ли лорд союзникам войсками.
+AICTactics_AllyRelief_true: Посылает часть свободной атакующей армии союзнику под атакой и когда просит союзник-человек.
+AICTactics_AllyRelief_false: 'Как в игре: все атакующие войска по вашей просьбе, ничего для союзников-ИИ.'
+AICTactics_AllyArmySharePercent: Процент свободной атакующей армии, посылаемый на помощь. 0 не посылает никого, даже по просьбе. Нужно «Посылать войска на помощь союзникам».
+AICTactics_AllyReliefMinMonths: 'Сколько месяцев помощь остаётся, когда у союзника спокойно. 0: домой после одного спокойного месяца. Нужно «Посылать войска на помощь союзникам».'
+AICTactics_AllyReliefGates: Открываются ли ворота союзника для помощи этого лорда. Нужно «Посылать войска на помощь союзникам».
+AICTactics_AllyReliefGates_true: Закрытые ворота союзника открываются для помощи.
+AICTactics_AllyReliefGates_false: Ворота остаются как есть.
+AICTactics_AllyReliefKeep: Где стоит помощь этого лорда. Нужно «Посылать войска на помощь союзникам».
+AICTactics_AllyReliefKeep_true: На донжоне союзника, как помощь в игре.
+AICTactics_AllyReliefKeep_false: У входа в донжон.
+AICTactics_AllyGoods: Делится ли лорд товарами и золотом с союзниками.
+AICTactics_AllyGoods_true: Обменивается товарами и золотом с союзниками-ИИ и посылает золото союзнику-человеку по просьбе.
+AICTactics_AllyGoods_false: Как в игре.
+AICTactics_AllyGoldKeep: Золото, которое лорд оставляет себе, прежде чем что-то отдать, даже по просьбе. Нужно «Снабжать союзников товарами».
+AICTactics_AllyRecruitGoldBuffer: Когда он слаб или под угрозой, союзники дают ему золото до его порога золота для найма плюс это значение. Нужно «Снабжать союзников товарами».
+AICTactics_AllyGoldSharePercent: Процент свободного золота, который он без просьбы добавляет к подарку. 0 ничего не добавляет. Нужно «Снабжать союзников товарами».
+AICTactics_AllyMonthlyGivePercent: 'Процент каждого товара, включая золото, отдаваемый за месяц. 100: без месячного предела. Нужно «Снабжать союзников товарами».'

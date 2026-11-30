@@ -89,3 +89,15 @@ AfterProvocation: پس از تحریک
 Dynamic: پویا
 Run: دویدن
 Walk: راه رفتن
+Inherit: انتخاب بازی
+InheritPerAttack: انتخاب بازی، برای هر حمله
+LowestPopulation: کمترین جمعیت
+FewestTroops: کمترین نیرو
+LowestCombatPower: ضعیف‌ترین ارتش
+Random: تصادفی
+LastAggressor: آخرین مهاجم
+Food: غذا
+Industry: صنعت
+HighValue: ساختمان‌های ارزشمند
+Weak: ضعیف
+Strong: قوی

@@ -662,18 +662,123 @@ AIVTroops_Movement_FireThrower: >-
   并开始新游戏。
 BuildingRepairInterval: 两次修理检查之间的秒数。仅在 Smarter Buildings 启用 AI 修理时生效。
 BuildingRepairMinimumGold: 金库达到此金额后，AI 才会修理。
-RecruitPolicy: 采用职责权重时，每个强度等级的防守、袭扰、进攻和出击占比合计须为 100。
-RecruitConditions: 输入最多含八条规则的 JSON 数组。每条规则包含 When 和合计为 100 的四项权重。例如：[{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]。需要启用职责权重。
-DefRecruitComposition: 采用职责权重时，保留防守位置可维持设定的防守兵种组合。
-RecruitInitialDefenseMonths: 采用职责权重时，0 表示跳过初期防御计时。留空时沿用游戏或 Legacy 的计时。
-RaidTargetPolicy: 如需设定小队数量、人数、优先级、风险或敌人范围，请选择非原版规则。
-RaidFocus: 可输入 Any、Food、Industry、HighValue 或类似 {"Food":60,"HighValue":20} 的 JSON 对象。权重合计最多为 100。NearestReachable 仅接受 Any。
-SafeSiegePlacement: 选择可到达的建造位置。资源付费、协同骚扰和扩大攻城部队均依赖安全部署。
-AttackTargetPolicy: 可输入 Inherit、InheritPerAttack、LowestPopulation、FewestTroops、LowestCombatPower、Random 或 LastAggressor。也可用 JSON 对象组合 Choice 与 UntilDefeated，或为 LastAggressor 加入 Provocation。
-ProvocationRules: 输入含 ThreatPower 与 LossPower（1–100000）、WindowTicks（32–9600，须为 32 的倍数）和 CombatTicks（1–WindowTicks）的 JSON 对象。需启用 AfterProvocation、LastAggressor 或 HomeUnderThreat 招募条件。
-AICTactics_LordHuntSwitchPercent: 进攻中，剩余兵力达到此比例才会改换目标城堡。
-AICTactics_LordHuntSplitShare: 主力部队中派往不进行全面围攻的城堡的比例。
 Tunneler: 需要在 AI Swapper 中将此角色选为初始部队来源。输入 0–2499。角色与启动器均未指定数量时，不会生成掘地兵。
-AICTactics_PatrolOrders: 所有巡逻队都能接到进攻命令，包括第一队以外的队伍。
-AICTactics_PatrolFormation: 侧翼跟随领头队伍，镜像从另一侧接近，独立路线则让各队分走不同路径。
-AICTactics_PatrolSpacing: 侧翼和镜像阵形中相邻巡逻队之间的距离。
+RecruitPolicy: 此领主如何决定招募哪些部队。
+RecruitPolicy_Native: 游戏原有的招募方式。
+RecruitPolicy_WeightedRoles: 按四项比例招募：防守、袭扰、进攻和出击。
+RecruitProbSortieDefault: 正常强度下的出击比例。与防守、袭扰、进攻比例合计须为 100。需要按权重分配兵种职责；单独设置大于 0 的比例也会切换到该规则。
+RecruitProbSortieWeak: 弱势时的出击比例。弱势时四项比例合计须为 100。需要按权重分配兵种职责；单独设置大于 0 的比例也会切换到该规则。
+RecruitProbSortieStrong: 强势时的出击比例。强势时四项比例合计须为 100。需要按权重分配兵种职责；单独设置大于 0 的比例也会切换到该规则。
+RecruitConditions: 特殊情况下的比例，例如本城受威胁时招募守军。最多 8 行；第一条匹配的行生效。需要按权重分配兵种职责。
+RecruitConditions_When: 所列条件全部满足时此行生效。
+RecruitConditions_Strength: 仅在此强度下生效。
+RecruitConditions_HomeUnderThreat: 勾选：仅在本城遭到进攻时。不勾选：仅在未遭进攻时。
+RecruitConditions_AttackActive: 勾选：仅在此领主的进攻进行中时。不勾选：仅在没有进攻时。
+RecruitConditions_DefenseIncomplete: 勾选：仅在缺少守军时。不勾选：仅在防守完整时。
+RecruitConditions_EquipmentSurplus: 勾选：仅在满足本城防守后仍剩一整套部队装备时。不勾选：仅在没有富余时。
+RecruitConditions_Defense: 守军比例。一行的四项比例合计为 100。
+RecruitConditions_Raid: 袭扰部队比例。一行的四项比例合计为 100。
+RecruitConditions_Attack: 进攻军队比例。一行的四项比例合计为 100。
+RecruitConditions_Sortie: 出击部队比例。一行的四项比例合计为 100。
+DefRecruitComposition: 此领主如何选择每名新守军的兵种。保留防守位置需要按权重分配兵种职责。
+DefRecruitComposition_Native: 由游戏选择守军兵种。
+DefRecruitComposition_PreserveSlots: 招募守军时保持 DefUnit1 至 DefUnit8 的组合。
+RecruitInitialDefenseMonths: 开局时此领主先补足防守、再袭扰和进攻的月数。0 表示不等待。Native：游戏的计时（6 个月或 Legacy 的设置）。填数字需要按权重分配兵种职责。
+AttackTargetPolicy: 此领主进攻哪个对手。组合规则还设定盯住对手多久以及挑衅判定阈值。
+AttackTargetPolicy_Inherit: 游戏根据目标选择决定。
+AttackTargetPolicy_InheritPerAttack: 游戏的选择，在整次进攻中保持。
+AttackTargetPolicy_LowestPopulation: 农民最少的对手。
+AttackTargetPolicy_FewestTroops: 部队最少的对手。
+AttackTargetPolicy_LowestCombatPower: 军队最弱的对手。
+AttackTargetPolicy_Random: 每次进攻随机选一个对手。
+AttackTargetPolicy_LastAggressor: 最近进攻此领主的玩家；否则由游戏选择。
+AttackTargetPolicy_Choice: 此领主进攻的对手。
+AttackTargetPolicy_UntilDefeated: 盯住对手直到该玩家被击败。
+AttackTargetPolicy_Provocation: 用于最近的进攻者的阈值。此处未添加的值取自挑衅判定阈值。
+AttackTargetCommitment: 此领主在选定对手上停留多久。旧字段；组合目标规则会取代它。
+AttackTargetCommitment_Default: 与游戏相同，或按目标规则。
+AttackTargetCommitment_PerAttack: 整次进攻中保持同一对手。
+AttackTargetCommitment_UntilDefeated: 保持同一对手直到该玩家被击败。
+AttackActivation: 此领主何时开始进攻。
+AttackActivation_Immediate: 与游戏一样进攻和袭扰。
+AttackActivation_AfterProvocation: 在玩家伤到其部队前不进攻、不袭扰；之后直到本局结束。
+ProvocationRules: 对受到挑衅后、最近的进攻者以及本城受威胁的行而言，什么算作对此领主的进攻。没有这些时只接受原版值。
+ProvocationRules_ThreatPower: 其本城附近算作战斗的敌方战力。1–100000。
+ProvocationRules_CombatTicks: 这种战斗须持续多久。1–9600，不超过时间窗口。
+ProvocationRules_LossPower: 在时间窗口内须损失的战力。1–100000。
+ProvocationRules_WindowTicks: 两项检查的时间窗口。32–9600，须为 32 的倍数。
+AttackPreparation: 此领主是否在进攻时组建下一波。
+AttackPreparation_Native: 与游戏相同：进攻结束后才准备下一波。
+AttackPreparation_DuringAttack: 军队进攻时在本城准备下一波；本次进攻保持目标。
+RaidTargetPolicy: 此领主的袭扰部队去打哪些建筑。
+RaidTargetPolicy_Native: 游戏原有的袭扰；其他袭扰字段无效。
+RaidTargetPolicy_NearestReachable: 袭扰部队能到达的最近建筑。
+RaidTargetPolicy_Opportunistic: 按袭扰优先级和风险承受度袭扰防守薄弱的建筑。
+RaidTargetPolicy_RandomNearby: 袭扰一个可到达的随机建筑，再清理其周围建筑。
+RaidGroupCount: 将袭扰部队分成至多 4 组。不额外招募。需要原版以外的袭扰目标选择规则。
+RaidMinGroupSize: 袭扰组出发前需要的兵力。需要原版以外的袭扰目标选择规则。
+RaidFocus: 袭扰偏好哪类建筑。百分比为每类设定份额，合计最多 100；其余袭扰任意建筑。需要择机袭扰或随机选择附近目标。
+RaidFocus_Any: 任意建筑。
+RaidFocus_Food: 农场和食物建筑。
+RaidFocus_Industry: 资源和生产建筑。
+RaidFocus_HighValue: 高价值建筑。
+RaidRiskTolerance: 袭扰部队能接受建筑附近有多少防守。需要原版以外的袭扰目标选择规则。
+RaidRiskTolerance_Low: 避开有防守的建筑。
+RaidRiskTolerance_Medium: 接受附近少量防守。
+RaidRiskTolerance_High: 接受附近较强防守。
+RaidEnemyScope: 此领主袭扰谁。不改变军队的目标。需要原版以外的袭扰目标选择规则。
+RaidEnemyScope_PrimeTarget: 袭扰军队正在进攻的对手。
+RaidEnemyScope_AnyEnemy: 袭扰任意敌人。
+SafeSiegePlacement: 让己方部队远离攻城器械的建造地点。支付攻城费用、协同攻城骚扰和扩大攻城部队都需要它，并会将其开启。
+ActualSiegeResourcePayment: 攻城器械在建造前消耗其材料和黄金。
+CoordinatedSiegeHarassment: 集结攻城器械，一起派往可到达的目标。
+SiegeHarassMinEngines: 骚扰组出发前须就绪的攻城器械数。需要协同攻城骚扰。
+LargerSiegeForces: 只要还有空闲工程师就建造更多攻城器械。
+SiegeForceMax: 同时最多的攻城器械数。0：空闲工程师允许多少就多少。需要扩大攻城部队。
+AICTactics_PatrolOrders: 哪些巡逻组加入进攻。
+AICTactics_PatrolOrders_Native: 与游戏相同：只有第一个巡逻组加入进攻。
+AICTactics_PatrolOrders_AllGroups: 所有巡逻组都加入进攻。
+AICTactics_PatrolFormation: 第一组之后的巡逻组去哪里。需要所有组。
+AICTactics_PatrolFormation_Native: 各组自行寻路，与游戏相同。
+AICTactics_PatrolFormation_Wing: 在第一组旁排成一线。
+AICTactics_PatrolFormation_Mirror: 在目标主堡的另一侧。
+AICTactics_PatrolFormation_Routes: 在目标城堡周围和前方。
+AICTactics_PatrolSpacing: 侧翼和镜像阵型中巡逻组之间的格数。
+AICTactics_PatrolExtraGroups: 进攻时额外分出的巡逻组。0 保留领主自己的组。
+AICTactics_PatrolMinSize: 分组后可留下的最小组。适用于额外的巡逻组和护卫组。
+AICTactics_PatrolRadius: 独立路线环与目标城堡的距离。12 是游戏的巡逻环。
+AICTactics_SiegeScreen: 攻城时攻城护卫站在哪里。
+AICTactics_SiegeScreen_Native: 攻城护卫按游戏方式集结。
+AICTactics_SiegeScreen_EngineApproach: 攻城护卫站在工作中的攻城器械前方。
+AICTactics_SiegeScreenForward: 近战护卫站在器械前方的格数。需要攻城器械前方。
+AICTactics_SiegeScreenExtraGroups: 额外的护卫组，各守一台器械。0 保留领主自己的组。需要攻城器械前方。
+AICTactics_SiegeTowerCrew: 护卫部队是否登上攻城塔。
+AICTactics_SiegeTowerCrew_true: 护卫部队登上此领主的攻城塔。
+AICTactics_SiegeTowerCrew_false: 与游戏相同。
+AICTactics_LordHuntRetarget: 此领主是否追击躲进盟友城堡的人类领主。
+AICTactics_LordHuntRetarget_true: 围攻领主藏身的城堡。
+AICTactics_LordHuntRetarget_false: 与游戏相同：进攻领主自己的城堡。
+AICTactics_LordHuntSiege: 军队分兵时哪座城堡承受全面围攻。需要追击逃走的领主。
+AICTactics_LordHuntSiege_HidingCastle: 全面围攻领主藏身的城堡。
+AICTactics_LordHuntSiege_HomeCastle: 全面围攻领主自己的城堡。
+AICTactics_LordHuntSwitchPercent: 进攻中只有剩余兵力不低于此百分比时才更换城堡。需要追击逃走的领主。
+AICTactics_LordHuntShare: 通往人类领主的路打开后，去追他的兵力百分比。0：不追击，与游戏相同。
+AICTactics_LordHuntSplitShare: 派往未受全面围攻的城堡的兵力百分比。需要追击逃走的领主。
+AICTactics_AllyRelief: 此领主是否派兵援助盟友。
+AICTactics_AllyRelief_true: 将部分空闲进攻部队派给遭到进攻的盟友，人类盟友请求时也派。
+AICTactics_AllyRelief_false: 与游戏相同：你请求时派出全部进攻部队，AI 盟友则不派。
+AICTactics_AllyArmySharePercent: 作为援军派出的空闲进攻部队百分比。0 不派，请求时也不派。需要派兵支援盟友。
+AICTactics_AllyReliefMinMonths: 盟友平静后援军至少停留的月数。0：平静一个月后回家。需要派兵支援盟友。
+AICTactics_AllyReliefGates: 盟友的城门是否为此领主的援军打开。需要派兵支援盟友。
+AICTactics_AllyReliefGates_true: 盟友关闭的城门为援军打开。
+AICTactics_AllyReliefGates_false: 城门保持原状。
+AICTactics_AllyReliefKeep: 此领主的援军站在哪里。需要派兵支援盟友。
+AICTactics_AllyReliefKeep_true: 站在盟友的主堡上，与游戏的援军相同。
+AICTactics_AllyReliefKeep_false: 站在主堡入口处。
+AICTactics_AllyGoods: 此领主是否与盟友分享物资和黄金。
+AICTactics_AllyGoods_true: 与 AI 盟友交换物资和黄金，并向提出请求的人类盟友送黄金。
+AICTactics_AllyGoods_false: 与游戏相同。
+AICTactics_AllyGoldKeep: 此领主在送出任何东西前保留的黄金，被请求时也一样。需要向盟友提供物资。
+AICTactics_AllyRecruitGoldBuffer: 他弱势或受威胁时，盟友给他黄金，直到他的招募黄金阈值再加此值。需要向盟友提供物资。
+AICTactics_AllyGoldSharePercent: 他主动附加到礼物中的富余黄金百分比。0 不附加。需要向盟友提供物资。
+AICTactics_AllyMonthlyGivePercent: 他每月送出的每种物资（含黄金）的百分比。100：无每月上限。需要向盟友提供物资。

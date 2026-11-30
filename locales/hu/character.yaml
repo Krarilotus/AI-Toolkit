@@ -30,6 +30,20 @@ positive_negative: Pozitív / negatív
 net_buildings: Épületek egyenlege
 population_groups_of_16: Népesség / 16 fős csoportok
 movement: Mozgás
-module_setting: Module setting
 inherit_starting_troops: Alapértelmezett
 optional_override: Ürítsd ki a mezőt a telepített modul alapértékének használatához. A megadott érték erre a karakterre érvényes.
+module_setting: Modulbeállítás
+optional_vanilla: Hagyja üresen a mezőt a játék viselkedéséhez. A megadott érték erre a karakterre vonatkozik.
+vanilla_value: '{{value}} (eredeti)'
+custom: Saját értékek
+percentages: Százalékok
+combined_rule: Összetett szabály
+condition_entry: '{{number}}. sor'
+no_conditions: 'Nincs sor: az erő szerinti arányok érvényesek.'
+matches_always: 'Nincs feltétel: ez a sor mindig érvényes.'
+rest_any_building: 'Nincs százalék: a portyák bármely épületre mennek.'
+uses_provocation_rules: 'Nincs hozzáadva: a provokációs küszöbök érvényesek.'
+add_value: Hozzáadás
+move_up: Feljebb
+move_down: Lejjebb
+remove_value: Eltávolítás

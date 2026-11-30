@@ -760,18 +760,123 @@ AIVTroops_Movement_FireThrower: >-
   AIC overrides باید فعال باشد. پس از تغییر، UCP را دوباره راه‌اندازی کرده و بازی تازه‌ای آغاز کنید.
 BuildingRepairInterval: ثانیه بین بررسی‌ها؛ با فعال بودن تعمیر هوش مصنوعی در Smarter Buildings اعمال می‌شود.
 BuildingRepairMinimumGold: هوش مصنوعی تا رسیدن خزانه به این مقدار دست به تعمیر نمی‌زند.
-RecruitPolicy: در نقش‌های وزن‌دار، مجموع سهم دفاع، تاخت‌وتاز، حمله و یورش از قلعه در هر سطح قدرت باید ۱۰۰ باشد.
-RecruitConditions: 'آرایهٔ JSON با حداکثر هشت قاعده وارد کنید. هر قاعده When و چهار وزن با مجموع ۱۰۰ دارد. نمونه: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. نقش‌های وزن‌دار لازم است.'
-DefRecruitComposition: در نقش‌های وزن‌دار، حفظ جایگاه‌ها ترکیب تعیین‌شدهٔ نیروهای دفاعی را نگه می‌دارد.
-RecruitInitialDefenseMonths: در نقش‌های وزن‌دار، صفر زمان دفاع اولیه را رد می‌کند. اگر خالی بماند، زمان بازی یا Legacy به کار می‌رود.
-RaidTargetPolicy: برای تنظیم شمار و اندازهٔ گروه‌ها، اولویت، ریسک یا دشمنان، قاعده‌ای به‌جز قاعدهٔ بازی انتخاب کنید.
-RaidFocus: از Any، Food، Industry، HighValue یا یک شیء JSON مانند {"Food":60,"HighValue":20} استفاده کنید. مجموع وزن‌ها حداکثر ۱۰۰ است. NearestReachable به Any نیاز دارد.
-SafeSiegePlacement: محل‌های ساخت دسترس‌پذیر را برمی‌گزیند. پرداخت هزینهٔ منابع، آتش ایذایی هماهنگ و نیروهای بزرگ‌تر به آن نیاز دارند.
-AttackTargetPolicy: یکی از Inherit، InheritPerAttack، LowestPopulation، FewestTroops، LowestCombatPower، Random یا LastAggressor را وارد کنید. در شیء JSON می‌توان Choice را با UntilDefeated یا برای LastAggressor با Provocation ترکیب کرد.
-ProvocationRules: یک شیء JSON با ThreatPower و LossPower ‏(۱ تا ۱۰۰۰۰۰)، WindowTicks ‏(۳۲ تا ۹۶۰۰، مضرب ۳۲) و CombatTicks ‏(۱ تا WindowTicks) وارد کنید. به AfterProvocation، LastAggressor یا شرط HomeUnderThreat نیاز دارد.
-AICTactics_LordHuntSwitchPercent: هنگام حمله، برای تغییر قلعهٔ هدف باید این سهم از ارتش باقی مانده باشد.
-AICTactics_LordHuntSplitShare: سهم ارتش اصلی که به قلعهٔ بدون محاصرهٔ کامل فرستاده می‌شود.
 Tunneler: در AI Swapper این شخصیت باید منبع نیروهای آغازین باشد. عددی از ۰ تا ۲۴۹۹ وارد کنید. اگر در شخصیت یا راه‌انداز تعدادی تعیین نشود، تونل‌کن ظاهر نمی‌شود.
-AICTactics_PatrolOrders: همهٔ گروه‌های گشت، از جمله گروه‌های پس از گروه اول، می‌توانند دستور حمله بگیرند.
-AICTactics_PatrolFormation: در آرایش جناحی کنار گروه پیشرو می‌مانند، در آرایش آینه‌ای از سوی دیگر می‌آیند و در مسیرهای جداگانه از راه‌های مختلف پیش می‌روند.
-AICTactics_PatrolSpacing: فاصلهٔ میان گروه‌های گشت همسایه در آرایش‌های جناحی و آینه‌ای.
+RecruitPolicy: این لرد چگونه تصمیم می‌گیرد کدام نیروها را استخدام کند.
+RecruitPolicy_Native: سربازگیری خود بازی.
+RecruitPolicy_WeightedRoles: 'بر پایهٔ چهار سهم سرباز می‌گیرد: دفاع، تاخت‌وتاز، حمله و یورش.'
+RecruitProbSortieDefault: سهم یورش در قدرت عادی. همراه با سهم‌های دفاع، تاخت‌وتاز و حمله باید ۱۰۰ شود. نقش‌های وزن‌دار لازم است؛ سهمی بیش از ۰ به‌تنهایی هم به نقش‌های وزن‌دار تغییر می‌دهد.
+RecruitProbSortieWeak: سهم یورش در حالت ضعف. چهار سهم حالت ضعف باید ۱۰۰ شوند. نقش‌های وزن‌دار لازم است؛ سهمی بیش از ۰ به‌تنهایی هم به نقش‌های وزن‌دار تغییر می‌دهد.
+RecruitProbSortieStrong: سهم یورش در حالت قدرت. چهار سهم حالت قدرت باید ۱۰۰ شوند. نقش‌های وزن‌دار لازم است؛ سهمی بیش از ۰ به‌تنهایی هم به نقش‌های وزن‌دار تغییر می‌دهد.
+RecruitConditions: سهم‌ها برای وضعیت‌های خاص، مثلاً گرفتن مدافع وقتی قلعه در خطر است. حداکثر ۸ ردیف؛ نخستین ردیف منطبق اعمال می‌شود. نقش‌های وزن‌دار لازم است.
+RecruitConditions_When: ردیف وقتی اعمال می‌شود که همهٔ شرط‌های فهرست‌شده برقرار باشند.
+RecruitConditions_Strength: فقط در این حالت قدرت اعمال می‌شود.
+RecruitConditions_HomeUnderThreat: 'تیک‌خورده: فقط وقتی به قلعه حمله می‌شود. بی‌تیک: فقط وقتی حمله‌ای نیست.'
+RecruitConditions_AttackActive: 'تیک‌خورده: فقط وقتی حملهٔ این لرد در جریان است. بی‌تیک: فقط بدون حمله.'
+RecruitConditions_DefenseIncomplete: 'تیک‌خورده: فقط وقتی مدافع کم است. بی‌تیک: فقط وقتی دفاع کامل است.'
+RecruitConditions_EquipmentSurplus: 'تیک‌خورده: فقط وقتی پس از دفاع قلعه، تجهیزات کامل یک نیرو باقی بماند. بی‌تیک: فقط بدون این مازاد.'
+RecruitConditions_Defense: سهم مدافعان. چهار سهم هر ردیف ۱۰۰ می‌شوند.
+RecruitConditions_Raid: سهم تاخت‌وتازگران. چهار سهم هر ردیف ۱۰۰ می‌شوند.
+RecruitConditions_Attack: سهم ارتش حمله. چهار سهم هر ردیف ۱۰۰ می‌شوند.
+RecruitConditions_Sortie: سهم نیروهای یورش. چهار سهم هر ردیف ۱۰۰ می‌شوند.
+DefRecruitComposition: این لرد نوع هر مدافع تازه را چگونه برمی‌گزیند. حفظ جایگاه‌های دفاعی به نقش‌های وزن‌دار نیاز دارد.
+DefRecruitComposition_Native: نوع مدافع را بازی برمی‌گزیند.
+DefRecruitComposition_PreserveSlots: هنگام گرفتن مدافع، ترکیب DefUnit1 تا DefUnit8 را نگه می‌دارد.
+RecruitInitialDefenseMonths: 'ماه‌های آغاز بازی که این لرد پیش از تاخت‌وتاز و حمله دفاعش را کامل می‌کند. ۰ انتظار را برمی‌دارد. Native: زمان‌سنج بازی (۶ ماه یا تنظیم Legacy). عدد به نقش‌های وزن‌دار نیاز دارد.'
+AttackTargetPolicy: این لرد به کدام حریف حمله می‌کند. قاعدهٔ ترکیبی مدت ماندن روی حریف و آستانه‌های تحریک را هم تعیین می‌کند.
+AttackTargetPolicy_Inherit: انتخاب بازی بر پایهٔ انتخاب هدف.
+AttackTargetPolicy_InheritPerAttack: انتخاب بازی، برای کل حمله ثابت.
+AttackTargetPolicy_LowestPopulation: حریفی که کمترین دهقان را دارد.
+AttackTargetPolicy_FewestTroops: حریفی که کمترین نیرو را دارد.
+AttackTargetPolicy_LowestCombatPower: حریفی که ضعیف‌ترین ارتش را دارد.
+AttackTargetPolicy_Random: حریفی تصادفی برای هر حمله.
+AttackTargetPolicy_LastAggressor: آخرین بازیکنی که به این لرد حمله کرده؛ وگرنه انتخاب بازی.
+AttackTargetPolicy_Choice: حریفی که این لرد به آن حمله می‌کند.
+AttackTargetPolicy_UntilDefeated: تا شکست آن بازیکن روی همان حریف می‌ماند.
+AttackTargetPolicy_Provocation: آستانه‌ها برای آخرین مهاجم. مقدارهایی که این‌جا افزوده نشوند از آستانه‌های تحریک می‌آیند.
+AttackTargetCommitment: این لرد چه مدت روی حریف برگزیده می‌ماند. فیلد قدیمی؛ قاعدهٔ ترکیبی هدف جای آن را می‌گیرد.
+AttackTargetCommitment_Default: مانند بازی، یا آن‌گونه که قاعدهٔ هدف می‌گوید.
+AttackTargetCommitment_PerAttack: برای کل حمله یک حریف را نگه می‌دارد.
+AttackTargetCommitment_UntilDefeated: تا شکست آن بازیکن یک حریف را نگه می‌دارد.
+AttackActivation: این لرد کی حمله را آغاز می‌کند.
+AttackActivation_Immediate: مانند بازی حمله و تاخت‌وتاز می‌کند.
+AttackActivation_AfterProvocation: تا وقتی بازیکنی به نیروهایش آسیب نزند حمله و تاخت‌وتازی نیست؛ پس از آن تا پایان بازی.
+ProvocationRules: چه چیزی حمله به این لرد شمرده می‌شود، برای پس از تحریک، آخرین مهاجم و ردیف‌های قلعه در خطر. بدون این‌ها فقط مقدارهای اصلی پذیرفته می‌شوند.
+ProvocationRules_ThreatPower: قدرت رزمی دشمن کنار قلعه‌اش که نبرد شمرده می‌شود. ۱ تا ۱۰۰۰۰۰.
+ProvocationRules_CombatTicks: مدتی که چنین نبردی باید طول بکشد. ۱ تا ۹۶۰۰، حداکثر به اندازهٔ بازهٔ زمانی.
+ProvocationRules_LossPower: قدرت رزمی‌ای که باید در بازهٔ زمانی از دست بدهد. ۱ تا ۱۰۰۰۰۰.
+ProvocationRules_WindowTicks: بازهٔ زمانی هر دو بررسی. ۳۲ تا ۹۶۰۰، مضربی از ۳۲.
+AttackPreparation: آیا این لرد هنگام حمله موج بعدی را آماده می‌کند.
+AttackPreparation_Native: 'مانند بازی: موج بعدی پس از حمله آماده می‌شود.'
+AttackPreparation_DuringAttack: هنگام حملهٔ ارتش یک موج بعدی در خانه آماده می‌کند؛ هدف را برای حمله نگه می‌دارد.
+RaidTargetPolicy: تاخت‌وتازگران این لرد سراغ کدام ساختمان‌ها می‌روند.
+RaidTargetPolicy_Native: تاخت‌وتازهای بازی؛ دیگر فیلدهای تاخت‌وتاز اثری ندارند.
+RaidTargetPolicy_NearestReachable: به نزدیک‌ترین ساختمانی که در دسترس است می‌تازد.
+RaidTargetPolicy_Opportunistic: به ساختمان‌های کم‌دفاع، بر پایهٔ اولویت‌ها و تحمل خطر، می‌تازد.
+RaidTargetPolicy_RandomNearby: به ساختمانی تصادفی و در دسترس، سپس به ساختمان‌های کنارش می‌تازد.
+RaidGroupCount: نیروهای تاخت‌وتاز را تا ۴ گروه تقسیم می‌کند. نیروی اضافه نمی‌گیرد. قاعده‌ای غیر از اصلی برای هدف تاخت‌وتاز لازم است.
+RaidMinGroupSize: نیروهایی که هر گروه تاخت‌وتاز پیش از حرکت لازم دارد. قاعده‌ای غیر از اصلی برای هدف تاخت‌وتاز لازم است.
+RaidFocus: تاخت‌وتازها کدام نوع ساختمان را ترجیح می‌دهند. درصدها سهم هر نوع را تعیین می‌کنند، روی‌هم حداکثر ۱۰۰؛ باقی به هر ساختمانی می‌رود. تاخت‌وتاز بنا به فرصت یا هدف تصادفی نزدیک لازم است.
+RaidFocus_Any: هر ساختمانی.
+RaidFocus_Food: مزرعه‌ها و ساختمان‌های غذا.
+RaidFocus_Industry: ساختمان‌های منابع و تولید.
+RaidFocus_HighValue: ساختمان‌های ارزشمند.
+RaidRiskTolerance: تاخت‌وتازگران چه اندازه دفاع نزدیک ساختمان را می‌پذیرند. قاعده‌ای غیر از اصلی برای هدف تاخت‌وتاز لازم است.
+RaidRiskTolerance_Low: از ساختمان‌های دفاع‌شده دوری می‌کند.
+RaidRiskTolerance_Medium: کمی دفاع در نزدیکی را می‌پذیرد.
+RaidRiskTolerance_High: دفاع قوی در نزدیکی را می‌پذیرد.
+RaidEnemyScope: این لرد به چه کسی می‌تازد. هدف ارتش را تغییر نمی‌دهد. قاعده‌ای غیر از اصلی برای هدف تاخت‌وتاز لازم است.
+RaidEnemyScope_PrimeTarget: به حریفی که ارتش به آن حمله می‌کند می‌تازد.
+RaidEnemyScope_AnyEnemy: به هر دشمنی می‌تازد.
+SafeSiegePlacement: نیروهای خودی را از محل ساخت ادوات محاصره دور نگه می‌دارد. پرداخت هزینهٔ محاصره، آتش ایذایی هماهنگ و نیروهای محاصرهٔ بزرگ‌تر به آن نیاز دارند و روشنش می‌کنند.
+ActualSiegeResourcePayment: ادوات محاصره پیش از ساخت، مصالح و طلای خود را هزینه می‌کنند.
+CoordinatedSiegeHarassment: ادوات محاصره را جمع می‌کند و با هم به سوی هدف‌های در دسترس می‌فرستد.
+SiegeHarassMinEngines: ادوات محاصرهٔ آماده پیش از حرکت گروه ایذایی. آتش ایذایی هماهنگ محاصره لازم است.
+LargerSiegeForces: تا وقتی مهندس آزاد هست ادوات محاصرهٔ بیشتری می‌سازد.
+SiegeForceMax: 'بیشترین ادوات محاصره هم‌زمان. ۰: به اندازه‌ای که مهندسان آزاد اجازه دهند. نیروهای محاصرهٔ بزرگ‌تر لازم است.'
+AICTactics_PatrolOrders: کدام گروه‌های گشت به حمله می‌پیوندند.
+AICTactics_PatrolOrders_Native: 'مانند بازی: فقط نخستین گروه گشت به حمله می‌پیوندد.'
+AICTactics_PatrolOrders_AllGroups: همهٔ گروه‌های گشت به حمله می‌پیوندند.
+AICTactics_PatrolFormation: گروه‌های گشت پس از نخستین گروه کجا می‌روند. همه گروه‌ها لازم است.
+AICTactics_PatrolFormation_Native: هر گروه راه خود را می‌یابد، مانند بازی.
+AICTactics_PatrolFormation_Wing: در یک خط کنار نخستین گروه.
+AICTactics_PatrolFormation_Mirror: آن سوی دژ هدف.
+AICTactics_PatrolFormation_Routes: گرداگرد و جلوی قلعهٔ هدف.
+AICTactics_PatrolSpacing: خانه‌های میان گروه‌های گشت در آرایش جناح و قرینه.
+AICTactics_PatrolExtraGroups: گروه‌های گشت افزوده که هنگام حمله جدا می‌شوند. ۰ گروه‌های خود لرد را نگه می‌دارد.
+AICTactics_PatrolMinSize: کوچک‌ترین گروهی که یک جداسازی می‌تواند بر جا بگذارد. برای گروه‌های افزودهٔ گشت و اسکورت.
+AICTactics_PatrolRadius: فاصلهٔ حلقهٔ مسیرهای جداگانه از قلعهٔ هدف. ۱۲ حلقهٔ گشت بازی است.
+AICTactics_SiegeScreen: اسکورت محاصره هنگام محاصره کجا می‌ایستد.
+AICTactics_SiegeScreen_Native: اسکورت محاصره مانند بازی گرد می‌آید.
+AICTactics_SiegeScreen_EngineApproach: اسکورت محاصره جلوی ادوات در حال کار می‌ایستد.
+AICTactics_SiegeScreenForward: خانه‌های جلوی ادوات که اسکورت نبرد تن‌به‌تن آن‌جا می‌ایستد. پیشاپیش ادوات محاصره لازم است.
+AICTactics_SiegeScreenExtraGroups: گروه‌های اسکورت افزوده، هر کدام کنار یک ابزار. ۰ گروه‌های خود لرد را نگه می‌دارد. پیشاپیش ادوات محاصره لازم است.
+AICTactics_SiegeTowerCrew: آیا نیروهای اسکورت سوار برج‌های محاصره می‌شوند.
+AICTactics_SiegeTowerCrew_true: نیروهای اسکورت سوار برج‌های محاصرهٔ این لرد می‌شوند.
+AICTactics_SiegeTowerCrew_false: مانند بازی.
+AICTactics_LordHuntRetarget: آیا این لرد در پی لرد انسانی می‌رود که در قلعهٔ یک متحد پنهان شده است.
+AICTactics_LordHuntRetarget_true: قلعه‌ای را که لرد در آن پنهان است محاصره می‌کند.
+AICTactics_LordHuntRetarget_false: 'مانند بازی: به قلعهٔ خود لرد حمله می‌کند.'
+AICTactics_LordHuntSiege: وقتی ارتش تقسیم می‌شود محاصرهٔ کامل به کدام قلعه می‌رود. تعقیب لرد فراری لازم است.
+AICTactics_LordHuntSiege_HidingCastle: محاصرهٔ کامل به قلعه‌ای می‌رود که لرد در آن پنهان است.
+AICTactics_LordHuntSiege_HomeCastle: محاصرهٔ کامل به قلعهٔ خود لرد می‌رود.
+AICTactics_LordHuntSwitchPercent: هنگام حمله فقط وقتی این درصد از ارتش مانده باشد قلعه را عوض می‌کند. تعقیب لرد فراری لازم است.
+AICTactics_LordHuntShare: 'درصدی از ارتش که پس از باز شدن راه به سراغ لرد انسانی می‌رود. ۰: بدون شکار، مانند بازی.'
+AICTactics_LordHuntSplitShare: درصدی از ارتش که به قلعهٔ بدون محاصرهٔ کامل فرستاده می‌شود. تعقیب لرد فراری لازم است.
+AICTactics_AllyRelief: آیا این لرد با نیرو به متحدان کمک می‌کند.
+AICTactics_AllyRelief_true: بخشی از ارتش حملهٔ بیکار را به متحد زیر حمله، و هنگام درخواست متحد انسانی، می‌فرستد.
+AICTactics_AllyRelief_false: 'مانند بازی: با درخواست شما همهٔ نیروهای حمله، برای متحدان هوش مصنوعی هیچ.'
+AICTactics_AllyArmySharePercent: درصدی از ارتش حملهٔ بیکار که به کمک فرستاده می‌شود. ۰ هیچ نمی‌فرستد، حتی با درخواست. فرستادن نیرو برای کمک به متحدان لازم است.
+AICTactics_AllyReliefMinMonths: 'کمترین ماه‌هایی که کمک پس از آرام شدن متحد می‌ماند. ۰: پس از یک ماه آرام بازمی‌گردد. فرستادن نیرو برای کمک به متحدان لازم است.'
+AICTactics_AllyReliefGates: آیا دروازه‌های متحد برای کمک این لرد باز می‌شوند. فرستادن نیرو برای کمک به متحدان لازم است.
+AICTactics_AllyReliefGates_true: دروازهٔ بستهٔ متحد برای کمک باز می‌شود.
+AICTactics_AllyReliefGates_false: دروازه‌ها همان‌گونه می‌مانند.
+AICTactics_AllyReliefKeep: کمک این لرد کجا می‌ایستد. فرستادن نیرو برای کمک به متحدان لازم است.
+AICTactics_AllyReliefKeep_true: روی دژ متحد، مانند کمک بازی.
+AICTactics_AllyReliefKeep_false: کنار ورودی دژ.
+AICTactics_AllyGoods: آیا این لرد کالا و طلا را با متحدان تقسیم می‌کند.
+AICTactics_AllyGoods_true: با متحدان هوش مصنوعی کالا و طلا مبادله می‌کند و به متحد انسانیِ درخواست‌کننده طلا می‌فرستد.
+AICTactics_AllyGoods_false: مانند بازی.
+AICTactics_AllyGoldKeep: طلایی که این لرد پیش از بخشیدن نگه می‌دارد، حتی با درخواست. تأمین کالا برای متحدان لازم است.
+AICTactics_AllyRecruitGoldBuffer: وقتی ضعیف یا در خطر است، متحدان تا آستانهٔ طلا برای سربازگیری‌اش به‌علاوهٔ این مقدار به او طلا می‌دهند. تأمین کالا برای متحدان لازم است.
+AICTactics_AllyGoldSharePercent: درصدی از طلای اضافه‌اش که بی‌درخواست به هدیه افزوده می‌شود. ۰ چیزی نمی‌افزاید. تأمین کالا برای متحدان لازم است.
+AICTactics_AllyMonthlyGivePercent: 'درصدی از هر کالا، طلا هم، که در ماه می‌بخشد. ۱۰۰: بدون سقف ماهانه. تأمین کالا برای متحدان لازم است.'

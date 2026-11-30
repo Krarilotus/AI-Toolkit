@@ -30,6 +30,20 @@ positive_negative: Positivos / negativos
 net_buildings: Edificios netos
 population_groups_of_16: Población / grupos de 16
 movement: Movimiento
-module_setting: Module setting
 inherit_starting_troops: Predeterminado
 optional_override: Vacía el campo para usar el valor predeterminado del módulo instalado. El valor indicado se aplica a este personaje.
+module_setting: Ajuste del módulo
+optional_vanilla: Deja este campo vacío para el comportamiento del juego. Un valor explícito se aplica a este personaje.
+vanilla_value: '{{value}} (original)'
+custom: Valores propios
+percentages: Porcentajes
+combined_rule: Regla combinada
+condition_entry: Fila {{number}}
+no_conditions: 'Sin filas: se aplican las cuotas por fuerza.'
+matches_always: 'Sin condiciones: esta fila se aplica siempre.'
+rest_any_building: 'Sin porcentajes: las incursiones van a cualquier edificio.'
+uses_provocation_rules: 'Nada añadido: se aplican los umbrales de provocación.'
+add_value: Añadir
+move_up: Subir
+move_down: Bajar
+remove_value: Quitar

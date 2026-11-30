@@ -330,10 +330,16 @@ if (val !== input.value) {
   div.appendChild(input);
 
   appendCharacterHelp(div, key);
+  if (input.subvalues) {
+    if (optionalCharacterFields[key].parts || optionalCharacterFields[key].item) div.classList.add("characterRecordField");
+    div.appendChild(input.subvalues);
+  }
   return div;
 }
 
-function appendCharacterHelp(container, key) {
+// Help shows the description, the meaning of each choice and, for optional
+// fields, what an empty field does.
+function appendCharacterHelp(container, key, spec = optionalCharacterFields[key]) {
   const help = document.createElement("div");
   help.className = "helpBtn";
   help.textContent = "?";
@@ -341,8 +347,15 @@ function appendCharacterHelp(container, key) {
   help.onclick = () => {
     const messages = [];
     if (helpTexts.includes(helpKey)) messages.push(trCharacter(`help:${helpKey}`));
-    const field = Object.hasOwn(optionalCharacterFields, key) && optionalCharacterFields[key];
-    if (field && key !== "Tunneler") messages.push(trCharacter("character:optional_override"));
+    const choices = spec?.bool ? [true, false] : spec?.values || [];
+    const meanings = choices.map(choice => [choiceLabel({ ...spec, values: choices }, choice), `${spec.meanings || key}_${choice}`])
+      .filter(([, meaning]) => helpTexts.includes(meaning))
+      .map(([label, meaning]) => `${trCharacter(label)}: ${trCharacter(`help:${meaning}`)}`);
+    if (meanings.length) messages.push(meanings.join("<br>"));
+    if (Object.hasOwn(optionalCharacterFields, key) && key !== "Tunneler") {
+      const field = optionalCharacterFields[key];
+      messages.push(trCharacter(field.moduleSetting || !isAicTacticsField(key) ? "character:optional_override" : "character:optional_vanilla"));
+    }
     showHelp(messages.join("<br><br>") || trCharacter("character:no_description_yet"));
   };
 
@@ -487,7 +500,7 @@ function buildForm(obj, container) {
     if (!toggleOx.checked && path.includes("AIOx")) return;
     if (!toggleRun.checked && path.includes("RunningUnits")) return;
     if (!document.getElementById("toggleTroops").checked && path.includes("AIVTroops_")) return;
-    if (!document.getElementById("toggleTactics").checked && path.includes("AICTactics_")) return;
+    if (!document.getElementById("toggleTactics").checked && path.startsWith("aic.") && isAicTacticsField(key)) return;
 
     const sectionName = Object.keys(activeSections || {}).find(s =>
     activeSections[s].includes(path)
@@ -759,15 +772,17 @@ function validTargetPolicy(value) {
       && isRecord(value.Provocation) && validProvocationRules({ ...provocationDefaults, ...value.Provocation }));
 }
 
+const recruitRoles = ["Defense", "Raid", "Attack", "Sortie"];
+const recruitFacts = ["HomeUnderThreat", "AttackActive", "DefenseIncomplete", "EquipmentSurplus"];
+const recruitStrengths = ["Default", "Weak", "Strong"];
+
 function validRecruitConditions(value) {
-  const roles = ["Defense", "Raid", "Attack", "Sortie"];
-  const facts = ["HomeUnderThreat", "AttackActive", "DefenseIncomplete", "EquipmentSurplus"];
   return Array.isArray(value) && value.length <= 8 && value.every(row =>
     isRecord(row) && Object.keys(row).length === 5 && isRecord(row.When)
     && Object.entries(row.When).every(([key, fact]) => key === "Strength"
-      ? ["Default", "Weak", "Strong"].includes(fact) : facts.includes(key) && typeof fact === "boolean")
-    && roles.every(key => integerInRange(row[key], 0, 100))
-    && roles.reduce((total, key) => total + row[key], 0) === 100);
+      ? recruitStrengths.includes(fact) : recruitFacts.includes(key) && typeof fact === "boolean")
+    && recruitRoles.every(key => integerInRange(row[key], 0, 100))
+    && recruitRoles.reduce((total, key) => total + row[key], 0) === 100);
 }
 
 function validRaidFocus(value) {
@@ -779,58 +794,95 @@ function validRaidFocus(value) {
 
 // Optional fields are displayed beside a stock field and stay out of the
 // templates so that an absent override stays absent in new and loaded AIs.
+// `vanilla` marks the game's value; `moduleSetting` fields fall back to the
+// installed module's setting when absent, the others to the game's behaviour.
+// Object and list values are edited through `parts` (a record) and `item`
+// (a list of records); a part with `optional` is added from the "+" menu.
+const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
+  key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
+}));
+const tacticsSetting = { moduleSetting: true };
 const optionalCharacterFields = {
   BuildingRepairInterval: { after: "BuildInterval", min: 1, max: 53687091 },
   BuildingRepairMinimumGold: { after: "BuildInterval", min: 0, max: 2147483647 },
-  RecruitPolicy: { after: "RecruitProbAttackStrong", values: ["Native", "WeightedRoles"] },
-  RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100 },
-  RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100 },
-  RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100 },
-  RecruitConditions: { after: "RecruitProbAttackStrong", validate: validRecruitConditions },
-  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"] },
-  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30 },
-  RaidTargetPolicy: { after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"] },
-  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4 },
-  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256 },
-  RaidFocus: { after: "RaidUnitsBase", validate: validRaidFocus },
-  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"] },
-  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"] },
-  SafeSiegePlacement: { after: "SiegeEngine8", values: [true, false] },
-  ActualSiegeResourcePayment: { after: "SiegeEngine8", values: [true, false] },
-  CoordinatedSiegeHarassment: { after: "SiegeEngine8", values: [true, false] },
-  SiegeHarassMinEngines: { after: "SiegeEngine8", min: 0, max: 20 },
-  LargerSiegeForces: { after: "SiegeEngine8", values: [true, false] },
-  SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64 },
-  AICTactics_SiegeTowerCrew: { after: "SiegeEngine8", values: [true, false] },
-  AICTactics_PatrolOrders: { after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"] },
-  AICTactics_PatrolFormation: { after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"] },
-  AICTactics_PatrolSpacing: { after: "AttUnitPatrolGroupsCount", min: 4, max: 40 },
-  AICTactics_PatrolExtraGroups: { after: "AttUnitPatrolGroupsCount", min: 0, max: 6 },
-  AICTactics_PatrolMinSize: { after: "AttUnitPatrolGroupsCount", min: 1, max: 50 },
-  AICTactics_PatrolRadius: { after: "AttUnitPatrolGroupsCount", min: 4, max: 100 },
-  AICTactics_SiegeScreen: { after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"] },
-  AICTactics_SiegeScreenForward: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10 },
-  AICTactics_SiegeScreenExtraGroups: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6 },
-  AttackPreparation: { after: "AttMainGroupsCount", values: ["Native", "DuringAttack"] },
-  AttackTargetPolicy: { after: "TargetChoice", validate: validTargetPolicy },
-  AttackTargetCommitment: { after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"] },
-  AttackActivation: { after: "TargetChoice", values: ["Immediate", "AfterProvocation"] },
-  ProvocationRules: { after: "TargetChoice", validate: validProvocationRules },
-  AICTactics_LordHuntRetarget: { after: "TargetChoice", values: [true, false] },
-  AICTactics_LordHuntSiege: { after: "TargetChoice", values: ["HidingCastle", "HomeCastle"] },
-  AICTactics_LordHuntSwitchPercent: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_LordHuntShare: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_LordHuntSplitShare: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_AllyRelief: { after: "TargetChoice", values: [true, false] },
-  AICTactics_AllyGoods: { after: "TargetChoice", values: [true, false] },
-  AICTactics_AllyGoldKeep: { after: "TargetChoice", min: 0, max: 100000 },
-  AICTactics_AllyRecruitGoldBuffer: { after: "TargetChoice", min: 0, max: 5000 },
-  AICTactics_AllyGoldSharePercent: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_AllyMonthlyGivePercent: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_AllyArmySharePercent: { after: "TargetChoice", min: 0, max: 100 },
-  AICTactics_AllyReliefGates: { after: "TargetChoice", values: [true, false] },
-  AICTactics_AllyReliefKeep: { after: "TargetChoice", values: [true, false] },
-  AICTactics_AllyReliefMinMonths: { after: "TargetChoice", min: 0, max: 12 },
+  RecruitPolicy: { after: "RecruitProbAttackStrong", values: ["Native", "WeightedRoles"], vanilla: "Native" },
+  RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
+  RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
+  RecruitProbSortieStrong: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0 },
+  RecruitConditions: {
+    after: "RecruitProbAttackStrong", validate: validRecruitConditions, record: "character:custom", initial: [],
+    item: {
+      max: 8, entry: "character:condition_entry", hint: "character:no_conditions",
+      initial: { When: {}, Defense: 25, Raid: 25, Attack: 25, Sortie: 25 },
+      parts: [
+        { key: "When", name: "RecruitConditions_When", hint: "character:matches_always", parts: [
+          { key: "Strength", name: "RecruitConditions_Strength", values: recruitStrengths, initial: "Default", optional: true },
+          ...recruitFacts.map(key => ({ key, name: `RecruitConditions_${key}`, bool: true, initial: true, optional: true }))
+        ] },
+        ...recruitRoles.map(key => ({ key, name: `RecruitConditions_${key}`, min: 0, max: 100 }))
+      ]
+    }
+  },
+  DefRecruitComposition: { after: "RecruitProbAttackStrong", values: ["Native", "PreserveSlots"], vanilla: "Native" },
+  RecruitInitialDefenseMonths: { after: "RecruitProbAttackStrong", min: 0, max: 30, keywords: ["Native"], vanilla: "Native" },
+  RaidTargetPolicy: { after: "RaidUnitsBase", values: ["Native", "NearestReachable", "Opportunistic", "RandomNearby"], vanilla: "Native" },
+  RaidGroupCount: { after: "RaidUnitsBase", min: 1, max: 4, vanilla: 1 },
+  RaidMinGroupSize: { after: "RaidUnitsBase", min: 1, max: 256, vanilla: 4 },
+  RaidFocus: {
+    after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], vanilla: "Any", validate: validRaidFocus,
+    record: "character:percentages", initial: {}, hint: "character:rest_any_building",
+    parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
+  },
+  RaidRiskTolerance: { after: "RaidUnitsBase", values: ["Low", "Medium", "High"], vanilla: "Medium" },
+  RaidEnemyScope: { after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], vanilla: "PrimeTarget" },
+  SafeSiegePlacement: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  ActualSiegeResourcePayment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  CoordinatedSiegeHarassment: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  SiegeHarassMinEngines: { after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
+  LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64, vanilla: 0, ...tacticsSetting },
+  AICTactics_SiegeTowerCrew: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_PatrolOrders: { after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolFormation: { after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_PatrolSpacing: { after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
+  AICTactics_PatrolExtraGroups: { after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AICTactics_PatrolMinSize: { after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
+  AICTactics_PatrolRadius: { after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
+  AICTactics_SiegeScreen: { after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
+  AICTactics_SiegeScreenForward: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
+  AICTactics_SiegeScreenExtraGroups: { after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  AttackPreparation: { after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
+  AttackTargetPolicy: {
+    after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...targetChoices.slice(1)], vanilla: "Inherit",
+    validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },
+    parts: [
+      { key: "Choice", name: "AttackTargetPolicy_Choice", values: targetChoices, meanings: "AttackTargetPolicy" },
+      { key: "UntilDefeated", name: "AttackTargetPolicy_UntilDefeated", bool: true, initial: true, optional: true },
+      { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
+        hint: "character:uses_provocation_rules", parts: provocationParts(true) }
+    ]
+  },
+  AttackTargetCommitment: { after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default" },
+  AttackActivation: { after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
+  ProvocationRules: {
+    after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
+    initial: provocationDefaults, parts: provocationParts(false)
+  },
+  AICTactics_LordHuntRetarget: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_LordHuntSiege: { after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
+  AICTactics_LordHuntSwitchPercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
+  AICTactics_LordHuntShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
+  AICTactics_LordHuntSplitShare: { after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
+  AICTactics_AllyRelief: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoods: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyGoldKeep: { after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
+  AICTactics_AllyRecruitGoldBuffer: { after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
+  AICTactics_AllyGoldSharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
+  AICTactics_AllyMonthlyGivePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
+  AICTactics_AllyArmySharePercent: { after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
+  AICTactics_AllyReliefGates: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefKeep: { after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
+  AICTactics_AllyReliefMinMonths: { after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
   AIOxTethers_DisableInitialOxTether: { after: "TargetChoice", values: [0, 1], labels: ["False", "True"] },
   AIOxTethers_Logic: { after: "TargetChoice", values: [0, 1], labels: ["Native", "Dynamic"] },
   AIOxTethers_MaxOxTethers: { after: "TargetChoice", min: 0, max: Number.MAX_SAFE_INTEGER },
@@ -843,6 +895,15 @@ const optionalCharacterFields = {
   ])),
   Tunneler: { after: "Engineer", min: 0, max: 2499 }
 };
+
+// The AIC Tactics personality fields; the Plugins card switch covers them all.
+const aicTacticsFields = new Set(["RecruitPolicy", "RecruitProbSortieDefault", "RecruitProbSortieWeak",
+  "RecruitProbSortieStrong", "RecruitConditions", "DefRecruitComposition", "RecruitInitialDefenseMonths",
+  "AttackTargetPolicy", "AttackTargetCommitment", "AttackActivation", "ProvocationRules", "AttackPreparation",
+  "RaidTargetPolicy", "RaidGroupCount", "RaidMinGroupSize", "RaidFocus", "RaidRiskTolerance", "RaidEnemyScope",
+  "SafeSiegePlacement", "ActualSiegeResourcePayment", "CoordinatedSiegeHarassment", "SiegeHarassMinEngines",
+  "LargerSiegeForces", "SiegeForceMax"]);
+const isAicTacticsField = key => key.startsWith("AICTactics_") || aicTacticsFields.has(key);
 
 function isOptionalCharacterPath(path, key) {
   if (key === "Tunneler") return /^startTroops\.(normal|crusader|deathmatch)\.Tunneler$/.test(path);
@@ -860,74 +921,298 @@ function placeOptionalCharacterFields(flat) {
 }
 
 function optionalCharacterValueValid(field, value) {
-  if (value === undefined) return true;
-  if (field.values) return field.values.includes(value);
+  if (value === undefined || field.values?.includes(value) || field.keywords?.includes(value)) return true;
   if (field.validate) return field.validate(value);
+  if (field.values) return false;
   if (field.decimal) return Number.isFinite(value) && value >= field.min;
   return integerInRange(value, field.min, field.max);
 }
 
+// Whether every key and value type of an object or list has a control.
+function subvalueShapeKnown(spec, value) {
+  if (spec.item) return Array.isArray(value) && value.every(entry => subvalueShapeKnown(spec.item, entry));
+  if (spec.parts) return isRecord(value) && Object.entries(value).every(([key, item]) => {
+    const part = spec.parts.find(candidate => candidate.key === key);
+    return part !== undefined && subvalueShapeKnown(part, item);
+  });
+  if (spec.bool) return typeof value === "boolean";
+  if (spec.values) return value === null || typeof value !== "object";
+  return typeof value === "number";
+}
+
+const copyValue = value => JSON.parse(JSON.stringify(value));
+
+function choiceLabel(field, choice) {
+  const index = field.values?.indexOf(choice) ?? -1;
+  if (index === -1) return null;
+  const label = field.labels?.[index] ?? (typeof choice === "boolean" ? (choice ? "True" : "False") : choice);
+  return `options:${label}`;
+}
+
+// A dropdown over `choices`; `undefined` stands for an absent value, a
+// non-listed value of the file stays selectable and is flagged.
+function createChoiceSelect(field, choices, selected, emptyKey, recordKey) {
+  const select = document.createElement("select");
+  const all = choices.includes(selected) ? choices : [...choices, selected];
+  for (const choice of all) {
+    const option = new Option("", choice === undefined ? "" : typeof choice === "symbol" ? "record" : String(choice), false, Object.is(choice, selected));
+    const key = choice === undefined ? emptyKey : typeof choice === "symbol" ? recordKey : choiceLabel(field, choice);
+    if (!key) option.textContent = trCharacter("character:unsupported_value") + String(choice);
+    else if (field.vanilla !== undefined && Object.is(choice, field.vanilla)) {
+      globalThis.toolkitI18n.bindText(option, () => trCharacter("character:vanilla_value", { value: trCharacter(key) }));
+    } else {
+      option.textContent = trCharacter(key);
+      option.dataset.i18n = key;
+    }
+    select.appendChild(option);
+  }
+  select.choices = all;
+  return select;
+}
+
+function markInvalid(element, invalid) {
+  if (invalid) element.setAttribute("aria-invalid", "true");
+  else element.removeAttribute("aria-invalid");
+}
+
+function subvalueLabel(name) {
+  const label = document.createElement("span");
+  label.dataset.bidi = "text";
+  label.textContent = characterFieldLabel(name);
+  label.dataset.i18n = `fields:${name}`;
+  return label;
+}
+
+function subvalueButton(text, i18n, onclick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "characterSubvalueButton";
+  button.textContent = text;
+  button.dataset.i18nAttrs = `title=${i18n};aria-label=${i18n}`;
+  button.title = trCharacter(i18n);
+  button.setAttribute("aria-label", button.title);
+  button.onclick = onclick;
+  return button;
+}
+
+function subvalueHint(key) {
+  const hint = document.createElement("p");
+  hint.className = "characterSubvalueHint";
+  hint.textContent = trCharacter(key);
+  hint.dataset.i18n = key;
+  return hint;
+}
+
+// One labelled control per part of `owner`, the record being edited.
+function fillRecordBody(body, spec, owner, changed) {
+  body.replaceChildren();
+  const refill = () => fillRecordBody(body, spec, owner, changed);
+  const present = spec.parts.filter(part => !part.optional || Object.hasOwn(owner, part.key));
+  for (const part of present) body.appendChild(createSubvalueField(part, owner, changed, part.optional && (() => {
+    delete owner[part.key];
+    changed();
+    refill();
+  })));
+  const missing = spec.parts.filter(part => part.optional && !Object.hasOwn(owner, part.key));
+  if (spec.hint && present.length === 0) body.appendChild(subvalueHint(spec.hint));
+  if (missing.length === 0) return;
+  const add = document.createElement("select");
+  add.className = "characterSubvalueAdd";
+  add.dataset.i18nAttrs = "aria-label=character:add_value";
+  add.setAttribute("aria-label", trCharacter("character:add_value"));
+  const placeholder = new Option("+ " + trCharacter("character:add_value"), "", true, true);
+  globalThis.toolkitI18n.bindText(placeholder, () => "+ " + trCharacter("character:add_value"));
+  add.appendChild(placeholder);
+  for (const part of missing) {
+    const option = new Option(characterFieldLabel(part.name), part.key);
+    option.dataset.i18n = `fields:${part.name}`;
+    add.appendChild(option);
+  }
+  add.onchange = () => {
+    const part = missing.find(candidate => candidate.key === add.value);
+    if (!part) return;
+    owner[part.key] = copyValue(part.initial);
+    changed();
+    refill();
+  };
+  body.appendChild(add);
+}
+
+// List entries in file order, each with move and remove buttons.
+function fillListBody(body, spec, list, changed) {
+  body.replaceChildren();
+  const refill = () => fillListBody(body, spec, list, changed);
+  const move = (from, to) => {
+    list.splice(to, 0, ...list.splice(from, 1));
+    changed();
+    refill();
+  };
+  if (list.length === 0) body.appendChild(subvalueHint(spec.hint));
+  list.forEach((entry, index) => {
+    const group = document.createElement("div");
+    group.className = "characterSubvalues characterListEntry";
+    const head = document.createElement("div");
+    head.className = "characterListHead";
+    const title = document.createElement("span");
+    globalThis.toolkitI18n.bindText(title, () => trCharacter(spec.entry, { number: index + 1 }));
+    const up = subvalueButton("↑", "character:move_up", () => move(index, index - 1));
+    const down = subvalueButton("↓", "character:move_down", () => move(index, index + 1));
+    up.disabled = index === 0;
+    down.disabled = index === list.length - 1;
+    head.append(title, up, down, subvalueButton("−", "character:remove_value", () => {
+      list.splice(index, 1);
+      changed();
+      refill();
+    }));
+    const parts = document.createElement("div");
+    parts.className = "characterSubvalues";
+    fillRecordBody(parts, spec, entry, changed);
+    group.append(head, parts);
+    body.appendChild(group);
+  });
+  if (list.length < spec.max) body.appendChild(subvalueButton("+", "character:add_value", () => {
+    list.push(copyValue(spec.initial));
+    changed();
+    refill();
+  }));
+}
+
+function subvalueBody(spec, value, changed) {
+  const body = document.createElement("div");
+  body.className = "characterSubvalues";
+  if (spec.item) fillListBody(body, spec.item, value, changed);
+  else fillRecordBody(body, spec, value, changed);
+  return body;
+}
+
+function createSubvalueField(part, owner, changed, remove) {
+  const row = document.createElement("div");
+  row.className = "field";
+  const label = subvalueLabel(part.name);
+  label.title = part.key;
+  row.appendChild(label);
+  const value = owner[part.key];
+  const set = next => {
+    owner[part.key] = next;
+    changed();
+  };
+  let control;
+  if (part.parts || part.item) {
+    control = document.createElement("span");
+    row.classList.add("characterRecordField");
+  } else if (part.bool) {
+    control = document.createElement("input");
+    control.type = "checkbox";
+    control.checked = value === true;
+    control.onchange = () => set(control.checked);
+  } else if (part.values) {
+    control = createChoiceSelect(part, part.values, value, null, null);
+    control.onchange = () => set(control.choices[control.selectedIndex]);
+  } else {
+    control = document.createElement("input");
+    control.type = "text";
+    control.inputMode = "numeric";
+    control.title = `${part.min}–${part.max}`;
+    control.value = value ?? "";
+    control.onchange = () => {
+      const text = control.value.trim();
+      const next = text === "" ? NaN : Number(text);
+      markInvalid(control, !integerInRange(next, part.min, part.max));
+      set(next);
+    };
+    markInvalid(control, !integerInRange(value, part.min, part.max));
+  }
+  control.setAttribute("aria-label", characterFieldLabel(part.name));
+  control.dataset.i18nAttrs = `aria-label=fields:${part.name}`;
+  const actions = document.createElement("span");
+  actions.className = "characterSubvalueActions";
+  appendCharacterHelp(actions, part.name, part);
+  if (remove) actions.appendChild(subvalueButton("−", "character:remove_value", remove));
+  row.append(control, actions);
+  if (part.parts || part.item) row.appendChild(subvalueBody(part, value, changed));
+  return row;
+}
+
 function createOptionalCharacterInput(key, value, parent) {
   const field = optionalCharacterFields[key];
-  const inherit = key === "Tunneler" ? "character:inherit_starting_troops" : "character:module_setting";
-  const input = document.createElement(field.values ? "select" : field.validate ? "textarea" : "input");
-  const markValidity = valid => {
-    if (valid) input.removeAttribute("aria-invalid");
-    else input.setAttribute("aria-invalid", "true");
-  };
+  const inherit = key === "Tunneler" ? "character:inherit_starting_troops"
+    : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
+  const compound = Boolean(field.parts || field.item);
+  let body = null;
   const commit = next => {
     const valid = optionalCharacterValueValid(field, next);
-    markValidity(valid);
+    markInvalid(input, !valid);
+    if (body) markInvalid(body, !valid);
     if (!valid) return;
     if (next === undefined) delete parent[key];
     else parent[key] = next;
     updateHeaderInfo();
   };
-  input.dataset.optionalCharacterField = key;
-  input.setAttribute("aria-label", characterFieldLabel(key));
-  input.dataset.i18nAttrs = `aria-label=fields:${key}`;
-  markValidity(optionalCharacterValueValid(field, value));
+  const raw = compound && value !== null && typeof value === "object" && !subvalueShapeKnown(field, value);
+  let input;
 
-  if (field.values) {
-    const choices = [undefined, ...field.values];
-    if (!choices.includes(value)) choices.push(value);
-    for (const choice of choices) {
-      const index = field.values.indexOf(choice);
-      const label = field.labels?.[index] ?? (typeof choice === "boolean" ? (choice ? "True" : "False") : choice);
-      const i18n = choice === undefined ? inherit : `options:${label}`;
-      const known = choice === undefined || index !== -1;
-      const text = known ? trCharacter(i18n) : trCharacter("character:unsupported_value") + String(choice);
-      const option = new Option(text, choice === undefined ? "" : String(choice), false, Object.is(choice, value));
-      if (known) option.dataset.i18n = i18n;
-      input.appendChild(option);
-    }
-    input.onchange = () => commit(choices[input.selectedIndex]);
-    return input;
-  }
-
-  input.placeholder = trCharacter(inherit);
-  input.dataset.i18nAttrs += `;placeholder=${inherit}`;
-  if (field.validate) {
-    input.rows = 3;
-    input.dir = "ltr";
-    input.value = value === undefined ? "" : typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  if (field.values || (compound && !raw)) {
+    const record = Symbol("record");
+    const selected = compound && value !== null && typeof value === "object" ? record : value;
+    input = createChoiceSelect(field, [undefined, ...(field.values || []), ...(compound ? [record] : [])], selected, inherit, field.record);
+    // The sub-values of an object or list value, below the dropdown.
+    const showSubvalues = draft => {
+      const next = draft === null ? document.createElement("div") : subvalueBody(field, draft, () => commit(copyValue(draft)));
+      next.hidden = draft === null;
+      input.subvalues?.replaceWith(next);
+      input.subvalues = next;
+      body = draft === null ? null : next;
+    };
+    if (compound) showSubvalues(selected === record ? copyValue(value) : null);
     input.onchange = () => {
-      const text = input.value.trim();
-      if (text === "") return commit(undefined);
-      let next;
-      try { next = JSON.parse(text); } catch { next = text; }
-      commit(next);
+      const choice = input.choices[input.selectedIndex];
+      const draft = choice === record ? copyValue(field.initial) : null;
+      if (compound) showSubvalues(draft);
+      commit(draft === null ? choice : copyValue(draft));
     };
   } else {
-    input.type = "text";
-    input.inputMode = field.decimal ? "decimal" : "numeric";
-    input.title = field.max === undefined ? `≥ ${field.min}` : `${field.min}–${field.max}`;
-    input.value = value ?? "";
-    input.onchange = () => {
-      const text = input.value.trim();
-      commit(text === "" ? undefined : Number(text));
-    };
+    input = document.createElement(raw ? "textarea" : "input");
+    input.placeholder = trCharacter(inherit);
+    input.dataset.i18nAttrs = `placeholder=${inherit}`;
+    if (raw) {
+      // Keys without a control stay editable as JSON and are flagged.
+      input.rows = 3;
+      input.dir = "ltr";
+      input.value = JSON.stringify(value, null, 2);
+      input.onchange = () => {
+        const text = input.value.trim();
+        if (text === "") return commit(undefined);
+        let next;
+        try { next = JSON.parse(text); } catch { next = text; }
+        commit(next);
+      };
+    } else {
+      input.type = "text";
+      input.inputMode = field.decimal ? "decimal" : field.keywords ? "text" : "numeric";
+      input.title = field.max === undefined ? `≥ ${field.min}` : `${field.min}–${field.max}`;
+      input.value = value ?? "";
+      if (field.vanilla !== undefined) {
+        // The game's value, offered in the input's suggestion list.
+        const list = document.createElement("datalist");
+        list.id = `optionalCharacterValues_${key}`;
+        const option = new Option(String(field.vanilla), String(field.vanilla));
+        option.label = trCharacter("common:state.vanilla");
+        option.dataset.i18nAttrs = "label=common:state.vanilla";
+        list.appendChild(option);
+        input.setAttribute("list", list.id);
+        input.subvalues = list;
+      }
+      input.onchange = () => {
+        const text = input.value.trim();
+        commit(text === "" ? undefined : field.keywords?.includes(text) ? text : Number(text));
+      };
+    }
   }
+  input.dataset.optionalCharacterField = key;
+  input.setAttribute("aria-label", characterFieldLabel(key));
+  input.dataset.i18nAttrs = [input.dataset.i18nAttrs, `aria-label=fields:${key}`].filter(Boolean).join(";");
+  markInvalid(input, raw || !optionalCharacterValueValid(field, value));
+  if (body) markInvalid(body, !optionalCharacterValueValid(field, value));
   return input;
 }
 
@@ -958,7 +1243,7 @@ function prepareOutputData() {
   }
 
   if (!document.getElementById("toggleTactics").checked) {
-    for (const key of Object.keys(output.aic || {})) if (key.startsWith("AICTactics_")) delete output.aic[key];
+    for (const key of Object.keys(output.aic || {})) if (isAicTacticsField(key)) delete output.aic[key];
   }
   return omitInheritedTroopFields(output);
 }

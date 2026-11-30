@@ -30,6 +30,20 @@ positive_negative: Olumlu / olumsuz
 net_buildings: Net bina sayısı
 population_groups_of_16: Nüfus / 16 kişilik gruplar
 movement: Hareket
-module_setting: Module setting
 inherit_starting_troops: Varsayılan
 optional_override: Kurulu modülün varsayılanını kullanmak için alanı boş bırak. Girilen değer bu karaktere uygulanır.
+module_setting: Modül ayarı
+optional_vanilla: Oyunun davranışı için bu alanı boş bırakın. Girilen değer bu karaktere uygulanır.
+vanilla_value: '{{value}} (orijinal)'
+custom: Özel değerler
+percentages: Yüzdeler
+combined_rule: Birleşik kural
+condition_entry: Satır {{number}}
+no_conditions: 'Satır yok: güce göre paylar geçerli.'
+matches_always: 'Koşul yok: bu satır her zaman geçerli.'
+rest_any_building: 'Yüzde yok: akınlar herhangi bir binaya gider.'
+uses_provocation_rules: 'Bir şey eklenmedi: kışkırtma eşikleri geçerli.'
+add_value: Ekle
+move_up: Yukarı taşı
+move_down: Aşağı taşı
+remove_value: Kaldır

@@ -722,18 +722,123 @@ AIVTroops_Movement_FireThrower: >-
   ve «AIC ayarlarını kullan» etkin olmalıdır. Değişikliklerden sonra UCP'yi yeniden başlatıp yeni oyun açın.
 BuildingRepairInterval: Onarım kontrolleri arasındaki saniye. Smarter Buildings yapay zekâ onarımı açıkken geçerlidir.
 BuildingRepairMinimumGold: Yapay zekâ, hazine bu tutara ulaşana dek onarımı bekletir.
-RecruitPolicy: Ağırlıklı rollerde savunma, akın, saldırı ve huruç payları her güç düzeyinde toplam 100 olmalıdır.
-RecruitConditions: 'En çok sekiz kuraldan oluşan bir JSON dizisi gir. Her kuralda When ve toplamı 100 olan dört ağırlık bulunur. Örnek: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Ağırlıklı roller gerekir.'
-DefRecruitComposition: Ağırlıklı rollerde, savunma noktalarını korumak belirlenen birlik karışımını sürdürür.
-RecruitInitialDefenseMonths: Ağırlıklı rollerde sıfır, ilk savunma süresini atlar. Boş bırakırsan oyunun veya Legacy’nin süresi geçerli olur.
-RaidTargetPolicy: Grup sayısı, büyüklük, öncelik, risk veya düşmanları ayarlamak için oyunun kuralı dışında bir seçim yap.
-RaidFocus: Any, Food, Industry, HighValue veya {"Food":60,"HighValue":20} gibi bir JSON nesnesi gir. Toplam en çok 100 olabilir. NearestReachable için Any gerekir.
-SafeSiegePlacement: Erişilebilir yapım noktalarını seçer. Kaynak bedeli, eşgüdümlü taciz ve büyük kuşatma kuvvetleri için gereklidir.
-AttackTargetPolicy: Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random veya LastAggressor gir. JSON nesnesinde Choice ile UntilDefeated ya da LastAggressor için Provocation birleştirilebilir.
-ProvocationRules: ThreatPower ve LossPower (1–100000), WindowTicks (32–9600, 32’nin katı) ve CombatTicks (1–WindowTicks) içeren bir JSON nesnesi gir. AfterProvocation, LastAggressor veya HomeUnderThreat koşulu gerekir.
-AICTactics_LordHuntSwitchPercent: Saldırı sırasında hedef kaleyi değiştirmek için ordunun bu kadarı ayakta kalmalıdır.
-AICTactics_LordHuntSplitShare: Ana ordunun tam kuşatma yapılmayan kaleye gönderilen payı.
 Tunneler: AI Swapper’da başlangıç birliklerinin kaynağı bu karakter olmalıdır. 0–2499 gir. Karakterde veya başlatıcıda sayı ayarlanmazsa tünelci çıkmaz.
-AICTactics_PatrolOrders: İlkinden sonraki devriyeler de dahil olmak üzere tüm gruplar saldırı emri alabilir.
-AICTactics_PatrolFormation: Kanat öncü grubun yanında kalır, ayna karşı taraftan yaklaşır, ayrı rotalar grupları farklı yaklaşımlara dağıtır.
-AICTactics_PatrolSpacing: Kanat ve ayna düzeninde komşu devriye grupları arasındaki mesafe.
+RecruitPolicy: Bu lordun hangi askerleri alacağına nasıl karar verdiği.
+RecruitPolicy_Native: Oyunun asker alımı.
+RecruitPolicy_WeightedRoles: 'Dört paya göre asker alır: savunma, akın, saldırı ve çıkış.'
+RecruitProbSortieDefault: Normal güçte çıkış payı. Savunma, akın ve saldırı paylarıyla toplam 100 olmalı. Ağırlıklı roller gerekir; tek başına 0'dan büyük bir pay Ağırlıklı rollere geçer.
+RecruitProbSortieWeak: Zayıfken çıkış payı. Zayıfken dört pay toplam 100 olmalı. Ağırlıklı roller gerekir; tek başına 0'dan büyük bir pay Ağırlıklı rollere geçer.
+RecruitProbSortieStrong: Güçlüyken çıkış payı. Güçlüyken dört pay toplam 100 olmalı. Ağırlıklı roller gerekir; tek başına 0'dan büyük bir pay Ağırlıklı rollere geçer.
+RecruitConditions: Özel durumlar için paylar, örneğin kale tehdit altındayken savunucu almak. En fazla 8 satır; ilk uyan satır geçerli. Ağırlıklı roller gerekir.
+RecruitConditions_When: Listelenen tüm koşullar sağlandığında satır geçerli olur.
+RecruitConditions_Strength: Yalnızca bu güçte geçerli.
+RecruitConditions_HomeUnderThreat: 'İşaretli: yalnızca kaleye saldırılırken. İşaretsiz: yalnızca saldırı yokken.'
+RecruitConditions_AttackActive: 'İşaretli: yalnızca bu lordun saldırısı sürerken. İşaretsiz: yalnızca saldırı yokken.'
+RecruitConditions_DefenseIncomplete: 'İşaretli: yalnızca savunucu eksikken. İşaretsiz: yalnızca savunma tamken.'
+RecruitConditions_EquipmentSurplus: 'İşaretli: yalnızca kale savunmasından sonra bir birlik için tam teçhizat artarken. İşaretsiz: yalnızca bu fazla yokken.'
+RecruitConditions_Defense: Savunucuların payı. Bir satırın dört payı toplam 100.
+RecruitConditions_Raid: Akıncıların payı. Bir satırın dört payı toplam 100.
+RecruitConditions_Attack: Saldırı ordusunun payı. Bir satırın dört payı toplam 100.
+RecruitConditions_Sortie: Çıkış birliklerinin payı. Bir satırın dört payı toplam 100.
+DefRecruitComposition: Bu lordun her yeni savunucunun türünü nasıl seçtiği. Savunma noktalarını koru için Ağırlıklı roller gerekir.
+DefRecruitComposition_Native: Savunucu türünü oyun seçer.
+DefRecruitComposition_PreserveSlots: Savunucu alırken DefUnit1–DefUnit8 karışımını korur.
+RecruitInitialDefenseMonths: 'Başlangıçta lordun akın ve saldırıdan önce savunmasını doldurduğu aylar. 0 beklemeyi kaldırır. Native: oyunun zamanlayıcısı (6 ay ya da Legacy ayarı). Sayı için Ağırlıklı roller gerekir.'
+AttackTargetPolicy: Bu lordun hangi rakibe saldırdığı. Birleşik kural ayrıca rakipte ne kadar kalacağını ve kışkırtma eşiklerini belirler.
+AttackTargetPolicy_Inherit: Hedef seçimine göre oyunun seçimi.
+AttackTargetPolicy_InheritPerAttack: Oyunun seçimi, tüm saldırı boyunca korunur.
+AttackTargetPolicy_LowestPopulation: En az köylüsü olan rakip.
+AttackTargetPolicy_FewestTroops: En az askeri olan rakip.
+AttackTargetPolicy_LowestCombatPower: Ordusu en zayıf rakip.
+AttackTargetPolicy_Random: Her saldırı için rastgele bir rakip.
+AttackTargetPolicy_LastAggressor: Bu lorda en son saldıran oyuncu; yoksa oyunun seçimi.
+AttackTargetPolicy_Choice: Bu lordun saldırdığı rakip.
+AttackTargetPolicy_UntilDefeated: O oyuncu yenilene kadar rakipte kalır.
+AttackTargetPolicy_Provocation: Son saldıran için eşikler. Burada eklenmeyen değerler kışkırtma eşiklerinden gelir.
+AttackTargetCommitment: Bu lordun seçilen rakipte ne kadar kaldığı. Eski alan; birleşik hedef kuralı onun yerini alır.
+AttackTargetCommitment_Default: Oyundaki gibi ya da hedef kuralının dediği gibi.
+AttackTargetCommitment_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
+AttackTargetCommitment_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
+AttackActivation: Bu lordun ne zaman saldırmaya başladığı.
+AttackActivation_Immediate: Oyundaki gibi saldırır ve akın eder.
+AttackActivation_AfterProvocation: Bir oyuncu askerlerine zarar verene kadar saldırı ya da akın yok; sonra maçın sonuna kadar.
+ProvocationRules: Kışkırtmadan sonra, Son saldıran ve Kale tehdit altında satırları için bu lorda yapılan neyin saldırı sayıldığı. Bunlar olmadan yalnızca orijinal değerler kabul edilir.
+ProvocationRules_ThreatPower: Kalesinde çatışma sayılan düşman savaş gücü. 1–100000.
+ProvocationRules_CombatTicks: Böyle bir çatışmanın ne kadar sürmesi gerektiği. 1–9600, en fazla zaman aralığı kadar.
+ProvocationRules_LossPower: Zaman aralığında kaybetmesi gereken savaş gücü. 1–100000.
+ProvocationRules_WindowTicks: İki kontrolün zaman aralığı. 32–9600, 32'nin katı.
+AttackPreparation: Bu lordun saldırırken bir sonraki dalgayı toplayıp toplamadığı.
+AttackPreparation_Native: 'Oyundaki gibi: sonraki dalga saldırıdan sonra hazırlanır.'
+AttackPreparation_DuringAttack: Ordu saldırırken evde bir sonraki dalgayı hazırlar; saldırının hedefini korur.
+RaidTargetPolicy: Bu lordun akıncılarının hangi binalara gittiği.
+RaidTargetPolicy_Native: Oyunun akınları; diğer akın alanları etkisizdir.
+RaidTargetPolicy_NearestReachable: Akıncıların ulaşabildiği en yakın binaya akın eder.
+RaidTargetPolicy_Opportunistic: Zayıf savunulan binalara, önceliklere ve risk toleransına göre akın eder.
+RaidTargetPolicy_RandomNearby: Ulaşılabilir rastgele bir binaya, sonra yakınındaki binalara akın eder.
+RaidGroupCount: Akın birliklerini en fazla 4 gruba böler. Ek asker almaz. Orijinal dışında bir akın hedefi seçimi gerekir.
+RaidMinGroupSize: Bir akın grubunun yola çıkmadan önce gereken asker sayısı. Orijinal dışında bir akın hedefi seçimi gerekir.
+RaidFocus: Akınların hangi tür binaları tercih ettiği. Yüzdeler tür başına pay verir, toplam en fazla 100; kalan herhangi bir binaya gider. Fırsata göre ya da Rastgele yakın hedef akınları gerekir.
+RaidFocus_Any: Herhangi bir bina.
+RaidFocus_Food: Çiftlikler ve yiyecek binaları.
+RaidFocus_Industry: Kaynak ve üretim binaları.
+RaidFocus_HighValue: Değerli binalar.
+RaidRiskTolerance: Akıncıların bir binanın yakınında ne kadar savunmayı kabul ettiği. Orijinal dışında bir akın hedefi seçimi gerekir.
+RaidRiskTolerance_Low: Savunulan binalardan kaçınır.
+RaidRiskTolerance_Medium: Yakında biraz savunmayı kabul eder.
+RaidRiskTolerance_High: Yakında güçlü savunmayı kabul eder.
+RaidEnemyScope: Bu lordun kime akın ettiği. Ordunun hedefini değiştirmez. Orijinal dışında bir akın hedefi seçimi gerekir.
+RaidEnemyScope_PrimeTarget: Ordunun saldırdığı rakibe akın eder.
+RaidEnemyScope_AnyEnemy: Herhangi bir düşmana akın eder.
+SafeSiegePlacement: Kendi askerlerini kuşatma aracı inşa alanlarından uzak tutar. Kuşatma ödemesi, eşgüdümlü taciz ve daha büyük kuşatma kuvveti buna ihtiyaç duyar ve onu açar.
+ActualSiegeResourcePayment: Kuşatma araçları inşa edilmeden önce malzeme ve altınlarını öder.
+CoordinatedSiegeHarassment: Kuşatma araçlarını toplar ve ulaşılabilir hedeflere birlikte gönderir.
+SiegeHarassMinEngines: Taciz grubu yola çıkmadan önce hazır kuşatma aracı sayısı. Eşgüdümlü kuşatma tacizi gerekir.
+LargerSiegeForces: Boşta mühendis kaldıkça daha fazla kuşatma aracı yapar.
+SiegeForceMax: 'Aynı anda en fazla kuşatma aracı. 0: boştaki mühendislerin izin verdiği kadar. Daha büyük kuşatma kuvveti gerekir.'
+AICTactics_PatrolOrders: Hangi devriye gruplarının saldırıya katıldığı.
+AICTactics_PatrolOrders_Native: 'Oyundaki gibi: yalnızca ilk devriye grubu saldırıya katılır.'
+AICTactics_PatrolOrders_AllGroups: Her devriye grubu saldırıya katılır.
+AICTactics_PatrolFormation: İlkinden sonraki devriye gruplarının nereye gittiği. Tüm gruplar gerekir.
+AICTactics_PatrolFormation_Native: Her grup kendi yolunu bulur, oyundaki gibi.
+AICTactics_PatrolFormation_Wing: İlk grubun yanında bir hat halinde.
+AICTactics_PatrolFormation_Mirror: Hedef kalenin iç kulesinin öbür yanında.
+AICTactics_PatrolFormation_Routes: Hedef kalenin çevresinde ve önünde.
+AICTactics_PatrolSpacing: Kanat ve Ayna düzeninde devriye grupları arasındaki kare sayısı.
+AICTactics_PatrolExtraGroups: Saldırı sırasında ayrılan ek devriye grupları. 0 lordun kendi gruplarını korur.
+AICTactics_PatrolMinSize: Bir bölünmenin bırakabileceği en küçük grup. Ek devriye ve eskort gruplarına uygulanır.
+AICTactics_PatrolRadius: Ayrı rotalar halkasının hedef kaleye uzaklığı. 12 oyunun devriye halkasıdır.
+AICTactics_SiegeScreen: Kuşatma sırasında kuşatma eskortunun durduğu yer.
+AICTactics_SiegeScreen_Native: Kuşatma eskortu oyundaki gibi toplanır.
+AICTactics_SiegeScreen_EngineApproach: Kuşatma eskortu çalışan kuşatma araçlarının önünde durur.
+AICTactics_SiegeScreenForward: Yakın dövüş eskortunun durduğu, araçların önündeki kare sayısı. Kuşatma araçlarının önü gerekir.
+AICTactics_SiegeScreenExtraGroups: Her biri kendi aracında ek eskort grupları. 0 lordun kendi gruplarını korur. Kuşatma araçlarının önü gerekir.
+AICTactics_SiegeTowerCrew: Eskort askerlerinin kuşatma kulelerine binip binmediği.
+AICTactics_SiegeTowerCrew_true: Eskort askerleri bu lordun kuşatma kulelerine biner.
+AICTactics_SiegeTowerCrew_false: Oyundaki gibi.
+AICTactics_LordHuntRetarget: Bu lordun bir müttefik kalesinde saklanan insan lordu takip edip etmediği.
+AICTactics_LordHuntRetarget_true: Lordun saklandığı kaleyi kuşatır.
+AICTactics_LordHuntRetarget_false: 'Oyundaki gibi: lordun kendi kalesine saldırır.'
+AICTactics_LordHuntSiege: Ordu bölündüğünde tam kuşatmanın hangi kaleye gittiği. Kaçan lordu takip et gerekir.
+AICTactics_LordHuntSiege_HidingCastle: Tam kuşatma lordun saklandığı kaleye gider.
+AICTactics_LordHuntSiege_HomeCastle: Tam kuşatma lordun kendi kalesine gider.
+AICTactics_LordHuntSwitchPercent: Saldırıda kaleyi yalnızca ordunun bu yüzdesi kaldıysa değiştirir. Kaçan lordu takip et gerekir.
+AICTactics_LordHuntShare: 'Yol açıldığında insan lorda giden ordu yüzdesi. 0: av yok, oyundaki gibi.'
+AICTactics_LordHuntSplitShare: Tam kuşatma almayan kaleye gönderilen ordu yüzdesi. Kaçan lordu takip et gerekir.
+AICTactics_AllyRelief: Bu lordun müttefiklere askerle yardım edip etmediği.
+AICTactics_AllyRelief_true: Boştaki saldırı ordusunun bir kısmını saldırı altındaki müttefike ve bir insan müttefik istediğinde gönderir.
+AICTactics_AllyRelief_false: 'Oyundaki gibi: istediğinizde tüm saldırı askerleri, yapay zekâ müttefiklerine hiçbir şey.'
+AICTactics_AllyArmySharePercent: Yardım olarak gönderilen boştaki saldırı ordusu yüzdesi. 0 istense de kimseyi göndermez. Müttefiklere birlik gönder gerekir.
+AICTactics_AllyReliefMinMonths: 'Müttefik sakinleşince yardımın en az kaldığı ay. 0: sakin bir aydan sonra eve döner. Müttefiklere birlik gönder gerekir.'
+AICTactics_AllyReliefGates: Müttefikin kapılarının bu lordun yardımına açılıp açılmadığı. Müttefiklere birlik gönder gerekir.
+AICTactics_AllyReliefGates_true: Müttefikin kapalı kapısı yardıma açılır.
+AICTactics_AllyReliefGates_false: Kapılar olduğu gibi kalır.
+AICTactics_AllyReliefKeep: Bu lordun yardımının durduğu yer. Müttefiklere birlik gönder gerekir.
+AICTactics_AllyReliefKeep_true: Müttefikin iç kulesinde, oyunun yardımı gibi.
+AICTactics_AllyReliefKeep_false: İç kulenin girişinde.
+AICTactics_AllyGoods: Bu lordun müttefiklerle mal ve altın paylaşıp paylaşmadığı.
+AICTactics_AllyGoods_true: Yapay zekâ müttefikleriyle mal ve altın takas eder, isteyen insan müttefike altın gönderir.
+AICTactics_AllyGoods_false: Oyundaki gibi.
+AICTactics_AllyGoldKeep: Bu lordun bir şey vermeden önce, istense bile, elinde tuttuğu altın. Müttefiklere malzeme gönder gerekir.
+AICTactics_AllyRecruitGoldBuffer: Zayıf ya da tehdit altındayken müttefikler ona asker alma altın eşiği artı bu kadar altın verir. Müttefiklere malzeme gönder gerekir.
+AICTactics_AllyGoldSharePercent: Artan altınının istenmeden hediyeye eklenen yüzdesi. 0 hiçbir şey eklemez. Müttefiklere malzeme gönder gerekir.
+AICTactics_AllyMonthlyGivePercent: 'Altın dahil her maldan ayda verdiği yüzde. 100: aylık sınır yok. Müttefiklere malzeme gönder gerekir.'

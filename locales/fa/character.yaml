@@ -30,6 +30,20 @@ positive_negative: مثبت / منفی
 net_buildings: خالص ساختمان‌ها
 population_groups_of_16: جمعیت / گروه‌های ۱۶تایی
 movement: حرکت
-module_setting: Module setting
 inherit_starting_troops: پیش‌فرض
 optional_override: برای استفاده از پیش‌فرض ماژول نصب‌شده، کادر را خالی بگذارید. مقدار تعیین‌شده برای همین شخصیت اعمال می‌شود.
+module_setting: تنظیم ماژول
+optional_vanilla: برای رفتار خود بازی این فیلد را خالی بگذارید. مقدار واردشده برای این شخصیت اعمال می‌شود.
+vanilla_value: '{{value}} (اصلی)'
+custom: مقادیر دلخواه
+percentages: درصدها
+combined_rule: قاعدهٔ ترکیبی
+condition_entry: ردیف {{number}}
+no_conditions: 'ردیفی نیست: سهم‌های هر حالت قدرت اعمال می‌شوند.'
+matches_always: 'شرطی نیست: این ردیف همیشه اعمال می‌شود.'
+rest_any_building: 'درصدی نیست: تاخت‌وتازها به هر ساختمانی می‌روند.'
+uses_provocation_rules: 'چیزی افزوده نشده: آستانه‌های تحریک اعمال می‌شوند.'
+add_value: افزودن
+move_up: بالاتر
+move_down: پایین‌تر
+remove_value: حذف

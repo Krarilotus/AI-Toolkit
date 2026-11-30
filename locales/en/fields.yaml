@@ -282,3 +282,23 @@ AICTactics_AllyReliefGates: Open allied gates for relief troops
 AICTactics_AllyReliefKeep: Station relief on allied keeps
 AICTactics_AllyReliefMinMonths: Minimum relief stay (months)
 Tunneler: Tunneler
+ProvocationRules_ThreatPower: Threat power
+ProvocationRules_CombatTicks: Fight duration (ticks)
+ProvocationRules_LossPower: Loss power
+ProvocationRules_WindowTicks: Time window (ticks)
+AttackTargetPolicy_Choice: Opponent
+AttackTargetPolicy_UntilDefeated: Until defeated
+AttackTargetPolicy_Provocation: Provocation thresholds
+RaidFocus_Food: Food (%)
+RaidFocus_Industry: Industry (%)
+RaidFocus_HighValue: High value (%)
+RecruitConditions_When: Conditions
+RecruitConditions_Strength: Strength
+RecruitConditions_HomeUnderThreat: Home under threat
+RecruitConditions_AttackActive: Attack under way
+RecruitConditions_DefenseIncomplete: Defense incomplete
+RecruitConditions_EquipmentSurplus: Equipment surplus
+RecruitConditions_Defense: Defense (%)
+RecruitConditions_Raid: Raid (%)
+RecruitConditions_Attack: Attack (%)
+RecruitConditions_Sortie: Sortie (%)

@@ -89,3 +89,15 @@ AfterProvocation: Provokáció után
 Dynamic: Dinamikus
 Run: Futás
 Walk: Gyaloglás
+Inherit: A játék választása
+InheritPerAttack: A játék választása, támadásonként
+LowestPopulation: Legkisebb népesség
+FewestTroops: Legkevesebb csapat
+LowestCombatPower: Leggyengébb sereg
+Random: Véletlen
+LastAggressor: Utolsó támadó
+Food: Élelem
+Industry: Ipar
+HighValue: Értékes épületek
+Weak: Gyenge
+Strong: Erős

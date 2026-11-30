@@ -854,18 +854,123 @@ AIVTroops_Movement_FireThrower: >-
   indítsa újra az UCP-t és kezdjen új mérkőzést.
 BuildingRepairInterval: Másodpercek az ellenőrzések között. A Smarter Buildings MI-javításának bekapcsolásakor érvényes.
 BuildingRepairMinimumGold: Az MI akkor javít, ha a kincstár eléri ezt az összeget.
-RecruitPolicy: Súlyozott szerepeknél a védelem, portya, támadás és kitörés összege minden erőszinten 100 legyen.
-RecruitConditions: 'Legfeljebb nyolc szabályt írj JSON-tömbbe. Minden szabályban legyen When és négy, összesen 100-at adó súly. Példa: [{"When":{"HomeUnderThreat":true},"Defense":70,"Raid":0,"Attack":20,"Sortie":10}]. Súlyozott szerepek szükségesek.'
-DefRecruitComposition: Súlyozott szerepeknél a védőhelyek megőrzése megtartja a megadott egységösszetételt.
-RecruitInitialDefenseMonths: Súlyozott szerepeknél a nulla kihagyja a kezdeti védelmi időt. Üresen a játék vagy a Legacy időzítője érvényes.
-RaidTargetPolicy: A csapatok, a célpontok, a kockázat vagy az ellenfelek beállításához válassz a játékétól eltérő szabályt.
-RaidFocus: Adj meg Any, Food, Industry vagy HighValue értéket, esetleg JSON-objektumot, például {"Food":60,"HighValue":20}. Az összeg legfeljebb 100. A NearestReachable csak Any értékkel működik.
-SafeSiegePlacement: Elérhető építési helyeket választ. A nyersanyagfizetéshez, az összehangolt tűzhöz és a nagyobb ostromsereghez szükséges.
-AttackTargetPolicy: Adj meg Inherit, InheritPerAttack, LowestPopulation, FewestTroops, LowestCombatPower, Random vagy LastAggressor értéket. JSON-objektumban a Choice mellé UntilDefeated, illetve LastAggressor esetén Provocation is írható.
-ProvocationRules: Adj meg JSON-objektumot ThreatPower és LossPower (1–100000), WindowTicks (32–9600, 32 többszöröse) és CombatTicks (1–WindowTicks) mezőkkel. AfterProvocation, LastAggressor vagy HomeUnderThreat feltétel szükséges.
-AICTactics_LordHuntSwitchPercent: Támadás közben a sereg ekkora részének életben kell maradnia a célvár váltásához.
-AICTactics_LordHuntSplitShare: A főseregnek a teljes ostromot elkerülő várhoz küldött része.
 Tunneler: Az AI Swapperben ez a karakter legyen a kezdőcsapatok forrása. Az érték 0–2499. Ha a karakter és az indító sem ad meg létszámot, alagútásó nem jelenik meg.
-AICTactics_PatrolOrders: Minden járőr kaphat támadási parancsot, az elsőn túli csoportok is.
-AICTactics_PatrolFormation: A szárny az első csoport mellett halad, a tükörkép a túloldalról érkezik, a külön útvonalak pedig más megközelítéseket használnak.
-AICTactics_PatrolSpacing: A szomszédos járőrök távolsága szárny- és tüköralakzatban.
+RecruitPolicy: Hogyan dönti el ez a lord, milyen csapatokat toboroz.
+RecruitPolicy_Native: A játék toborzása.
+RecruitPolicy_WeightedRoles: 'Négy arány szerint toboroz: védelem, portya, támadás és kitörés.'
+RecruitProbSortieDefault: Kitörési arány normál erőnél. A védelmi, portya- és támadási aránnyal együtt 100-nak kell lennie. Súlyozott szerepek kell hozzá; egy 0-nál nagyobb arány önmagában Súlyozott szerepekre vált.
+RecruitProbSortieWeak: Kitörési arány gyengeségnél. A négy arány gyengeségnél 100 kell legyen. Súlyozott szerepek kell hozzá; egy 0-nál nagyobb arány önmagában Súlyozott szerepekre vált.
+RecruitProbSortieStrong: Kitörési arány erőnél. A négy arány erőnél 100 kell legyen. Súlyozott szerepek kell hozzá; egy 0-nál nagyobb arány önmagában Súlyozott szerepekre vált.
+RecruitConditions: Arányok különleges helyzetekre, például védők toborzása, amíg a vár veszélyben van. Legfeljebb 8 sor; az első illeszkedő sor érvényes. Súlyozott szerepek kell hozzá.
+RecruitConditions_When: A sor akkor érvényes, ha minden felsorolt feltétel teljesül.
+RecruitConditions_Strength: Csak ennél az erőnél érvényes.
+RecruitConditions_HomeUnderThreat: 'Bejelölve: csak amíg a várat támadják. Jelöletlenül: csak amíg nem.'
+RecruitConditions_AttackActive: 'Bejelölve: csak amíg e lord támadása folyik. Jelöletlenül: csak támadás nélkül.'
+RecruitConditions_DefenseIncomplete: 'Bejelölve: csak amíg védők hiányoznak. Jelöletlenül: csak teljes védelemnél.'
+RecruitConditions_EquipmentSurplus: 'Bejelölve: csak ha a vár védelme után egy csapatnyi teljes felszerelés megmarad. Jelöletlenül: csak többlet nélkül.'
+RecruitConditions_Defense: A védők aránya. Egy sor négy aránya 100.
+RecruitConditions_Raid: A portyázók aránya. Egy sor négy aránya 100.
+RecruitConditions_Attack: A támadó sereg aránya. Egy sor négy aránya 100.
+RecruitConditions_Sortie: A kitörő csapatok aránya. Egy sor négy aránya 100.
+DefRecruitComposition: Hogyan választja ez a lord az új védők típusát. A Védőhelyek megőrzéséhez Súlyozott szerepek kell.
+DefRecruitComposition_Native: A védő típusát a játék választja.
+DefRecruitComposition_PreserveSlots: Megtartja a DefUnit1–DefUnit8 keverékét a védők toborzásakor.
+RecruitInitialDefenseMonths: 'Hónapok a kezdetén, amíg a lord feltölti védelmét portyák és támadások előtt. 0 megszünteti a várakozást. Native: a játék időzítője (6 hónap vagy a Legacy beállítása). Számhoz Súlyozott szerepek kell.'
+AttackTargetPolicy: Melyik ellenfelet támadja ez a lord. Az összetett szabály azt is megadja, meddig marad az ellenfélnél, és a provokációs küszöböket.
+AttackTargetPolicy_Inherit: A játék választása a célpontválasztás szerint.
+AttackTargetPolicy_InheritPerAttack: A játék választása, az egész támadásra megtartva.
+AttackTargetPolicy_LowestPopulation: A legkevesebb paraszttal bíró ellenfél.
+AttackTargetPolicy_FewestTroops: A legkevesebb csapattal bíró ellenfél.
+AttackTargetPolicy_LowestCombatPower: A leggyengébb seregű ellenfél.
+AttackTargetPolicy_Random: Minden támadáshoz véletlen ellenfél.
+AttackTargetPolicy_LastAggressor: Az utolsó játékos, aki megtámadta ezt a lordot; különben a játék választása.
+AttackTargetPolicy_Choice: Az ellenfél, akit ez a lord támad.
+AttackTargetPolicy_UntilDefeated: Az ellenfélnél marad, amíg azt a játékost le nem győzik.
+AttackTargetPolicy_Provocation: Küszöbök az Utolsó támadóhoz. Az itt nem hozzáadott értékek a provokációs küszöbökből jönnek.
+AttackTargetCommitment: Meddig marad ez a lord a választott ellenfélnél. Régebbi mező; az összetett célzási szabály helyettesíti.
+AttackTargetCommitment_Default: Ahogy a játék, vagy ahogy a célzási szabály mondja.
+AttackTargetCommitment_PerAttack: Egy ellenfelet tart az egész támadás alatt.
+AttackTargetCommitment_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
+AttackActivation: Mikor kezd támadni ez a lord.
+AttackActivation_Immediate: Úgy támad és portyázik, ahogy a játék.
+AttackActivation_AfterProvocation: Nincs támadás vagy portya, amíg egy játékos nem sebzi a csapatait; utána a meccs végéig.
+ProvocationRules: Mi számít támadásnak e lord ellen a Provokáció után, az Utolsó támadó és a Vár veszélyben sorok számára. Ezek nélkül csak az eredeti értékek elfogadottak.
+ProvocationRules_ThreatPower: Ellenséges harcerő a vára mellett, ami harcnak számít. 1–100000.
+ProvocationRules_CombatTicks: Meddig kell tartania egy ilyen harcnak. 1–9600, legfeljebb az időablak.
+ProvocationRules_LossPower: Harcerő, amit az időablakon belül el kell veszítenie. 1–100000.
+ProvocationRules_WindowTicks: A két ellenőrzés időablaka. 32–9600, 32 többszöröse.
+AttackPreparation: Felállítja-e ez a lord a következő hullámot támadás közben.
+AttackPreparation_Native: 'Ahogy a játék: a következő hullám a támadás után készül.'
+AttackPreparation_DuringAttack: Otthon felkészít egy következő hullámot, amíg a sereg támad; a támadás célját megtartja.
+RaidTargetPolicy: Mely épületekre mennek e lord portyázói.
+RaidTargetPolicy_Native: A játék portyái; a többi portyamező hatástalan.
+RaidTargetPolicy_NearestReachable: A legközelebbi elérhető épületet portyázza.
+RaidTargetPolicy_Opportunistic: Gyengén védett épületeket portyáz, a prioritások és a kockázattűrés szerint.
+RaidTargetPolicy_RandomNearby: Egy véletlen elérhető épületet portyáz, majd a közeli épületeket.
+RaidGroupCount: Legfeljebb 4 csoportra osztja a portyázókat. Nem toboroz plusz csapatot. Eredetitől eltérő portyacél-választás kell hozzá.
+RaidMinGroupSize: Ennyi csapat kell egy portyacsoportnak indulás előtt. Eredetitől eltérő portyacél-választás kell hozzá.
+RaidFocus: Milyen épületeket részesítenek előnyben a portyák. A százalékok fajtánként arányt adnak, összesen legfeljebb 100; a maradék bármely épületre megy. Alkalom szerint vagy Véletlen közeli cél portyák kellenek hozzá.
+RaidFocus_Any: Bármely épület.
+RaidFocus_Food: Tanyák és élelmiszer-épületek.
+RaidFocus_Industry: Nyersanyag- és termelő épületek.
+RaidFocus_HighValue: Értékes épületek.
+RaidRiskTolerance: Mennyi védelmet fogadnak el a portyázók egy épület közelében. Eredetitől eltérő portyacél-választás kell hozzá.
+RaidRiskTolerance_Low: Kerüli a védett épületeket.
+RaidRiskTolerance_Medium: Némi közeli védelmet elfogad.
+RaidRiskTolerance_High: Erős közeli védelmet is elfogad.
+RaidEnemyScope: Kit portyáz ez a lord. A sereg célját nem változtatja. Eredetitől eltérő portyacél-választás kell hozzá.
+RaidEnemyScope_PrimeTarget: Azt az ellenfelet portyázza, akit a sereg támad.
+RaidEnemyScope_AnyEnemy: Bármely ellenséget portyáz.
+SafeSiegePlacement: Saját csapatait távol tartja az ostromgépek építési helyeitől. Az ostrom fizetése, az összehangolt ostromtűz és a nagyobb ostromsereg igényli és bekapcsolja.
+ActualSiegeResourcePayment: Az ostromgépek az építés előtt anyagba és aranyba kerülnek.
+CoordinatedSiegeHarassment: Összegyűjti az ostromgépeket, és együtt küldi őket elérhető célokra.
+SiegeHarassMinEngines: Kész ostromgépek, mielőtt egy zaklatócsoport elindul. Összehangolt ostromtűz kell hozzá.
+LargerSiegeForces: Több ostromgépet épít, amíg vannak szabad mérnökök.
+SiegeForceMax: 'Legtöbb ostromgép egyszerre. 0: amennyit a szabad mérnökök engednek. Nagyobb ostromsereg kell hozzá.'
+AICTactics_PatrolOrders: Mely járőrcsoportok csatlakoznak a támadáshoz.
+AICTactics_PatrolOrders_Native: 'Ahogy a játék: csak az első járőrcsoport csatlakozik.'
+AICTactics_PatrolOrders_AllGroups: Minden járőrcsoport csatlakozik a támadáshoz.
+AICTactics_PatrolFormation: Hová mennek a járőrcsoportok az első után. Minden csoport kell hozzá.
+AICTactics_PatrolFormation_Native: Minden csoport maga keres utat, ahogy a játékban.
+AICTactics_PatrolFormation_Wing: Vonalban az első csoport mellett.
+AICTactics_PatrolFormation_Mirror: A célpont lakótornyának túloldalán.
+AICTactics_PatrolFormation_Routes: A célvár körül és előtt.
+AICTactics_PatrolSpacing: Mezők a járőrcsoportok között Szárny és Tükrözött alakzatban.
+AICTactics_PatrolExtraGroups: Támadás közben leváló plusz járőrcsoportok. 0 a lord saját csoportjait tartja.
+AICTactics_PatrolMinSize: A legkisebb csoport, amit egy szétválás hagyhat. Plusz járőr- és kíséretcsoportokra vonatkozik.
+AICTactics_PatrolRadius: A Külön útvonalak gyűrű távolsága a célvártól. 12 a játék járőrgyűrűje.
+AICTactics_SiegeScreen: Hol áll az ostromkíséret ostrom közben.
+AICTactics_SiegeScreen_Native: Az ostromkíséret úgy gyűlik, ahogy a játékban.
+AICTactics_SiegeScreen_EngineApproach: Az ostromkíséret a dolgozó ostromgépek előtt áll.
+AICTactics_SiegeScreenForward: Mezők a gépek előtt, ahol a közelharci kíséret áll. Az ostromgépek előtt kell hozzá.
+AICTactics_SiegeScreenExtraGroups: Plusz kíséretcsoportok, mindegyik a saját gépénél. 0 a lord saját csoportjait tartja. Az ostromgépek előtt kell hozzá.
+AICTactics_SiegeTowerCrew: Utaznak-e kísérőcsapatok az ostromtornyokban.
+AICTactics_SiegeTowerCrew_true: A kísérőcsapatok beszállnak e lord ostromtornyaiba.
+AICTactics_SiegeTowerCrew_false: Ahogy a játék.
+AICTactics_LordHuntRetarget: Követi-e ez a lord az emberi lordot, aki egy szövetséges várában bújik el.
+AICTactics_LordHuntRetarget_true: Ostromolja a várat, ahol a lord rejtőzik.
+AICTactics_LordHuntRetarget_false: 'Ahogy a játék: a lord saját várát támadja.'
+AICTactics_LordHuntSiege: Melyik vár kapja a teljes ostromot, ha a sereg kettéválik. Menekülő lord üldözése kell hozzá.
+AICTactics_LordHuntSiege_HidingCastle: A teljes ostrom a várra megy, ahol a lord rejtőzik.
+AICTactics_LordHuntSiege_HomeCastle: A teljes ostrom a lord saját várára megy.
+AICTactics_LordHuntSwitchPercent: Támadás közben csak akkor vált várat, ha a sereg ennyi százaléka megmaradt. Menekülő lord üldözése kell hozzá.
+AICTactics_LordHuntShare: 'A sereg hány százaléka megy az emberi lordra, amint az út nyitva. 0: nincs vadászat, ahogy a játékban.'
+AICTactics_LordHuntSplitShare: A sereg százaléka, amely a teljes ostrom nélküli várhoz megy. Menekülő lord üldözése kell hozzá.
+AICTactics_AllyRelief: Segít-e ez a lord csapatokkal a szövetségeseknek.
+AICTactics_AllyRelief_true: A tétlen támadó sereg egy részét a megtámadott szövetségeshez küldi, és ha egy emberi szövetséges kéri.
+AICTactics_AllyRelief_false: 'Ahogy a játék: kérésre minden támadó csapat, MI-szövetségesnek semmi.'
+AICTactics_AllyArmySharePercent: A tétlen támadó sereg segítségül küldött százaléka. 0 senkit sem küld, kérésre sem. Csapatok küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyReliefMinMonths: 'Hány hónapig marad legalább a segítség, ha a szövetségesnél nyugalom van. 0: egy nyugodt hónap után haza. Csapatok küldése a szövetségeseknek kell hozzá.'
+AICTactics_AllyReliefGates: Kinyílnak-e a szövetséges kapui e lord segítségének. Csapatok küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyReliefGates_true: A szövetséges zárt kapuja kinyílik a segítségnek.
+AICTactics_AllyReliefGates_false: A kapuk úgy maradnak, ahogy vannak.
+AICTactics_AllyReliefKeep: Hol áll e lord segítsége. Csapatok küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyReliefKeep_true: A szövetséges lakótornyán, ahogy a játék segítsége.
+AICTactics_AllyReliefKeep_false: A lakótorony bejáratánál.
+AICTactics_AllyGoods: Megosztja-e ez a lord az árukat és az aranyat a szövetségesekkel.
+AICTactics_AllyGoods_true: Árut és aranyat cserél MI-szövetségesekkel, és aranyat küld a kérő emberi szövetségesnek.
+AICTactics_AllyGoods_false: Ahogy a játék.
+AICTactics_AllyGoldKeep: Arany, amit ez a lord megtart, mielőtt bármit odaad, kérésre is. Áruk küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyRecruitGoldBuffer: Ha gyenge vagy veszélyben van, a szövetségesek aranyat adnak neki a toborzás aranyküszöbéig plusz ennyit. Áruk küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyGoldSharePercent: Szabad aranyának hány százalékát teszi kérés nélkül egy ajándékhoz. 0 semmit. Áruk küldése a szövetségeseknek kell hozzá.
+AICTactics_AllyMonthlyGivePercent: 'Minden áru, az aranyat is beleértve, havonta odaadott százaléka. 100: nincs havi korlát. Áruk küldése a szövetségeseknek kell hozzá.'
