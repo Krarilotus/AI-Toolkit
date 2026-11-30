@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Truppenanteil für Bündnishilfe (%)
 AICTactics_AllyReliefGates: Verbündete Tore für Entsatz öffnen
 AICTactics_AllyReliefKeep: Entsatz auf verbündeten Bergfrieden stationieren
 AICTactics_AllyReliefMinMonths: Mindestdauer der Truppenhilfe (Monate)
+AICTactics_AllyReliefMaxMonths: 'Höchstdauer der Truppenhilfe (Monate)'
+AICTactics_AllyReliefEnds: 'Truppenhilfe kehrt heim, wenn'
+AICTactics_AllyReliefEnds_Threatened: 'Eigene Heimat bedroht'
+AICTactics_AllyReliefEnds_WaveReady: 'Eigener Angriff oder nächste Welle bereit'
+AICTactics_AllyReliefEnds_AllyCalm: 'Ruhe beim Verbündeten'
+AICTactics_AllyReliefTopUp: 'Truppenhilfe mit neuen Rekruten auffüllen'
+AICTactics_AllyReliefPauseMonths: 'Pause nach Truppenhilfe (Monate)'
 Tunneler: Tunnelgräber
 ProvocationRules_ThreatPower: Bedrohungsstärke
 ProvocationRules_CombatTicks: Kampfdauer (Ticks)

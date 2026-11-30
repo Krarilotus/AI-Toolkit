@@ -908,6 +908,15 @@ AICTactics_AllyRelief_true: Envoie une partie de l’armée d’attaque au repos
 AICTactics_AllyRelief_false: 'Comme le jeu : toutes les troupes d’attaque quand vous demandez, rien pour les alliés IA.'
 AICTactics_AllyArmySharePercent: Pourcentage de l’armée d’attaque au repos envoyé en aide. 0 n’envoie rien, même sur demande. Nécessite Envoyer des troupes aider les alliés.
 AICTactics_AllyReliefMinMonths: 'Mois minimum de présence de l’aide une fois l’allié tranquille. 0 : retour après un mois calme. Nécessite Envoyer des troupes aider les alliés.'
+AICTactics_AllyReliefMaxMonths: 'Mois après lesquels l’aide rentre au plus tard. Nécessite Envoyer des troupes aider les alliés.'
+AICTactics_AllyReliefEnds: 'Événements qui font rentrer l’aide. Elle rentre aussi si l’allié est perdu ou son seigneur mort, s’il ne reste aucun chemin et après la durée maximale ; sans case cochée, seulement alors. Nécessite Envoyer des troupes aider les alliés.'
+AICTactics_AllyReliefEnds_Threatened: 'Son propre domaine est menacé.'
+AICTactics_AllyReliefEnds_WaveReady: 'Sa propre attaque commence ou sa vague suivante est prête.'
+AICTactics_AllyReliefEnds_AllyCalm: 'L’allié est calme depuis un mois et la durée minimale est atteinte.'
+AICTactics_AllyReliefTopUp: 'Si les nouvelles recrues rejoignent l’aide. Nécessite Envoyer des troupes aider les alliés.'
+AICTactics_AllyReliefTopUp_true: 'Les recrues complètent l’aide jusqu’à la part de l’armée à leur arrivée.'
+AICTactics_AllyReliefTopUp_false: 'Un seul groupe, la part au départ ; les recrues suivantes restent au domaine.'
+AICTactics_AllyReliefPauseMonths: 'Mois après un renfort avant que ce seigneur aide de nouveau sans qu’on le lui demande. Nécessite Envoyer des troupes aider les alliés.'
 AICTactics_AllyReliefGates: Si les portes de l’allié s’ouvrent pour l’aide de ce seigneur. Nécessite Envoyer des troupes aider les alliés.
 AICTactics_AllyReliefGates_true: La porte fermée de l’allié s’ouvre pour l’aide.
 AICTactics_AllyReliefGates_false: Les portes restent telles quelles.

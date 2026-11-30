@@ -829,6 +829,15 @@ AICTactics_AllyRelief_true: Boştaki saldırı ordusunun bir kısmını saldır�
 AICTactics_AllyRelief_false: 'Oyundaki gibi: istediğinizde tüm saldırı askerleri, yapay zekâ müttefiklerine hiçbir şey.'
 AICTactics_AllyArmySharePercent: Yardım olarak gönderilen boştaki saldırı ordusu yüzdesi. 0 istense de kimseyi göndermez. Müttefiklere birlik gönder gerekir.
 AICTactics_AllyReliefMinMonths: 'Müttefik sakinleşince yardımın en az kaldığı ay. 0: sakin bir aydan sonra eve döner. Müttefiklere birlik gönder gerekir.'
+AICTactics_AllyReliefMaxMonths: 'Yardımın en geç eve döndüğü ay. Müttefiklere birlik gönder gerekir.'
+AICTactics_AllyReliefEnds: 'Yardımı eve getiren olaylar. Müttefik kaybedildiğinde ya da lordu öldüğünde, yol kalmadığında ve azami süreden sonra da döner; hiçbiri işaretli değilse yalnızca o zaman. Müttefiklere birlik gönder gerekir.'
+AICTactics_AllyReliefEnds_Threatened: 'Kendi yurdu tehdit altında.'
+AICTactics_AllyReliefEnds_WaveReady: 'Kendi saldırısı başlar ya da sonraki dalgası hazırdır.'
+AICTactics_AllyReliefEnds_AllyCalm: 'Müttefik bir aydır sakin ve asgari süre doldu.'
+AICTactics_AllyReliefTopUp: 'Yeni askerlerin yardıma katılıp katılmadığı. Müttefiklere birlik gönder gerekir.'
+AICTactics_AllyReliefTopUp_true: 'Gelen askerler yardımı ordu payına kadar tamamlar.'
+AICTactics_AllyReliefTopUp_false: 'Tek grup, yola çıkıştaki pay; sonraki askerler evde kalır.'
+AICTactics_AllyReliefPauseMonths: 'Bir yardımdan sonra bu lordun istenmeden yeniden yardım etmediği ay. Müttefiklere birlik gönder gerekir.'
 AICTactics_AllyReliefGates: Müttefikin kapılarının bu lordun yardımına açılıp açılmadığı. Müttefiklere birlik gönder gerekir.
 AICTactics_AllyReliefGates_true: Müttefikin kapalı kapısı yardıma açılır.
 AICTactics_AllyReliefGates_false: Kapılar olduğu gibi kalır.

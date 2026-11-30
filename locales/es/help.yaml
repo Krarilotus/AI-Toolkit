@@ -880,6 +880,15 @@ AICTactics_AllyRelief_true: Envía parte del ejército de ataque inactivo a un a
 AICTactics_AllyRelief_false: 'Como el juego: todas las tropas de ataque cuando lo pides, nada para aliados IA.'
 AICTactics_AllyArmySharePercent: Porcentaje del ejército de ataque inactivo enviado como ayuda. 0 no envía nada, ni siquiera si se pide. Requiere Enviar tropas para ayudar a aliados.
 AICTactics_AllyReliefMinMonths: 'Meses que la ayuda se queda como mínimo cuando el aliado está tranquilo. 0: vuelve tras un mes tranquilo. Requiere Enviar tropas para ayudar a aliados.'
+AICTactics_AllyReliefMaxMonths: 'Meses tras los que la ayuda vuelve a casa como muy tarde. Requiere Enviar tropas para ayudar a aliados.'
+AICTactics_AllyReliefEnds: 'Sucesos que hacen volver la ayuda. También vuelve si el aliado se pierde o su señor muere, si no queda ruta y tras la estancia máxima; sin ninguno marcado, solo entonces. Requiere Enviar tropas para ayudar a aliados.'
+AICTactics_AllyReliefEnds_Threatened: 'Su propio hogar está amenazado.'
+AICTactics_AllyReliefEnds_WaveReady: 'Empieza su propio ataque o su siguiente oleada está lista.'
+AICTactics_AllyReliefEnds_AllyCalm: 'El aliado lleva un mes tranquilo y se alcanzó la estancia mínima.'
+AICTactics_AllyReliefTopUp: 'Si los nuevos reclutas se unen a la ayuda. Requiere Enviar tropas para ayudar a aliados.'
+AICTactics_AllyReliefTopUp_true: 'Los reclutas completan la ayuda hasta la parte del ejército al llegar.'
+AICTactics_AllyReliefTopUp_false: 'Un solo grupo, la parte al partir; los reclutas posteriores se quedan en casa.'
+AICTactics_AllyReliefPauseMonths: 'Meses tras una ayuda antes de que este señor vuelva a ayudar sin que se lo pidan. Requiere Enviar tropas para ayudar a aliados.'
 AICTactics_AllyReliefGates: Si las puertas del aliado se abren para la ayuda de este señor. Requiere Enviar tropas para ayudar a aliados.
 AICTactics_AllyReliefGates_true: La puerta cerrada del aliado se abre para la ayuda.
 AICTactics_AllyReliefGates_false: Las puertas quedan como están.

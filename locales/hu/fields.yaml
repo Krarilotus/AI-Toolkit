@@ -281,6 +281,13 @@ AICTactics_AllyArmySharePercent: Szövetségeseknek küldött seregrész (%)
 AICTactics_AllyReliefGates: Szövetséges kapuk megnyitása a segítségnek
 AICTactics_AllyReliefKeep: Segítség állomásoztatása a szövetséges vártornyokon
 AICTactics_AllyReliefMinMonths: A segítség legrövidebb tartózkodása (hónap)
+AICTactics_AllyReliefMaxMonths: 'A segítség leghosszabb tartózkodása (hónap)'
+AICTactics_AllyReliefEnds: 'A segítség hazatér, ha'
+AICTactics_AllyReliefEnds_Threatened: 'Saját otthona veszélyben'
+AICTactics_AllyReliefEnds_WaveReady: 'Saját támadása vagy következő hulláma kész'
+AICTactics_AllyReliefEnds_AllyCalm: 'Nyugalom a szövetségesnél'
+AICTactics_AllyReliefTopUp: 'A segítség feltöltése új újoncokkal'
+AICTactics_AllyReliefPauseMonths: 'Szünet a segítség után (hónap)'
 Tunneler: Alagútásó
 ProvocationRules_ThreatPower: Fenyegetés ereje
 ProvocationRules_CombatTicks: Harc hossza (tick)

@@ -1050,6 +1050,15 @@ AICTactics_AllyRelief_true: Sends part of the idle attack army to an ally under 
 AICTactics_AllyRelief_false: 'As the game does: every attack troop when you ask, nothing for AI allies.'
 AICTactics_AllyArmySharePercent: Percent of the idle attack army sent as help. 0 sends none, also when asked. Needs Send troops to help allies.
 AICTactics_AllyReliefMinMonths: 'Months the help stays at least once the ally is calm. 0: home after one calm month. Needs Send troops to help allies.'
+AICTactics_AllyReliefMaxMonths: 'Months after which the help goes home at the latest. Needs Send troops to help allies.'
+AICTactics_AllyReliefEnds: 'Events that bring the help home. It also returns when the ally is lost or its lord dies, when no route is left and after the maximum stay; with none ticked, only then. Needs Send troops to help allies.'
+AICTactics_AllyReliefEnds_Threatened: 'Its own home is threatened.'
+AICTactics_AllyReliefEnds_WaveReady: 'Its own attack starts or its next wave is ready.'
+AICTactics_AllyReliefEnds_AllyCalm: 'The ally has been calm for a month and the minimum stay is reached.'
+AICTactics_AllyReliefTopUp: 'Whether new recruits join the help. Needs Send troops to help allies.'
+AICTactics_AllyReliefTopUp_true: 'Recruits refill the help up to the army share as they arrive.'
+AICTactics_AllyReliefTopUp_false: 'One group, the share at departure; later recruits stay home.'
+AICTactics_AllyReliefPauseMonths: 'Months after a relief before this lord helps again unasked. Needs Send troops to help allies.'
 AICTactics_AllyReliefGates: Whether the ally's gates open for this lord's help. Needs Send troops to help allies.
 AICTactics_AllyReliefGates_true: The ally's shut gate opens for the help.
 AICTactics_AllyReliefGates_false: Gates stay as they are.
