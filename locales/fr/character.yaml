@@ -30,7 +30,6 @@ positive_negative: Positif / négatif
 net_buildings: Solde des bâtiments
 population_groups_of_16: Population / groupes de 16
 movement: Déplacement
-inherit_starting_troops: Par défaut
 optional_override: Effacez ce champ pour utiliser la valeur par défaut du module installé. Une valeur saisie s’applique à ce personnage.
 module_setting: Réglage du module
 optional_vanilla: Laissez ce champ vide pour le comportement du jeu. Une valeur saisie s’applique à ce personnage.

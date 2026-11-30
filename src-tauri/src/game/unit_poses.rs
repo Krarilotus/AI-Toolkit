@@ -11,11 +11,13 @@ pub const LORD_POSES: &[(&str, &str, usize)] = &[
     ("lord-arab", "body_saladin", 40),
 ];
 
-// Monks have no AIV marker either; the character's starting troops show one.
-// body_fighting_monk 384-415 is the standing loop facing the viewer, and 400
-// shows the cross on the chest. Picked from the frames, not yet checked
-// against the game's update routine.
+// Monks and tunnelers have no AIV marker either; the character's starting
+// troops show them. In both bodies 384-415 is the standing loop facing the
+// viewer: frame 400 shows the monk's cross on the chest and the tunneler's
+// pickaxe on the shoulder. Picked from the frames, not yet checked against
+// the game's update routines.
 pub const MONK_POSE: (&str, &str, usize) = ("unit-monk", "body_fighting_monk", 400);
+pub const TUNNELER_POSE: (&str, &str, usize) = ("unit-tunneler", "body_tunnelor", 400);
 
 // Palette thumbnails face the viewer. Direction 0 turns a troop's back to the
 // camera; direction 4 faces down-left like the classic editor icons. Walking

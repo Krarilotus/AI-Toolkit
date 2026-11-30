@@ -335,10 +335,7 @@ if (val !== input.value) {
   div.appendChild(input);
 
   appendCharacterHelp(div, key);
-  if (input.subvalues) {
-    if (optionalCharacterFields[key].parts || optionalCharacterFields[key].item) div.classList.add("characterRecordField");
-    div.appendChild(input.subvalues);
-  }
+  if (input.subvalues) div.appendChild(input.subvalues);
   return div;
 }
 
@@ -373,8 +370,8 @@ function appendCharacterHelp(container, key, spec = optionalCharacterFields[key]
 const START_TROOP_UNITS = {
   ArabArcher: 16, Slave: 13, Slinger: 14, Assassin: 15, HorseArcher: 17, ArabSwordsman: 18, FireThrower: 19,
   EuropArcher: 6, Spearman: 8, Maceman: 10, Crossbowman: 7, Pikeman: 9, Swordsman: 11, Knight: 12, Engineer: 1,
-  // No AIV marker: the monk's picture is extracted under its own key.
-  Monk: 'unit-monk'
+  // No AIV marker: these pictures are extracted under their own keys.
+  Monk: 'unit-monk', Tunneler: 'unit-tunneler'
 };
 let unitSkinRequest = null;
 function unitSkins() {
@@ -815,6 +812,8 @@ function validRaidFocus(value) {
 // installed module's setting when absent, the others to the game's behaviour.
 // Object and list values are edited through `parts` (a record) and `item`
 // (a list of records); a part with `optional` is added from the "+" menu.
+// `absent` is what the reader takes for a missing key: the field shows it, and
+// entering it or nothing removes the key.
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
@@ -910,7 +909,7 @@ const optionalCharacterFields = {
   ...Object.fromEntries(["Macemen", "Spearmen", "Slingers", "Slaves"].map(unit => [
     `RunningUnits_${unit}`, { after: "TargetChoice", values: [0, 1, 2], labels: ["Native", "Run", "Walk"] }
   ])),
-  Tunneler: { after: "Engineer", min: 0, max: 2499 }
+  Tunneler: { after: "Engineer", min: 0, max: 2499, absent: 0 }
 };
 
 // The AIC Tactics personality fields; the Plugins card switch covers them all.
@@ -1236,10 +1235,8 @@ function createSubvalueField(part, owner, changed, remove) {
     changed();
   };
   let control;
-  if (part.parts || part.item) {
-    control = document.createElement("span");
-    row.classList.add("characterRecordField");
-  } else if (part.bool) {
+  if (part.parts || part.item) control = document.createElement("span");
+  else if (part.bool) {
     control = document.createElement("input");
     control.type = "checkbox";
     control.checked = value === true;
@@ -1274,8 +1271,7 @@ function createSubvalueField(part, owner, changed, remove) {
 
 function createOptionalCharacterInput(key, value, parent) {
   const field = optionalCharacterFields[key];
-  const inherit = key === "Tunneler" ? "character:inherit_starting_troops"
-    : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
+  const inherit = field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
   const compound = Boolean(field.parts || field.item);
   let body = null;
   const pending = rejectedDrafts.get(key);
@@ -1325,8 +1321,10 @@ function createOptionalCharacterInput(key, value, parent) {
     };
   } else {
     input = document.createElement(raw ? "textarea" : "input");
-    input.placeholder = trCharacter(inherit);
-    input.dataset.i18nAttrs = `placeholder=${inherit}`;
+    if (field.absent === undefined) {
+      input.placeholder = trCharacter(inherit);
+      input.dataset.i18nAttrs = `placeholder=${inherit}`;
+    }
     if (raw) {
       // Keys without a control stay editable as JSON and are flagged.
       input.rows = 3;
@@ -1343,7 +1341,7 @@ function createOptionalCharacterInput(key, value, parent) {
       input.type = "text";
       input.inputMode = field.decimal ? "decimal" : field.keywords ? "text" : "numeric";
       input.title = field.max === undefined ? `≥ ${field.min}` : `${field.min}–${field.max}`;
-      input.value = pending ?? value ?? "";
+      input.value = pending ?? value ?? field.absent ?? "";
       if (field.vanilla !== undefined) {
         // The game's value, offered in the input's suggestion list.
         const list = document.createElement("datalist");
@@ -1357,7 +1355,10 @@ function createOptionalCharacterInput(key, value, parent) {
       }
       input.onchange = () => {
         const text = input.value.trim();
-        commit(text === "" ? undefined : field.keywords?.includes(text) ? text : Number(text), input.value);
+        const next = text === "" ? undefined : field.keywords?.includes(text) ? text : Number(text);
+        if (next !== undefined && !Object.is(next, field.absent)) return commit(next, input.value);
+        input.value = field.absent ?? "";
+        commit(undefined);
       };
     }
   }

@@ -234,7 +234,6 @@ export type TranslationKey =
   | "character:net_buildings"
   | "character:population_groups_of_16"
   | "character:movement"
-  | "character:inherit_starting_troops"
   | "character:optional_override"
   | "character:module_setting"
   | "character:optional_vanilla"
