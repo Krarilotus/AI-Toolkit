@@ -195,6 +195,7 @@
   async function addCharacterDocument(content) {
     const ai = loadedAi();
     if (!state.loadedProject || !ai || state.busy) return null;
+    if (window.characterEditor.openInOtherColumn(state.loadedProject.characterPath)) return null;
     setBusy(true);
     setStatus(() => tr('feedback:replacing_character', {name:ai.name}));
     try {
@@ -575,6 +576,7 @@
         castleFile: castle?.fileName || null
       });
       if (options.shouldAbort?.()) return false;
+      if (project.character && window.characterEditor.openInOtherColumn(project.character.path)) return false;
       // Vanilla lords have editable castles but no character or dialogue files.
       if (project.character) {
         window.characterEditor.loadFromContent(project.character.content, project.character.path, {
@@ -768,19 +770,20 @@
     }
 
     if (window.characterEditor.saveAllowed && !window.characterEditor.saveAllowed()) return false;
+    const character = window.characterEditor.prepareWrite();
     setBusy(true);
     setStatus(() => tr("library:updating_value_through_a_staging_folder", { name: ai.name }));
     try {
       const updated = await window.electronAPI.updateUcpAi({
         gameRoot: state.gameRoot,
         aiId: ai.id,
-        characterContent: window.characterEditor.getContent(),
+        characterContent: character.content,
         castleFile: state.loadedProject.castleFile,
         castleDocument: state.loadedProject.castleFile ? window.castleEditor.getDocument() : null,
         castleUnchanged: !window.castleEditor.isDirty(),
         castleSourceBytes: state.loadedProject.castleFile ? window.castleEditor.getSourceBytes() : null
       });
-      window.characterEditor.markSaved?.();
+      character.saved();
       if (state.loadedProject.castleFile) window.castleEditor.markSaved?.(updated?.savedCastleSourceBytes);
       await scan({ selectKey: updated?.key || ai.key, quiet: true });
       setStatus(() => tr("library:value_is_installed_and_up_to_date_in_my_ais", { name: ai.name }), 'success');
