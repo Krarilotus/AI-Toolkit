@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.3 - 2026-12-02
+
+### Fixed
+
+- Character editor: leaving a number field without changing it no longer
+  recalculates population and costs, so the next dropdown opens at once.
+  In Compare view, clicking into another column recalculates after the
+  click. Castle costs follow character changes when the Castle tab opens.
+
 ## 0.13.2 - 2026-11-30
 
 ### Fixed

@@ -1,6 +1,6 @@
 [package]
 name = "ai-toolkit"
-version = "0.13.2"
+version = "0.13.3"
 description = "AI Toolkit desktop editor"
 edition = "2021"
 rust-version = "1.88"

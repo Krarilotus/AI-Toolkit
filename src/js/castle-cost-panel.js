@@ -27,6 +27,7 @@
     balanceError: '',
     balanceStatus: 'saved',
     balanceLoadToken: 0,
+    characterChanged: false,
     icons: {}
   };
   const els = {};
@@ -520,6 +521,11 @@
       zeichne();
     },
     redraw: zeichne,
+    onWorkspaceShown() {
+      if (!state.characterChanged) return;
+      state.characterChanged = false;
+      zeichne();
+    },
     loadProjectBalance,
     getBalanceNames: () => Object.keys(state.balances),
     getActiveBalance: aktiveBalance,
@@ -529,6 +535,10 @@
   lade();
   window.castleCostPanel = API;
   // Aendert sich die AIC, aendert sich der Arbeiterbedarf - dann neu rechnen.
-  window.addEventListener('character-population-changed', () => zeichne());
+  // A hidden castle workspace recalculates when it is shown again.
+  window.addEventListener('character-population-changed', () => {
+    if (window.appWorkspace?.getActive() === 'castle') zeichne();
+    else state.characterChanged = true;
+  });
   window.toolkitI18n?.onChange(() => { if(els.wurzel) { baueOberflaeche(); zeichne(); } });
 })();
