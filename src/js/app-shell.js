@@ -29,6 +29,7 @@
     if (name === 'castle') requestAnimationFrame(() => {
       window.castlePanels?.onWorkspaceShown?.();
       window.castleEditor?.onWorkspaceShown();
+      window.castleCostPanel?.onWorkspaceShown();
     });
     if (name === 'content') window.aiContentEditor?.onWorkspaceShown?.();
     if (name === 'ucp') window.ucpLibrary?.onWorkspaceShown?.();

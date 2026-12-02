@@ -362,27 +362,16 @@ if (val !== input.value) {
   };
 
   input.onblur = () => {
-  let val = input.value;
-
-  if (isDecimal) {
-    const num = parseFloat(val);
-    if (!isNaN(num)) {
-      parent[key] = num;
-      updateHeaderInfo();
-      input.value = num;
-    } else {
-      input.value = parent[key];
-    }
-  } else {
-    const num = parseInt(val);
-    if (!isNaN(num)) {
-      parent[key] = num;
-      updateHeaderInfo();
-      input.value = num;
-    } else {
-      input.value = parent[key];
-    }
+  const num = isDecimal ? parseFloat(input.value) : parseInt(input.value);
+  if (isNaN(num)) {
+    input.value = parent[key];
+    return;
   }
+  input.value = num;
+  // Leaving a field without a change recalculates nothing.
+  if (num === parent[key]) return;
+  parent[key] = num;
+  updateHeaderInfo();
 };
 }
 
@@ -795,9 +784,10 @@ function activateCompareColumn(index) {
   commitTypedInput();
   useDocument(entry);
   showActiveCharacter();
-  updateHeaderInfo();
   updateFilePathDisplay();
   updateCompareView();
+  // After the click, so a dropdown in the new column opens at once.
+  setTimeout(updateHeaderInfo);
 }
 
 // Asks about each given column with unsaved changes, showing it first.
