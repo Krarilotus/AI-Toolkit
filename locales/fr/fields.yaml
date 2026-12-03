@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: Fenêtre de temps (ticks)
 AttackTargetPolicy_Choice: Adversaire
 AttackTargetPolicy_UntilDefeated: Jusqu’à la défaite
 AttackTargetPolicy_Provocation: Seuils de provocation
+KeepTarget: Garder la cible
+TargetChoice_Fallback: Sans agresseur
 RaidFocus_Food: Nourriture (%)
 RaidFocus_Industry: Industrie (%)
 RaidFocus_HighValue: Bâtiments précieux (%)

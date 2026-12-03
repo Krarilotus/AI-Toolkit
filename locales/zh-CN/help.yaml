@@ -699,6 +699,11 @@ AttackTargetCommitment: 此领主在选定对手上停留多久。旧字段；�
 AttackTargetCommitment_Default: 与游戏相同，或按目标规则。
 AttackTargetCommitment_PerAttack: 整次进攻中保持同一对手。
 AttackTargetCommitment_UntilDefeated: 保持同一对手直到该玩家被击败。
+KeepTarget: 此领主在选定对手上停留多久。
+KeepTarget_SwitchDuringAttack: 进攻期间游戏可以选择其他对手。
+KeepTarget_PerAttack: 整次进攻中保持同一对手。
+KeepTarget_UntilDefeated: 保持同一对手直到该玩家被击败。
+TargetChoice_Fallback: 无人进攻此领主时的目标。
 AttackActivation: 此领主何时开始进攻。
 AttackActivation_Immediate: 与游戏一样进攻和袭扰。
 AttackActivation_AfterProvocation: 在玩家伤到其部队前不进攻、不袭扰；之后直到本局结束。

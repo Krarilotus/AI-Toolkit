@@ -885,6 +885,11 @@ AttackTargetCommitment: Wie lange dieser Lord beim gewählten Gegner bleibt. Äl
 AttackTargetCommitment_Default: Wie im Spiel oder wie die Zielregel es vorgibt.
 AttackTargetCommitment_PerAttack: Behält einen Gegner für den ganzen Angriff.
 AttackTargetCommitment_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
+KeepTarget: Wie lange dieser Lord beim gewählten Gegner bleibt.
+KeepTarget_SwitchDuringAttack: Das Spiel darf während des Angriffs einen anderen Gegner wählen.
+KeepTarget_PerAttack: Behält einen Gegner für den ganzen Angriff.
+KeepTarget_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
+TargetChoice_Fallback: Das Ziel, solange niemand diesen Lord angegriffen hat.
 AttackActivation: Wann dieser Lord mit Angriffen beginnt.
 AttackActivation_Immediate: Greift an und überfällt wie im Spiel.
 AttackActivation_AfterProvocation: Keine Angriffe oder Überfälle, bis ein Spieler die Truppen dieses Lords verletzt; danach für den Rest der Partie.

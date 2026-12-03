@@ -186,7 +186,7 @@ AttUnitMain3: Att Unit Main3
 AttUnitMain4: Att Unit Main4
 AttMaxDefault: Main troops before specialists
 AttMainGroupsCount: Att Main Groups Count
-TargetChoice: Target Choice
+TargetChoice: Target
 AIOxTethers_DisableInitialOxTether: AIOx Tethers Disable Initial Ox Tether
 AIOxTethers_Logic: AIOx Tethers Logic
 AIOxTethers_MaxOxTethers: AIOx Tethers Max Ox Tethers
@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: Time window (ticks)
 AttackTargetPolicy_Choice: Opponent
 AttackTargetPolicy_UntilDefeated: Until defeated
 AttackTargetPolicy_Provocation: Provocation thresholds
+KeepTarget: Keep target
+TargetChoice_Fallback: If nobody attacked
 RaidFocus_Food: Food (%)
 RaidFocus_Industry: Industry (%)
 RaidFocus_HighValue: High value (%)

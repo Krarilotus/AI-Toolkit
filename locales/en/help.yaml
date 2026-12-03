@@ -980,6 +980,11 @@ AttackTargetCommitment: How long this lord stays with the chosen opponent. Older
 AttackTargetCommitment_Default: As the game does, or as the targeting rule says.
 AttackTargetCommitment_PerAttack: Keeps one opponent for the whole attack.
 AttackTargetCommitment_UntilDefeated: Keeps one opponent until that player is defeated.
+KeepTarget: How long this lord stays with the chosen opponent.
+KeepTarget_SwitchDuringAttack: The game may choose another opponent while the attack runs.
+KeepTarget_PerAttack: Keeps one opponent for the whole attack.
+KeepTarget_UntilDefeated: Keeps one opponent until that player is defeated.
+TargetChoice_Fallback: The target while nobody has attacked this lord.
 AttackActivation: When this lord starts attacking.
 AttackActivation_Immediate: Attacks and raids as the game does.
 AttackActivation_AfterProvocation: No attacks or raids until a player hurts this lord's troops; then for the rest of the match.

@@ -297,8 +297,12 @@ function createField(key, value, parent) {
   div.appendChild(label);
 
   let input;
+  const target = key === "TargetChoice" && pluginSwitches.toggleTactics ? targetState(parent) : null;
 
-if (Object.hasOwn(optionalCharacterFields, key)) {
+if (target) {
+  input = createTargetInput(parent, target);
+}
+else if (Object.hasOwn(optionalCharacterFields, key)) {
   input = createOptionalCharacterInput(key, value, parent);
 }
 else if (key.startsWith("AIVTroops_") && fieldPools[key]) {
@@ -324,6 +328,12 @@ else if (typeof value === "number") {
   input.inputMode = isDecimal ? 'decimal' : 'numeric';
 
   input.value = value;
+  const limit = groupCountLimits[key];
+  if (limit !== undefined) {
+    input.dataset.aicField = key;
+    input.title = `0–${limit}`;
+    markInvalid(input, !integerInRange(value, 0, limit));
+  }
 
   input.oninput = () => {
 
@@ -362,14 +372,17 @@ if (val !== input.value) {
   };
 
   input.onblur = () => {
-  const num = isDecimal ? parseFloat(input.value) : parseInt(input.value);
+  let num = isDecimal ? parseFloat(input.value) : parseInt(input.value);
   if (isNaN(num)) {
     input.value = parent[key];
     return;
   }
+  // Leaving a field without a change recalculates nothing; an edit of a
+  // group count lands within its limits.
+  if (num !== parent[key] && limit !== undefined) num = Math.min(Math.max(num, 0), limit);
   input.value = num;
-  // Leaving a field without a change recalculates nothing.
   if (num === parent[key]) return;
+  markInvalid(input, false);
   parent[key] = num;
   updateHeaderInfo();
 };
@@ -402,7 +415,7 @@ if (val !== input.value) {
 
   div.appendChild(input);
 
-  appendCharacterHelp(div, key);
+  appendCharacterHelp(div, key, target ? { values: tacticsTargets, meanings: "AttackTargetPolicy" } : undefined);
   if (input.subvalues) div.appendChild(input.subvalues);
   return div;
 }
@@ -1124,7 +1137,10 @@ function findUnknownKeys(activeTemplate, data, path = "") {
   return unknown;
 }
 
-const targetChoices = ["Inherit", "LowestPopulation", "FewestTroops", "LowestCombatPower", "Random", "LastAggressor"];
+const targetChoices = ["Inherit", "FewestTroops", "LowestCombatPower", "LowestPopulation", "LastAggressor", "Random"];
+const tacticsTargets = targetChoices.slice(1);
+// The game's group capacities.
+const groupCountLimits = { AttUnitPatrolGroupsCount: 2, AttUnitBackupGroupsCount: 3, AttUnitSiegeDefGroupsCount: 2, AttMainGroupsCount: 8 };
 const raidFocusCategories = ["Food", "Industry", "HighValue"];
 const provocationDefaults = { ThreatPower: 100, CombatTicks: 200, LossPower: 100, WindowTicks: 800 };
 const integerInRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -1177,6 +1193,43 @@ const recruitWeighted = aic => aic.RecruitPolicy === "WeightedRoles"
 const attackTargetChoice = aic => isRecord(aic.AttackTargetPolicy) ? aic.AttackTargetPolicy.Choice : aic.AttackTargetPolicy ?? "Inherit";
 const commitmentInTargetPolicy = aic => attackTargetChoice(aic) === "InheritPerAttack"
   || isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.UntilDefeated === true;
+const targetCommitments = ["Default", "PerAttack", "UntilDefeated"];
+
+// TargetChoice, AttackTargetPolicy and AttackTargetCommitment as one target
+// and how long it is kept (AIC Tactics config/targets.lua): `keep` is
+// SwitchDuringAttack, PerAttack or UntilDefeated. Null when the fields hold a
+// value or combination that only their own rows can show.
+function targetState(aic) {
+  const policy = aic.AttackTargetPolicy ?? "Inherit";
+  const commitment = aic.AttackTargetCommitment ?? "Default";
+  const record = isRecord(policy) ? withoutNulls(policy) : null;
+  if (record) {
+    const { Provocation, ...rest } = record;
+    if (!validTargetPolicy(rest) || Provocation != null && !(isRecord(Provocation) && subvalueShapeKnown(policyProvocation, Provocation))) return null;
+  } else if (!validTargetPolicy(policy)) return null;
+  if (!targetCommitments.includes(commitment)) return null;
+  const choice = record ? record.Choice : policy === "InheritPerAttack" ? "Inherit" : policy;
+  const embedded = record?.UntilDefeated === true ? "UntilDefeated" : policy === "InheritPerAttack" ? "PerAttack" : null;
+  if (embedded && commitment !== "Default") return null;
+  const keep = embedded ?? (commitment !== "Default" ? commitment : choice === "Inherit" ? "SwitchDuringAttack" : "PerAttack");
+  return { target: choice === "Inherit" ? aic.TargetChoice : choice, keep };
+}
+
+// Writes a target and keep as targetState reads them, with the duration in
+// AttackTargetPolicy. A Provocation record stays while the target is
+// LastAggressor.
+function writeTargetPolicy(aic, target, keep) {
+  const choice = tacticsTargets.includes(target) ? target : "Inherit";
+  const provocation = choice === "LastAggressor" && isRecord(aic.AttackTargetPolicy) ? aic.AttackTargetPolicy.Provocation : null;
+  if (choice === "Inherit") aic.TargetChoice = target;
+  const policy = keep === "UntilDefeated" || provocation != null
+    ? { Choice: choice, ...(keep === "UntilDefeated" && { UntilDefeated: true }), ...(provocation != null && { Provocation: provocation }) }
+    : choice !== "Inherit" ? choice : keep === "PerAttack" ? "InheritPerAttack" : undefined;
+  if (policy === undefined) delete aic.AttackTargetPolicy;
+  else aic.AttackTargetPolicy = policy;
+  if (aic.AttackTargetCommitment != null && aic.AttackTargetCommitment !== "Default") delete aic.AttackTargetCommitment;
+}
+
 const provocationRulesUsed = aic => aic.AttackActivation === "AfterProvocation" || attackTargetChoice(aic) === "LastAggressor"
   || recruitWeighted(aic) && Array.isArray(aic.RecruitConditions)
     && aic.RecruitConditions.some(row => typeof row?.When?.HomeUnderThreat === "boolean");
@@ -1204,10 +1257,15 @@ function validRaidFocus(value) {
 // `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
 // the AIC Tactics section under that topic. AIC Tactics fields without one
 // change how their stock field is read and stay beside it.
+// `folded` fields are shown through the Target row while targetState reads
+// them.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
+const policyProvocation = { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
+  shownWhen: policy => policy.Choice === "LastAggressor",
+  hint: "character:uses_provocation_rules", parts: provocationParts(true) };
 const tacticsSetting = { moduleSetting: true };
 const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
 const weightedRoles = { shownWhen: recruitWeighted };
@@ -1265,18 +1323,16 @@ const optionalCharacterFields = {
   AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
   AttackPreparation: { topic: "Attacks", after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
   AttackTargetPolicy: {
-    after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...targetChoices.slice(1)], vanilla: "Inherit",
+    after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...tacticsTargets], vanilla: "Inherit", folded: true,
     validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },
     parts: [
       { key: "Choice", name: "AttackTargetPolicy_Choice", values: targetChoices, meanings: "AttackTargetPolicy" },
       { key: "UntilDefeated", name: "AttackTargetPolicy_UntilDefeated", bool: true, initial: true, optional: true },
-      { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
-        shownWhen: policy => policy.Choice === "LastAggressor",
-        hint: "character:uses_provocation_rules", parts: provocationParts(true) }
+      policyProvocation
     ]
   },
   AttackTargetCommitment: {
-    after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default",
+    after: "TargetChoice", values: targetCommitments, vanilla: "Default", folded: true,
     shownWhen: aic => !commitmentInTargetPolicy(aic)
   },
   AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
@@ -1355,7 +1411,8 @@ function placeOptionalCharacterFields(flat) {
   return flat.flatMap(row => {
     const prefix = row.path.slice(0, -row.key.length);
     const fields = optionalCharacterSpecs
-      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent))
+      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent)
+        && !(spec.folded && targetState(row.parent)))
       .map(({ key }) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
     return [row, ...fields];
   });
@@ -1431,7 +1488,7 @@ function aicTacticsProblems(aic) {
   }
 
   if (aic.AttackPreparation === "DuringAttack") {
-    for (const [key, maximum] of Object.entries({ AttUnitPatrolGroupsCount: 2, AttUnitBackupGroupsCount: 3, AttUnitSiegeDefGroupsCount: 2, AttMainGroupsCount: 8 })) {
+    for (const [key, maximum] of Object.entries(groupCountLimits)) {
       if (!Number.isInteger(aic[key]) || aic[key] > maximum) add("AttackPreparation", "character:problem_group_capacity", { field: key, value: maximum });
     }
   }
@@ -1733,6 +1790,42 @@ function createSubvalueField(part, owner, changed, remove) {
   row.append(control, actions);
   if (part.parts || part.item) row.appendChild(subvalueBody(part, value, changed));
   return row;
+}
+
+// The Target dropdown for `state` (targetState of `aic`), with Keep target,
+// the fallback of Last attacker and a Provocation record below it.
+function createTargetInput(aic, state) {
+  const natives = optionPools[fieldPools.TargetChoice];
+  const choices = [...natives, ...tacticsTargets];
+  const input = createChoiceSelect({ values: choices }, choices, state.target, null, null);
+  const write = (target, keep) => {
+    const inUse = fieldsInUse(optionalCharacterSpecs, aic);
+    writeTargetPolicy(aic, target, keep);
+    clearUnusedFields(optionalCharacterSpecs, aic, inUse);
+    rejectedDrafts.delete("AttackTargetPolicy");
+    rejectedDrafts.delete("AttackTargetCommitment");
+    renderInPlace();
+  };
+  input.onchange = () => {
+    const target = input.choices[input.selectedIndex];
+    write(target, state.keep === "SwitchDuringAttack" && tacticsTargets.includes(target) ? "PerAttack" : state.keep);
+  };
+  input.dataset.optionalCharacterField = "AttackTargetPolicy";
+  const body = input.subvalues = document.createElement("div");
+  body.className = "characterSubvalues";
+  const keeps = [...(tacticsTargets.includes(state.target) ? [] : ["SwitchDuringAttack"]), "PerAttack", "UntilDefeated"];
+  body.appendChild(createSubvalueField({ key: "keep", name: "KeepTarget", values: keeps }, state, () => write(state.target, state.keep)));
+  if (state.target === "LastAggressor") {
+    body.appendChild(createSubvalueField({ key: "TargetChoice", name: "TargetChoice_Fallback", values: natives }, aic, updateHeaderInfo));
+  }
+  const policy = aic.AttackTargetPolicy;
+  if (isRecord(policy) && policy.Provocation != null) {
+    body.appendChild(createSubvalueField(policyProvocation, policy, updateHeaderInfo, () => {
+      delete policy.Provocation;
+      renderInPlace();
+    }));
+  }
+  return input;
 }
 
 function createOptionalCharacterInput(key, value, parent) {

@@ -891,6 +891,11 @@ AttackTargetCommitment: Meddig marad ez a lord a választott ellenfélnél. Rég
 AttackTargetCommitment_Default: Ahogy a játék, vagy ahogy a célzási szabály mondja.
 AttackTargetCommitment_PerAttack: Egy ellenfelet tart az egész támadás alatt.
 AttackTargetCommitment_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
+KeepTarget: Meddig marad ez a lord a választott ellenfélnél.
+KeepTarget_SwitchDuringAttack: A játék a támadás közben másik ellenfelet választhat.
+KeepTarget_PerAttack: Egy ellenfelet tart az egész támadás alatt.
+KeepTarget_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
+TargetChoice_Fallback: A célpont, amíg senki sem támadta meg ezt a lordot.
 AttackActivation: Mikor kezd támadni ez a lord.
 AttackActivation_Immediate: Úgy támad és portyázik, ahogy a játék.
 AttackActivation_AfterProvocation: Nincs támadás vagy portya, amíg egy játékos nem sebzi a csapatait; utána a meccs végéig.

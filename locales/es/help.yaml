@@ -810,6 +810,11 @@ AttackTargetCommitment: Cuánto tiempo sigue este señor con el oponente elegido
 AttackTargetCommitment_Default: Como el juego, o como diga la regla de objetivos.
 AttackTargetCommitment_PerAttack: Mantiene un oponente durante todo el ataque.
 AttackTargetCommitment_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
+KeepTarget: Cuánto tiempo sigue este señor con el oponente elegido.
+KeepTarget_SwitchDuringAttack: El juego puede elegir otro oponente durante el ataque.
+KeepTarget_PerAttack: Mantiene un oponente durante todo el ataque.
+KeepTarget_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
+TargetChoice_Fallback: El objetivo mientras nadie haya atacado a este señor.
 AttackActivation: Cuándo empieza a atacar este señor.
 AttackActivation_Immediate: Ataca y saquea como el juego.
 AttackActivation_AfterProvocation: Sin ataques ni incursiones hasta que un jugador dañe sus tropas; después, el resto de la partida.

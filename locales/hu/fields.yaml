@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: Időablak (tick)
 AttackTargetPolicy_Choice: Ellenfél
 AttackTargetPolicy_UntilDefeated: Legyőzésig
 AttackTargetPolicy_Provocation: Provokációs küszöbök
+KeepTarget: Cél megtartása
+TargetChoice_Fallback: Ha senki sem támadott
 RaidFocus_Food: Élelem (%)
 RaidFocus_Industry: Ipar (%)
 RaidFocus_HighValue: Értékes épületek (%)

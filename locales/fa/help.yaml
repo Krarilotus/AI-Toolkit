@@ -797,6 +797,11 @@ AttackTargetCommitment: این لرد چه مدت روی حریف برگزیده
 AttackTargetCommitment_Default: مانند بازی، یا آن‌گونه که قاعدهٔ هدف می‌گوید.
 AttackTargetCommitment_PerAttack: برای کل حمله یک حریف را نگه می‌دارد.
 AttackTargetCommitment_UntilDefeated: تا شکست آن بازیکن یک حریف را نگه می‌دارد.
+KeepTarget: این لرد چه مدت روی حریف برگزیده می‌ماند.
+KeepTarget_SwitchDuringAttack: بازی ممکن است در طول حمله حریف دیگری برگزیند.
+KeepTarget_PerAttack: برای کل حمله یک حریف را نگه می‌دارد.
+KeepTarget_UntilDefeated: تا شکست آن بازیکن یک حریف را نگه می‌دارد.
+TargetChoice_Fallback: هدف تا وقتی کسی به این لرد حمله نکرده است.
 AttackActivation: این لرد کی حمله را آغاز می‌کند.
 AttackActivation_Immediate: مانند بازی حمله و تاخت‌وتاز می‌کند.
 AttackActivation_AfterProvocation: تا وقتی بازیکنی به نیروهایش آسیب نزند حمله و تاخت‌وتازی نیست؛ پس از آن تا پایان بازی.

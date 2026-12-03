@@ -838,6 +838,11 @@ AttackTargetCommitment: Combien de temps ce seigneur reste sur l’adversaire ch
 AttackTargetCommitment_Default: Comme le jeu, ou comme le dit la règle de ciblage.
 AttackTargetCommitment_PerAttack: Garde un adversaire pour toute l’attaque.
 AttackTargetCommitment_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
+KeepTarget: Combien de temps ce seigneur reste sur l’adversaire choisi.
+KeepTarget_SwitchDuringAttack: Le jeu peut choisir un autre adversaire pendant l’attaque.
+KeepTarget_PerAttack: Garde un adversaire pour toute l’attaque.
+KeepTarget_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
+TargetChoice_Fallback: La cible tant que personne n’a attaqué ce seigneur.
 AttackActivation: Quand ce seigneur commence à attaquer.
 AttackActivation_Immediate: Attaque et pille comme le jeu.
 AttackActivation_AfterProvocation: Ni attaque ni raid tant qu’aucun joueur ne blesse ses troupes ; ensuite pour le reste de la partie.

@@ -759,6 +759,11 @@ AttackTargetCommitment: Bu lordun seçilen rakipte ne kadar kaldığı. Eski ala
 AttackTargetCommitment_Default: Oyundaki gibi ya da hedef kuralının dediği gibi.
 AttackTargetCommitment_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
 AttackTargetCommitment_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
+KeepTarget: Bu lordun seçilen rakipte ne kadar kaldığı.
+KeepTarget_SwitchDuringAttack: Oyun saldırı sırasında başka bir rakip seçebilir.
+KeepTarget_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
+KeepTarget_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
+TargetChoice_Fallback: Kimse bu lorda saldırmadığı sürece hedef.
 AttackActivation: Bu lordun ne zaman saldırmaya başladığı.
 AttackActivation_Immediate: Oyundaki gibi saldırır ve akın eder.
 AttackActivation_AfterProvocation: Bir oyuncu askerlerine zarar verene kadar saldırı ya da akın yok; sonra maçın sonuna kadar.

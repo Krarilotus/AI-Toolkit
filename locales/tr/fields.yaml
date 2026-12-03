@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: Zaman aralığı (tik)
 AttackTargetPolicy_Choice: Rakip
 AttackTargetPolicy_UntilDefeated: Yenilene kadar
 AttackTargetPolicy_Provocation: Kışkırtma eşikleri
+KeepTarget: Hedefte kal
+TargetChoice_Fallback: Kimse saldırmadıysa
 RaidFocus_Food: Yiyecek (%)
 RaidFocus_Industry: Sanayi (%)
 RaidFocus_HighValue: Değerli binalar (%)

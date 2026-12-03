@@ -915,6 +915,11 @@ AttackTargetCommitment: Как долго лорд держится выбран
 AttackTargetCommitment_Default: Как в игре или как задаёт правило выбора цели.
 AttackTargetCommitment_PerAttack: Держит одного противника всю атаку.
 AttackTargetCommitment_UntilDefeated: Держит одного противника до его поражения.
+KeepTarget: Как долго лорд держится выбранного противника.
+KeepTarget_SwitchDuringAttack: Игра может выбрать другого противника во время атаки.
+KeepTarget_PerAttack: Держит одного противника всю атаку.
+KeepTarget_UntilDefeated: Держит одного противника до его поражения.
+TargetChoice_Fallback: Цель, пока никто не напал на этого лорда.
 AttackActivation: Когда этот лорд начинает атаковать.
 AttackActivation_Immediate: Атакует и устраивает набеги как в игре.
 AttackActivation_AfterProvocation: Без атак и набегов, пока игрок не нанесёт урон его войскам; затем до конца партии.

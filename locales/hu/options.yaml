@@ -84,6 +84,7 @@ DuringAttack: Támadás közben
 Default: Alapértelmezett
 PerAttack: Egy támadásra
 UntilDefeated: Legyőzésig
+SwitchDuringAttack: Támadás közben válthat
 Immediate: Azonnali
 AfterProvocation: Provokáció után
 Dynamic: Dinamikus

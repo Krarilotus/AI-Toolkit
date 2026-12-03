@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: 时间窗口（刻）
 AttackTargetPolicy_Choice: 对手
 AttackTargetPolicy_UntilDefeated: 直至击败
 AttackTargetPolicy_Provocation: 挑衅判定阈值
+KeepTarget: 保持目标
+TargetChoice_Fallback: 无人进攻时
 RaidFocus_Food: 食物（%）
 RaidFocus_Industry: 工业（%）
 RaidFocus_HighValue: 高价值建筑（%）

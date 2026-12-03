@@ -84,6 +84,7 @@ DuringAttack: Saldırı sırasında
 Default: Varsayılan
 PerAttack: Bir saldırı boyunca
 UntilDefeated: Yenilene kadar
+SwitchDuringAttack: Saldırı sırasında değişebilir
 Immediate: Hemen
 AfterProvocation: Kışkırtmadan sonra
 Dynamic: Dinamik

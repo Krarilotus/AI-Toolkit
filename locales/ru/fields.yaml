@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: Окно времени (тики)
 AttackTargetPolicy_Choice: Противник
 AttackTargetPolicy_UntilDefeated: До поражения цели
 AttackTargetPolicy_Provocation: Пороги провокации
+KeepTarget: Удержание цели
+TargetChoice_Fallback: Если никто не нападал
 RaidFocus_Food: Еда (%)
 RaidFocus_Industry: Производство (%)
 RaidFocus_HighValue: Ценные здания (%)

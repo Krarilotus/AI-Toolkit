@@ -296,6 +296,8 @@ ProvocationRules_WindowTicks: بازهٔ زمانی (تیک)
 AttackTargetPolicy_Choice: حریف
 AttackTargetPolicy_UntilDefeated: تا شکست هدف
 AttackTargetPolicy_Provocation: آستانه‌های تحریک
+KeepTarget: نگه‌داشتن هدف
+TargetChoice_Fallback: اگر کسی حمله نکرده
 RaidFocus_Food: غذا (%)
 RaidFocus_Industry: صنعت (%)
 RaidFocus_HighValue: ساختمان‌های ارزشمند (%)
