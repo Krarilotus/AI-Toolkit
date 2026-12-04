@@ -153,12 +153,16 @@ pub fn resolve_graphics(root: &Path) -> Result<Graphics> {
                     inputs.push(lua.clone());
                     for capture in registration.captures_iter(&uncomment(&lua)) {
                         let mut relative = capture[1].replace('\\', "/");
-                        let prefix = format!("ucp/plugins/{name}-*/");
-                        if relative.starts_with(&prefix) {
-                            relative = format!(
-                                "ucp/plugins/{name}-{version}/{}",
-                                &relative[prefix.len()..]
-                            );
+                        // UCP aliases both ucp/plugins/{name}/ and
+                        // ucp/plugins/{name}-*/ to the loaded version's folder.
+                        for prefix in [
+                            format!("ucp/plugins/{name}/"),
+                            format!("ucp/plugins/{name}-*/"),
+                        ] {
+                            if let Some(rest) = relative.strip_prefix(&prefix) {
+                                relative = format!("ucp/plugins/{name}-{version}/{rest}");
+                                break;
+                            }
                         }
                         if relative.contains('*')
                             || relative.split('/').any(|p| p == "..")
