@@ -1020,7 +1020,6 @@ ActualSiegeResourcePayment: Siege engines cost their materials and gold before t
 CoordinatedSiegeHarassment: Gathers siege engines and sends them against reachable targets together.
 SiegeHarassMinEngines: Ready siege engines before a harassment group leaves. Needs Coordinated siege harassment.
 LargerSiegeForces: Builds more siege engines while free engineers remain.
-SiegeForceMax: 'Most siege engines at once. 0: as many as free engineers allow. Needs Larger siege forces.'
 AICTactics_PatrolOrders: Which patrol groups join an attack.
 AICTactics_PatrolOrders_Native: 'As the game does: only the first patrol group joins the attack.'
 AICTactics_PatrolOrders_AllGroups: Every patrol group joins the attack.

@@ -837,7 +837,6 @@ ActualSiegeResourcePayment: ادوات محاصره پیش از ساخت، مص�
 CoordinatedSiegeHarassment: ادوات محاصره را جمع می‌کند و با هم به سوی هدف‌های در دسترس می‌فرستد.
 SiegeHarassMinEngines: ادوات محاصرهٔ آماده پیش از حرکت گروه ایذایی. آتش ایذایی هماهنگ محاصره لازم است.
 LargerSiegeForces: تا وقتی مهندس آزاد هست ادوات محاصرهٔ بیشتری می‌سازد.
-SiegeForceMax: 'بیشترین ادوات محاصره هم‌زمان. ۰: به اندازه‌ای که مهندسان آزاد اجازه دهند. نیروهای محاصرهٔ بزرگ‌تر لازم است.'
 AICTactics_PatrolOrders: کدام گروه‌های گشت به حمله می‌پیوندند.
 AICTactics_PatrolOrders_Native: 'مانند بازی: فقط نخستین گروه گشت به حمله می‌پیوندد.'
 AICTactics_PatrolOrders_AllGroups: همهٔ گروه‌های گشت به حمله می‌پیوندند.

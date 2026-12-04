@@ -878,7 +878,6 @@ ActualSiegeResourcePayment: Les engins de siège coûtent leurs matériaux et le
 CoordinatedSiegeHarassment: Rassemble les engins de siège et les envoie ensemble contre des cibles accessibles.
 SiegeHarassMinEngines: Engins de siège prêts avant le départ d’un groupe de harcèlement. Nécessite Tirs de harcèlement coordonnés.
 LargerSiegeForces: Construit plus d’engins de siège tant qu’il reste des ingénieurs libres.
-SiegeForceMax: 'Nombre maximal d’engins de siège à la fois. 0 : autant que les ingénieurs libres le permettent. Nécessite Forces de siège renforcées.'
 AICTactics_PatrolOrders: Quels groupes de patrouille rejoignent une attaque.
 AICTactics_PatrolOrders_Native: 'Comme le jeu : seul le premier groupe de patrouille rejoint l’attaque.'
 AICTactics_PatrolOrders_AllGroups: Chaque groupe de patrouille rejoint l’attaque.

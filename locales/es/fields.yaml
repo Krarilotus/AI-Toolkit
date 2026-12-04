@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Pagar el coste de asedio en recursos
 CoordinatedSiegeHarassment: Hostigamiento de asedio coordinado
 SiegeHarassMinEngines: Mínimo de máquinas para hostigar
 LargerSiegeForces: Fuerzas de asedio ampliadas
-SiegeForceMax: Máximo de máquinas de asedio en el asalto
 AICTactics_SiegeTowerCrew: Dotación de la torre de asedio
 AICTactics_PatrolExtraGroups: Patrullas de ataque adicionales
 AICTactics_PatrolMinSize: Tamaño mínimo de patrulla

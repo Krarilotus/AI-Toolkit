@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: پرداخت هزینهٔ منابع ادوات مح
 CoordinatedSiegeHarassment: آتش ایذایی هماهنگ محاصره
 SiegeHarassMinEngines: حداقل ادوات برای آتش ایذایی
 LargerSiegeForces: نیروهای محاصرهٔ بزرگ‌تر
-SiegeForceMax: حداکثر ادوات محاصره در حمله
 AICTactics_SiegeTowerCrew: خدمهٔ برج محاصره
 AICTactics_PatrolExtraGroups: گروه‌های گشت تهاجمی اضافی
 AICTactics_PatrolMinSize: حداقل نفرات گشت

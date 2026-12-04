@@ -850,7 +850,6 @@ ActualSiegeResourcePayment: Las máquinas de asedio cuestan sus materiales y oro
 CoordinatedSiegeHarassment: Reúne máquinas de asedio y las envía juntas contra objetivos alcanzables.
 SiegeHarassMinEngines: Máquinas de asedio listas antes de que salga un grupo de hostigamiento. Requiere Hostigamiento de asedio coordinado.
 LargerSiegeForces: Construye más máquinas de asedio mientras queden ingenieros libres.
-SiegeForceMax: 'Máximo de máquinas de asedio a la vez. 0: tantas como permitan los ingenieros libres. Requiere Fuerzas de asedio ampliadas.'
 AICTactics_PatrolOrders: Qué grupos de patrulla se unen a un ataque.
 AICTactics_PatrolOrders_Native: 'Como el juego: solo el primer grupo de patrulla se une al ataque.'
 AICTactics_PatrolOrders_AllGroups: Todos los grupos de patrulla se unen al ataque.

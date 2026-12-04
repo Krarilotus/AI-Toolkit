@@ -961,6 +961,7 @@ function loadFromContent(content, path, options = {}) {
   followCastlePopulation = true;
   replaceActiveDocument();
   data = JSON.parse(content);
+  for (const key of retiredAicFields) delete data.aic?.[key];
   hasCharacterDocument = true;
   rejectedDrafts.clear();
   pluginSwitches = { ...pluginSwitches, toggleTroops: loadPluginPreference("troop", path),
@@ -1310,7 +1311,6 @@ const optionalCharacterFields = {
   CoordinatedSiegeHarassment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64, vanilla: 0, ...tacticsSetting },
   AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
   AICTactics_PatrolOrders: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
   AICTactics_PatrolFormation: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
@@ -1384,7 +1384,9 @@ const aicTacticsFields = new Set(["RecruitPolicy", "RecruitProbSortieDefault", "
   "AttackTargetPolicy", "AttackTargetCommitment", "AttackActivation", "ProvocationRules", "AttackPreparation",
   "RaidTargetPolicy", "RaidGroupCount", "RaidMinGroupSize", "RaidFocus", "RaidRiskTolerance", "RaidEnemyScope",
   "SafeSiegePlacement", "ActualSiegeResourcePayment", "CoordinatedSiegeHarassment", "SiegeHarassMinEngines",
-  "LargerSiegeForces", "SiegeForceMax"]);
+  "LargerSiegeForces"]);
+// AIC Tactics fields the module no longer reads; dropped when a file loads.
+const retiredAicFields = ["SiegeForceMax"];
 const isAicTacticsField = key => key.startsWith("AICTactics_") || aicTacticsFields.has(key);
 const tacticsTopic = ({ key, path }) => isOptionalCharacterPath(path, key) ? optionalCharacterFields[key].topic : undefined;
 

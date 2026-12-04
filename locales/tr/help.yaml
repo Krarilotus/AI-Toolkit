@@ -799,7 +799,6 @@ ActualSiegeResourcePayment: Kuşatma araçları inşa edilmeden önce malzeme ve
 CoordinatedSiegeHarassment: Kuşatma araçlarını toplar ve ulaşılabilir hedeflere birlikte gönderir.
 SiegeHarassMinEngines: Taciz grubu yola çıkmadan önce hazır kuşatma aracı sayısı. Eşgüdümlü kuşatma tacizi gerekir.
 LargerSiegeForces: Boşta mühendis kaldıkça daha fazla kuşatma aracı yapar.
-SiegeForceMax: 'Aynı anda en fazla kuşatma aracı. 0: boştaki mühendislerin izin verdiği kadar. Daha büyük kuşatma kuvveti gerekir.'
 AICTactics_PatrolOrders: Hangi devriye gruplarının saldırıya katıldığı.
 AICTactics_PatrolOrders_Native: 'Oyundaki gibi: yalnızca ilk devriye grubu saldırıya katılır.'
 AICTactics_PatrolOrders_AllGroups: Her devriye grubu saldırıya katılır.

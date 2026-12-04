@@ -739,7 +739,6 @@ ActualSiegeResourcePayment: 攻城器械在建造前消耗其材料和黄金。
 CoordinatedSiegeHarassment: 集结攻城器械，一起派往可到达的目标。
 SiegeHarassMinEngines: 骚扰组出发前须就绪的攻城器械数。需要协同攻城骚扰。
 LargerSiegeForces: 只要还有空闲工程师就建造更多攻城器械。
-SiegeForceMax: 同时最多的攻城器械数。0：空闲工程师允许多少就多少。需要扩大攻城部队。
 AICTactics_PatrolOrders: 哪些巡逻组加入进攻。
 AICTactics_PatrolOrders_Native: 与游戏相同：只有第一个巡逻组加入进攻。
 AICTactics_PatrolOrders_AllGroups: 所有巡逻组都加入进攻。

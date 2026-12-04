@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Kuşatma araçlarının kaynak bedelini öde
 CoordinatedSiegeHarassment: Eşgüdümlü kuşatma tacizi
 SiegeHarassMinEngines: Taciz için gereken en az araç
 LargerSiegeForces: Daha büyük kuşatma kuvveti
-SiegeForceMax: Taarruzda azami kuşatma aracı
 AICTactics_SiegeTowerCrew: Kuşatma kulesi mürettebatı
 AICTactics_PatrolExtraGroups: Ek saldırı devriyeleri
 AICTactics_PatrolMinSize: En küçük devriye grubu

@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Расходовать ресурсы на осад�
 CoordinatedSiegeHarassment: Согласованный осадный обстрел
 SiegeHarassMinEngines: Минимум орудий для обстрела
 LargerSiegeForces: Увеличенные осадные силы
-SiegeForceMax: Максимум осадных орудий в штурме
 AICTactics_SiegeTowerCrew: Расчёт осадной башни
 AICTactics_PatrolExtraGroups: Дополнительные ударные патрули
 AICTactics_PatrolMinSize: Минимальный размер патруля

@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Payer les engins de siège en ressources
 CoordinatedSiegeHarassment: Tirs de harcèlement coordonnés
 SiegeHarassMinEngines: Nombre minimal d’engins de harcèlement
 LargerSiegeForces: Forces de siège renforcées
-SiegeForceMax: Maximum d’engins de siège à l’assaut
 AICTactics_SiegeTowerCrew: Équipage de tour de siège
 AICTactics_PatrolExtraGroups: Patrouilles d’attaque supplémentaires
 AICTactics_PatrolMinSize: Taille minimale d’une patrouille

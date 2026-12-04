@@ -931,7 +931,6 @@ ActualSiegeResourcePayment: Az ostromgépek az építés előtt anyagba és aran
 CoordinatedSiegeHarassment: Összegyűjti az ostromgépeket, és együtt küldi őket elérhető célokra.
 SiegeHarassMinEngines: Kész ostromgépek, mielőtt egy zaklatócsoport elindul. Összehangolt ostromtűz kell hozzá.
 LargerSiegeForces: Több ostromgépet épít, amíg vannak szabad mérnökök.
-SiegeForceMax: 'Legtöbb ostromgép egyszerre. 0: amennyit a szabad mérnökök engednek. Nagyobb ostromsereg kell hozzá.'
 AICTactics_PatrolOrders: Mely járőrcsoportok csatlakoznak a támadáshoz.
 AICTactics_PatrolOrders_Native: 'Ahogy a játék: csak az első járőrcsoport csatlakozik.'
 AICTactics_PatrolOrders_AllGroups: Minden járőrcsoport csatlakozik a támadáshoz.

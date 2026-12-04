@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Rohstoffkosten für Belagerungsgeräte zahlen
 CoordinatedSiegeHarassment: Koordinierter Beschuss
 SiegeHarassMinEngines: Mindestzahl an Geräten für Beschuss
 LargerSiegeForces: Größere Belagerungstrupps
-SiegeForceMax: Höchstzahl an Belagerungsgeräten im Angriff
 AICTactics_SiegeTowerCrew: Besatzung des Belagerungsturms
 AICTactics_PatrolExtraGroups: Zusätzliche Angriffspatrouillen
 AICTactics_PatrolMinSize: Mindestgröße der Patrouille

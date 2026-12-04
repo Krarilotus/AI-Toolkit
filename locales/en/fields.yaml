@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Pay siege resource costs
 CoordinatedSiegeHarassment: Coordinated siege harassment
 SiegeHarassMinEngines: Minimum engines for harassment
 LargerSiegeForces: Larger siege forces
-SiegeForceMax: Maximum assault siege engines
 AICTactics_SiegeTowerCrew: Siege tower crew
 AICTactics_PatrolExtraGroups: Additional attack patrol groups
 AICTactics_PatrolMinSize: Minimum patrol group size

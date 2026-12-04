@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: Ostromgépek nyersanyagköltségének fizetése
 CoordinatedSiegeHarassment: Összehangolt ostromtűz
 SiegeHarassMinEngines: Zaklató ostromgépek minimális száma
 LargerSiegeForces: Nagyobb ostromsereg
-SiegeForceMax: Rohamozó ostromgépek legnagyobb száma
 AICTactics_SiegeTowerCrew: Ostromtorony legénysége
 AICTactics_PatrolExtraGroups: További támadó járőrök
 AICTactics_PatrolMinSize: Járőr minimális létszáma

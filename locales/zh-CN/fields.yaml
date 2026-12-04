@@ -253,7 +253,6 @@ ActualSiegeResourcePayment: 支付攻城器械资源费用
 CoordinatedSiegeHarassment: 协同攻城骚扰
 SiegeHarassMinEngines: 实施骚扰所需最少器械
 LargerSiegeForces: 扩大攻城部队
-SiegeForceMax: 进攻时最多攻城器械
 AICTactics_SiegeTowerCrew: 攻城塔操作人员
 AICTactics_PatrolExtraGroups: 额外进攻巡逻队
 AICTactics_PatrolMinSize: 巡逻队最少人数

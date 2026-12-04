@@ -925,7 +925,6 @@ ActualSiegeResourcePayment: Belagerungsgeräte kosten ihr Material und Gold, bev
 CoordinatedSiegeHarassment: Sammelt Belagerungsgeräte und schickt sie gemeinsam gegen erreichbare Ziele.
 SiegeHarassMinEngines: Bereite Belagerungsgeräte, bevor eine Störgruppe aufbricht. Braucht Koordinierter Beschuss.
 LargerSiegeForces: Baut mehr Belagerungsgeräte, solange freie Ingenieure da sind.
-SiegeForceMax: 'Höchstens so viele Belagerungsgeräte zugleich. 0: so viele, wie freie Ingenieure erlauben. Braucht Größere Belagerungstrupps.'
 AICTactics_PatrolOrders: Welche Patrouillengruppen sich einem Angriff anschließen.
 AICTactics_PatrolOrders_Native: 'Wie im Spiel: Nur die erste Patrouillengruppe greift mit an.'
 AICTactics_PatrolOrders_AllGroups: Jede Patrouillengruppe greift mit an.
