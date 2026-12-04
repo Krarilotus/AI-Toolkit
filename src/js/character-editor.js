@@ -330,7 +330,7 @@ else if (typeof value === "number") {
   input.value = value;
   const limit = groupCountLimits[key];
   if (limit !== undefined) {
-    input.dataset.aicField = key;
+    input.dataset.groupCount = key;
     input.title = `0–${limit}`;
     markInvalid(input, !integerInRange(value, 0, limit));
   }
