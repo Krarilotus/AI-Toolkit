@@ -1356,7 +1356,7 @@ const optionalCharacterFields = {
   },
   AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], absent: "HidingCastle", ...lordHunt },
-  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, absent: 0 },
+  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...launcherSetting },
   AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, absent: 50, ...lordHunt },
   AICTactics_LordHuntBreachBuildings: { topic: "LordHunt", after: "TargetChoice", values: [true, false], absent: false },
   AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },

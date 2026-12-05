@@ -814,7 +814,7 @@ AICTactics_SiegeScreenExtraGroups: Araçlar çalışırken ayrı araçları koru
 AICTactics_SiegeTowerCrew: Kuşatma savunması askerlerinin sura giden kuşatma kulelerine binip binmeyeceği. Improved Siegeengines içinde tırmanılabilir kule gerekir.
 AICTactics_SiegeTowerCrew_true: Kuşatma savunması askerleri sura ilerleyen kuşatma kulelerine biner.
 AICTactics_SiegeTowerCrew_false: Standart kuleye binme.
-AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Boş bırakılırsa UCP2-Legacy’nin "Daha etkin yapay zekâ saldırıları" kaydırıcısı kullanılır.
+AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
 AICTactics_LordHuntRetarget: İnsan oyuncuya karşı, lord ulaşılamayan bir müttefik kalesine saklanırsa kuşatmayı oraya taşır. Açıkken gedik yalnızca bir asker lorda ulaşabildiğinde sayılır; o zamana dek surlara saldırı sürer.
 AICTactics_LordHuntRetarget_true: Kuşatmayı lordun ulaşılamaz biçimde saklandığı müttefik kalesine taşır.
 AICTactics_LordHuntRetarget_false: Asla bir müttefik kalesine saldırmaz; lordun kendi kalesinde kalır.
@@ -823,7 +823,7 @@ AICTactics_LordHuntSiege_HidingCastle: Kuşatma araçları lordun saklandığı 
 AICTactics_LordHuntSiege_HomeCastle: Kuşatma araçları lordun kendi kalesinde kalır.
 AICTactics_LordHuntShare: İnsan lord iç kulesinden inip erişilebilir olduğunda, saldırı birliklerinin bu payı (mühendis, hendek kazıcı, merdivenci, lağımcı ve kuşatma ekibi hariç) gedikten önce de ve gedik sonrası hücuma ek olarak ona koşar; diğerleri saldırıyı sürdürür. 0’ın üstünde, bir asker ona ulaşana dek surlara saldırı sürer.
 AICTactics_LordHuntSplitShare: Saklanan lordun kendi kalesi ayaktayken ana ordunun bu payı diğer kaleye saldırmayı sürdürür. 0 bölünmüş birlik göndermez.
-AICTactics_LordHuntBreachBuildings: Lord avı açıkken ana ordu, kuşatma savunması, öncü ve suikastçılar için Bina payını gedikten sonra da sürdürür. UCP2-Legacy’nin "Daha etkin yapay zekâ saldırıları" ayarını gerektirir.
+AICTactics_LordHuntBreachBuildings: Lord avı açıkken ana ordu, kuşatma savunması, öncü ve suikastçılar için Bina payını gedikten sonra da sürdürür. Bina payı gerektirir.
 AICTactics_LordHuntBreachBuildings_true: Ana ordu, kuşatma savunması, öncü ve suikastçılar gedikten sonra bina payını korur.
 AICTactics_LordHuntBreachBuildings_false: Gedik sonrası emirler değişmez.
 AICTactics_AllyRelief: Kalesi saldırı altındaki bir müttefike ve insan müttefik istediğinde boşta duran saldırı birlikleri gönderir.

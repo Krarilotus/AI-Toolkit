@@ -1035,7 +1035,7 @@ AICTactics_SiegeScreenExtraGroups: Splits siege defence into this many more grou
 AICTactics_SiegeTowerCrew: Whether siege defence troops ride this AI's siege towers to the walls. Needs climbable siege towers in Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: Siege defence troops board siege towers moving to the walls.
 AICTactics_SiegeTowerCrew_false: Standard tower boarding.
-AICTactics_BuildingParts: 'In the wall assault, of every 6 + N targets, 4 are walls, 2 towers or gatehouses and N buildings. Empty uses UCP2-Legacy''s "More active AI attacks" slider.'
+AICTactics_BuildingParts: In the wall assault, of every 6 + N targets, 4 are walls, 2 towers or gatehouses and N buildings. After a breach, every attack group but the backup goes for the lord.
 AICTactics_LordHuntRetarget: Against a human player, moves the siege to an ally's castle if the lord hides there out of reach. While on, the breach counts only once a troop can reach the lord; until then, walls stay under assault.
 AICTactics_LordHuntRetarget_true: Moves the siege to the ally's castle where the lord hides out of reach.
 AICTactics_LordHuntRetarget_false: Never attacks an ally's castle; stays on the lord's own castle.
@@ -1044,7 +1044,7 @@ AICTactics_LordHuntSiege_HidingCastle: Siege engines go to the ally's castle whe
 AICTactics_LordHuntSiege_HomeCastle: Siege engines stay on the lord's own castle.
 AICTactics_LordHuntShare: When a human lord is off his keep and reachable, this share of attack troops (not engineers, diggers, laddermen, tunnellers or siege crews) rushes him while others keep assaulting, also before the breach and on top of the post-breach rush. Above 0, walls stay under assault until a troop can reach him.
 AICTactics_LordHuntSplitShare: While the hiding lord's own castle still stands, this share of the main army keeps attacking the other castle. 0 sends no split troops.
-AICTactics_LordHuntBreachBuildings: 'When lord hunt is active, keeps Building share going after the breach for the main army, siege defence, vanguard and assassins. Needs UCP2-Legacy''s "More active AI attacks".'
+AICTactics_LordHuntBreachBuildings: When lord hunt is active, keeps Building share going after the breach for the main army, siege defence, vanguard and assassins. Needs a building share.
 AICTactics_LordHuntBreachBuildings_true: Main army, siege defence, vanguard and assassins keep the building share after the breach.
 AICTactics_LordHuntBreachBuildings_false: Post-breach orders stay unchanged.
 AICTactics_AllyRelief: Sends idle attack troops to an ally whose castle is under attack, and when a human ally asks.

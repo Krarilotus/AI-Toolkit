@@ -893,7 +893,7 @@ AICTactics_SiegeScreenExtraGroups: Divise la défense de siège en autant de gro
 AICTactics_SiegeTowerCrew: Si la défense de siège monte dans les tours de siège de cette IA vers les murs. Nécessite des tours escaladables dans Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: La défense de siège embarque dans les tours de siège en route vers les murs.
 AICTactics_SiegeTowerCrew_false: Embarquement standard du jeu.
-AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Vide suit le curseur « Attaques de l’IA plus actives » d’UCP2-Legacy.
+AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
 AICTactics_LordHuntRetarget: Contre un joueur humain, déplace le siège vers le château d’un allié si le seigneur s’y cache hors d’atteinte. Activé, la brèche ne compte qu’une fois le seigneur atteignable ; avant cela, les murs restent assaillis.
 AICTactics_LordHuntRetarget_true: Déplace le siège vers le château allié où le seigneur se cache hors d’atteinte.
 AICTactics_LordHuntRetarget_false: N’attaque jamais un château allié ; reste sur le château du seigneur.
@@ -902,7 +902,7 @@ AICTactics_LordHuntSiege_HidingCastle: Les engins de siège vont au château all
 AICTactics_LordHuntSiege_HomeCastle: Les engins de siège restent sur le château du seigneur.
 AICTactics_LordHuntShare: Quand un seigneur humain est hors de son donjon et atteignable, cette part des troupes d’attaque (hors ingénieurs, terrassiers, porte-échelles, sapeurs et équipages de siège) fonce sur lui pendant que le reste poursuit l’assaut, même avant la brèche et en plus de la ruée après brèche. Au-dessus de 0, les murs restent assaillis jusqu’à pouvoir l’atteindre.
 AICTactics_LordHuntSplitShare: Tant que le propre château du seigneur caché tient encore, cette part de l’armée principale continue d’attaquer l’autre château. 0 n’envoie aucun détachement.
-AICTactics_LordHuntBreachBuildings: Lorsque la chasse au seigneur est active, maintient la Part des bâtiments après la brèche pour l’armée principale, la défense de siège, l’avant-garde et les assassins. Nécessite « Attaques de l’IA plus actives » d’UCP2-Legacy.
+AICTactics_LordHuntBreachBuildings: Lorsque la chasse au seigneur est active, maintient la Part des bâtiments après la brèche pour l’armée principale, la défense de siège, l’avant-garde et les assassins. Nécessite une part des bâtiments.
 AICTactics_LordHuntBreachBuildings_true: Armée principale, défense de siège, avant-garde et assassins gardent la part des bâtiments après la brèche.
 AICTactics_LordHuntBreachBuildings_false: Les ordres après la brèche ne changent pas.
 AICTactics_AllyRelief: Envoie des troupes d’attaque inactives à un allié dont le château est attaqué, et sur demande d’un allié humain.

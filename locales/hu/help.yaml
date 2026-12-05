@@ -946,7 +946,7 @@ AICTactics_SiegeScreenExtraGroups: Ennyivel több csoportra osztja az ostromvéd
 AICTactics_SiegeTowerCrew: Felszálljon-e az ostromvédelem az MI ostromtornyaira a falak felé. Megmászható tornyok kellenek az Improved Siegeengines modulban.
 AICTactics_SiegeTowerCrew_true: Az ostromvédelem felszáll a fal felé tartó ostromtornyokra.
 AICTactics_SiegeTowerCrew_false: A játék szokásos toronybeszállása.
-AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Üresen a UCP2-Legacy „Aktívabb MI-támadások” csúszkája dönt.
+AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
 AICTactics_LordHuntRetarget: Emberi játékos ellen áthelyezi az ostromot egy szövetséges várára, ha a lord ott elérhetetlenül bujkál. Bekapcsolva csak akkor számít áttörésnek, ha egy egység eléri a lordot; addig a falakat támadják.
 AICTactics_LordHuntRetarget_true: Áthelyezi az ostromot arra a szövetséges várra, ahol a lord elérhetetlenül bujkál.
 AICTactics_LordHuntRetarget_false: Soha nem támad szövetséges várat; a lord saját váránál marad.
@@ -955,7 +955,7 @@ AICTactics_LordHuntSiege_HidingCastle: Az ostromgépek a szövetséges várához
 AICTactics_LordHuntSiege_HomeCastle: Az ostromgépek a lord saját váránál maradnak.
 AICTactics_LordHuntShare: Ha az emberi lord lejött a lakótornyáról és elérhető, a támadó csapatok ekkora része (mérnökök, árkolók, létrások, alagútásók és géplegénység nélkül) ráront, akár áttörés előtt és az áttörés utáni rohamon felül is, míg a többiek támadnak. 0 felett a falakat addig támadják, amíg egy egység el nem éri.
 AICTactics_LordHuntSplitShare: Amíg a bujkáló lord saját vára még áll, a fősereg ekkora része tovább támadja a másik várat. A 0 nem választ le csapatot.
-AICTactics_LordHuntBreachBuildings: Aktív lordvadászatnál áttörés után is megőrzi az Épületrészt a főseregnél, ostromvédelemnél, előőrsnél és orgyilkosoknál. Kell hozzá a UCP2-Legacy „Aktívabb MI-támadások” opciója.
+AICTactics_LordHuntBreachBuildings: Aktív lordvadászatnál áttörés után is megőrzi az Épületrészt a főseregnél, ostromvédelemnél, előőrsnél és orgyilkosoknál. Kell hozzá épületrész.
 AICTactics_LordHuntBreachBuildings_true: A fősereg, ostromvédelem, előőrs és orgyilkosok áttörés után is tartják az épületrészt.
 AICTactics_LordHuntBreachBuildings_false: Az áttörés utáni parancsok változatlanok maradnak.
 AICTactics_AllyRelief: Tétlen támadó csapatokat küld a támadás alatt álló szövetségesnek, illetve emberi szövetséges kérésére.

@@ -940,7 +940,7 @@ AICTactics_SiegeScreenExtraGroups: Teilt den Belagerungsschutz während des Eins
 AICTactics_SiegeTowerCrew: Ob Belagerungsschutz auf den Belagerungstürmen dieser KI zur Mauer mitfährt. Braucht begehbare Türme in Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: Belagerungsschutz steigt auf Belagerungstürme, die zur Mauer fahren.
 AICTactics_SiegeTowerCrew_false: Übliches Betreten von Belagerungstürmen.
-AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Leer nutzt den Regler „Aktivere KI-Angriffe“ von UCP2-Legacy.
+AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
 AICTactics_LordHuntRetarget: Gegen einen menschlichen Spieler verlegt dies die Belagerung zur Burg eines Verbündeten, wenn der Lord dort unerreichbar steckt. Solange aktiv, zählt der Durchbruch erst, wenn eine Einheit ihn erreicht; bis dahin bleiben die Mauern unter Angriff.
 AICTactics_LordHuntRetarget_true: Verlegt die Belagerung zur verbündeten Burg, in der der Lord unerreichbar steckt.
 AICTactics_LordHuntRetarget_false: Greift nie die Burg eines Verbündeten an; bleibt bei der eigenen Burg des Lords.
@@ -949,7 +949,7 @@ AICTactics_LordHuntSiege_HidingCastle: Die Belagerungsgeräte ziehen zur verbün
 AICTactics_LordHuntSiege_HomeCastle: Die Belagerungsgeräte bleiben vor der eigenen Burg des Lords.
 AICTactics_LordHuntShare: Ist ein menschlicher Lord vom Bergfried weg und erreichbar, stürmt dieser Anteil der Angriffstruppen (ohne Baumeister, Gräber, Leiterträger, Tunnelgräber und Gerätebesatzung) auf ihn los, auch vor dem Durchbruch und zusätzlich zum Sturm danach; die übrigen greifen weiter an. Über 0 bleiben die Mauern unter Angriff, bis eine Einheit ihn erreicht.
 AICTactics_LordHuntSplitShare: Solange die eigene Burg des versteckten Lords noch steht, greift dieser Anteil der Hauptarmee die andere Burg weiter an. 0 entsendet keinen Teiltrupp.
-AICTactics_LordHuntBreachBuildings: Bei aktiver Lordjagd gilt der Gebäudeanteil nach dem Durchbruch weiter für Hauptarmee, Belagerungsschutz, Vorhut und Assassinen. Braucht „Aktivere KI-Angriffe“ in UCP2-Legacy.
+AICTactics_LordHuntBreachBuildings: Bei aktiver Lordjagd gilt der Gebäudeanteil nach dem Durchbruch weiter für Hauptarmee, Belagerungsschutz, Vorhut und Assassinen. Braucht einen Gebäudeanteil.
 AICTactics_LordHuntBreachBuildings_true: Hauptarmee, Belagerungsschutz, Vorhut und Assassinen behalten den Gebäudeanteil nach dem Durchbruch bei.
 AICTactics_LordHuntBreachBuildings_false: Befehle nach dem Durchbruch bleiben unverändert.
 AICTactics_AllyRelief: Schickt untätige Angriffstruppen an einen angegriffenen Verbündeten sowie auf Anfrage eines menschlichen Verbündeten.

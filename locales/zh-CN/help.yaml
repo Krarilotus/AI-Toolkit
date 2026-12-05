@@ -754,7 +754,7 @@ AICTactics_SiegeScreenExtraGroups: 攻城器械作业时，将攻城护卫额外
 AICTactics_SiegeTowerCrew: 是否让攻城护卫队登上此 AI 驶向城墙的攻城塔。需在 Improved Siegeengines 中启用可登攻城塔。
 AICTactics_SiegeTowerCrew_true: 攻城护卫队登上驶向城墙的攻城塔。
 AICTactics_SiegeTowerCrew_false: 按游戏标准规则登塔。
-AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。留空则由 UCP2-Legacy 的“更积极的 AI 进攻”滑块决定。
+AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
 AICTactics_LordHuntRetarget: 进攻人类玩家时，若领主躲进进攻部队无法抵达的盟友城堡，则将攻城转往该城堡。开启时，只有部队能抵达领主才算突破，此前持续猛攻城墙。
 AICTactics_LordHuntRetarget_true: 将攻城转往领主藏身且无法抵达的盟友城堡。
 AICTactics_LordHuntRetarget_false: 绝不进攻盟友城堡，始终留在领主自己的城堡。
@@ -763,7 +763,7 @@ AICTactics_LordHuntSiege_HidingCastle: 攻城器械前往领主躲藏的盟友�
 AICTactics_LordHuntSiege_HomeCastle: 攻城器械留在领主自己的城堡。
 AICTactics_LordHuntShare: 当人类领主离开主堡且部队可抵达时，这一比例的进攻部队（不含工程师、挖壕兵、云梯兵、地道兵和器械乘员）会直扑领主，其余继续攻城，突破前即生效并叠加于突破后的猛攻。高于 0 时，在部队能抵达领主前持续猛攻城墙。
 AICTactics_LordHuntSplitShare: 躲藏领主的自家城堡尚存时，主力部队中继续进攻另一座城堡的比例。0 表示不分兵。
-AICTactics_LordHuntBreachBuildings: 启用猎杀领主时，突破后主力部队、攻城护卫、先锋和刺客继续沿用建筑目标占比。需启用 UCP2-Legacy 的“更积极的 AI 进攻”。
+AICTactics_LordHuntBreachBuildings: 启用猎杀领主时，突破后主力部队、攻城护卫、先锋和刺客继续沿用建筑目标占比。需要设置建筑目标占比。
 AICTactics_LordHuntBreachBuildings_true: 突破后，主力部队、攻城护卫、先锋和刺客继续按建筑占比分兵。
 AICTactics_LordHuntBreachBuildings_false: 突破后的指令保持不变。
 AICTactics_AllyRelief: 将空闲进攻部队派往遇袭盟友，也在人类盟友求援时出兵。
