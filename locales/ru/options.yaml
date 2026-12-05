@@ -63,9 +63,9 @@ dig: копать
 hold: держать позицию
 patrol: патрулировать
 Native: Как в игре
-PatrolVanilla: One group
-PatrolSpread: Spread around the castle
-PatrolRoutes: Smart routes
+PatrolVanilla: Одна группа
+PatrolSpread: По кругу вокруг замка
+PatrolRoutes: Умные маршруты
 EngineApproach: Впереди осадных орудий
 HidingCastle: Замок-убежище
 HomeCastle: Родной замок

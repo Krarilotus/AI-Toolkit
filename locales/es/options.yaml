@@ -63,9 +63,9 @@ dig: Cavar
 hold: Mantener posición
 patrol: Patrullar
 Native: Original
-PatrolVanilla: One group
-PatrolSpread: Spread around the castle
-PatrolRoutes: Smart routes
+PatrolVanilla: Un grupo
+PatrolSpread: Repartidos por el castillo
+PatrolRoutes: Rutas inteligentes
 EngineApproach: Por delante de las máquinas de asedio
 HidingCastle: Castillo refugio
 HomeCastle: Castillo propio

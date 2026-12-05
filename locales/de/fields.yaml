@@ -230,7 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Arabischer Schwertkämpfer: Startaufgab
 AIVTroops_Movement_ArabianSwordsman: 'Arabischer Schwertkämpfer: Bewegung'
 AIVTroops_InitialRole_FireThrower: 'Feuerwerfer: Startaufgabe'
 AIVTroops_Movement_FireThrower: 'Feuerwerfer: Bewegung'
-AICTactics_PatrolMode: Patrol mode
+AICTactics_PatrolMode: Patrouillenmodus
 BuildingRepairInterval: Gebäudereparaturintervall (s)
 BuildingRepairMinimumGold: Mindestgold für Gebäudereparaturen
 RecruitPolicy: Rekrutierungsregeln
@@ -251,41 +251,41 @@ ActualSiegeResourcePayment: Rohstoffkosten für Belagerungsgeräte zahlen
 CoordinatedSiegeHarassment: Koordinierter Beschuss
 SiegeHarassMinEngines: Mindestzahl an Geräten für Beschuss
 LargerSiegeForces: Größere Belagerungstrupps
-AICTactics_SiegeTowerCrew: Besatzung des Belagerungsturms
-AICTactics_BuildingParts: Building targets in the wall assault
-AICTactics_PatrolExtraGroups: Zusätzliche Angriffspatrouillen
-AICTactics_PatrolMinSize: Mindestgröße der Patrouille
-AICTactics_PatrolRadius: Patrouillenradius (Felder)
-AICTactics_SiegeScreen: Befehle für Belagerungseskorten
-AICTactics_SiegeScreenForward: Vorsprung der Belagerungseskorte (Felder)
-AICTactics_SiegeScreenExtraGroups: Zusätzliche Belagerungseskorten
+AICTactics_SiegeTowerCrew: Belagerungsturm-Besatzung
+AICTactics_BuildingParts: Gebäudeanteil
+AICTactics_PatrolExtraGroups: Zusätzliche Patrouillengruppen
+AICTactics_PatrolMinSize: Mindestgruppengröße
+AICTactics_PatrolRadius: Ringabstand (Felder)
+AICTactics_SiegeScreen: Belagerungsschutz-Eskorte
+AICTactics_SiegeScreenForward: Belagerungsschutz-Vorsprung (Felder)
+AICTactics_SiegeScreenExtraGroups: Zusätzliche Belagerungsschutz-Gruppen
 AttackPreparation: Angriffsvorbereitung
 AttackTargetPolicy: Zielwahl für Angriffe
 AttackTargetCommitment: Angriffsziel beibehalten
 AttackActivation: Angriffsauslöser
 ProvocationRules: Schwellen für Provokation
-AICTactics_LordHuntRetarget: Fliehenden Lord verfolgen
-AICTactics_LordHuntSiege: Belagerungsziel bei Verfolgung
-AICTactics_LordHuntShare: Truppen zur Verfolgung des Lords (%)
-AICTactics_LordHuntSplitShare: Anteil des Verfolgungstrupps (%)
-AICTactics_LordHuntBreachBuildings: Split the army at a breach
+AICTactics_LordHuntRetarget: Verstecktem Lord folgen
+AICTactics_LordHuntSiege: Belagerungsziel bei Teilung
+AICTactics_LordHuntShare: Lordjagd-Anteil (%)
+AICTactics_LordHuntSplitShare: Teilungsanteil (%)
+AICTactics_LordHuntBreachBuildings: Gebäudeanteil nach Durchbruch
 AICTactics_AllyRelief: Truppenhilfe für Verbündete
-AICTactics_AllyGoods: Verbündete mit Waren versorgen
-AICTactics_AllyGoldKeep: Goldreserve bei Bündnishilfe
-AICTactics_AllyRecruitGoldBuffer: Zusätzliches Gold für Rekrutierung erbitten
-AICTactics_AllyGoldSharePercent: Anteil des überschüssigen Golds für Verbündete (%)
-AICTactics_AllyMonthlyGivePercent: Monatliches Hilfsbudget (%)
-AICTactics_AllyArmySharePercent: Truppenanteil für Bündnishilfe (%)
-AICTactics_AllyReliefGates: Verbündete Tore für Entsatz öffnen
-AICTactics_AllyReliefKeep: Entsatz auf verbündeten Bergfrieden stationieren
-AICTactics_AllyReliefMinMonths: Mindestdauer der Truppenhilfe (Monate)
-AICTactics_AllyReliefMaxMonths: 'Höchstdauer der Truppenhilfe (Monate)'
-AICTactics_AllyReliefEnds: 'Truppenhilfe kehrt heim, wenn'
-AICTactics_AllyReliefEnds_Threatened: 'Eigene Heimat bedroht'
-AICTactics_AllyReliefEnds_WaveReady: 'Eigener Angriff oder nächste Welle bereit'
-AICTactics_AllyReliefEnds_AllyCalm: 'Ruhe beim Verbündeten'
-AICTactics_AllyReliefTopUp: 'Truppenhilfe mit neuen Rekruten auffüllen'
-AICTactics_AllyReliefPauseMonths: 'Pause nach Truppenhilfe (Monate)'
+AICTactics_AllyGoods: Waren und Gold für Verbündete
+AICTactics_AllyGoldKeep: Goldreserve
+AICTactics_AllyRecruitGoldBuffer: Rekrutierungs-Goldpuffer
+AICTactics_AllyGoldSharePercent: Überschussgold (%)
+AICTactics_AllyMonthlyGivePercent: Monatliches Gabenlimit (%)
+AICTactics_AllyArmySharePercent: Anteil der Entsatzarmee (%)
+AICTactics_AllyReliefGates: Verbündete Torhäuser öffnen
+AICTactics_AllyReliefKeep: Auf verbündetem Bergfried
+AICTactics_AllyReliefMinMonths: Mindestdauer Entsatz (Monate)
+AICTactics_AllyReliefMaxMonths: Höchstdauer Entsatz (Monate)
+AICTactics_AllyReliefEnds: Entsatz kehrt heim bei
+AICTactics_AllyReliefEnds_Threatened: Eigene Burg bedroht
+AICTactics_AllyReliefEnds_WaveReady: Eigener Angriff bereit
+AICTactics_AllyReliefEnds_AllyCalm: Ruhe beim Verbündeten
+AICTactics_AllyReliefTopUp: Entsatz auffüllen
+AICTactics_AllyReliefPauseMonths: Pause nach Entsatz (Monate)
 Tunneler: Tunnelgräber
 ProvocationRules_ThreatPower: Bedrohungsstärke
 ProvocationRules_CombatTicks: Kampfdauer (Ticks)
