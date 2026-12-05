@@ -63,10 +63,9 @@ dig: 挖掘
 hold: 坚守
 patrol: 巡逻
 Native: 原版
-AllGroups: 所有组
-Wing: 侧翼
-Mirror: 镜像
-Routes: 独立路线
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: 攻城器械前方
 HidingCastle: 藏身城堡
 HomeCastle: 领主自己的城堡

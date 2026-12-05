@@ -837,15 +837,10 @@ ActualSiegeResourcePayment: ادوات محاصره پیش از ساخت، مص�
 CoordinatedSiegeHarassment: ادوات محاصره را جمع می‌کند و با هم به سوی هدف‌های در دسترس می‌فرستد.
 SiegeHarassMinEngines: ادوات محاصرهٔ آماده پیش از حرکت گروه ایذایی. آتش ایذایی هماهنگ محاصره لازم است.
 LargerSiegeForces: تا وقتی مهندس آزاد هست ادوات محاصرهٔ بیشتری می‌سازد.
-AICTactics_PatrolOrders: کدام گروه‌های گشت به حمله می‌پیوندند.
-AICTactics_PatrolOrders_Native: 'مانند بازی: فقط نخستین گروه گشت به حمله می‌پیوندد.'
-AICTactics_PatrolOrders_AllGroups: همهٔ گروه‌های گشت به حمله می‌پیوندند.
-AICTactics_PatrolFormation: گروه‌های گشت پس از نخستین گروه کجا می‌روند. همه گروه‌ها لازم است.
-AICTactics_PatrolFormation_Native: هر گروه راه خود را می‌یابد، مانند بازی.
-AICTactics_PatrolFormation_Wing: در یک خط کنار نخستین گروه.
-AICTactics_PatrolFormation_Mirror: آن سوی دژ هدف.
-AICTactics_PatrolFormation_Routes: گرداگرد و جلوی قلعهٔ هدف.
-AICTactics_PatrolSpacing: خانه‌های میان گروه‌های گشت در آرایش جناح و قرینه.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: گروه‌های گشت افزوده که هنگام حمله جدا می‌شوند. ۰ گروه‌های خود لرد را نگه می‌دارد.
 AICTactics_PatrolMinSize: کوچک‌ترین گروهی که یک جداسازی می‌تواند بر جا بگذارد. برای گروه‌های افزودهٔ گشت و اسکورت.
 AICTactics_PatrolRadius: فاصلهٔ حلقهٔ مسیرهای جداگانه از قلعهٔ هدف. ۱۲ حلقهٔ گشت بازی است.
@@ -857,15 +852,18 @@ AICTactics_SiegeScreenExtraGroups: گروه‌های اسکورت افزوده،
 AICTactics_SiegeTowerCrew: آیا نیروهای اسکورت سوار برج‌های محاصره می‌شوند.
 AICTactics_SiegeTowerCrew_true: نیروهای اسکورت سوار برج‌های محاصرهٔ این لرد می‌شوند.
 AICTactics_SiegeTowerCrew_false: مانند بازی.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: آیا این لرد در پی لرد انسانی می‌رود که در قلعهٔ یک متحد پنهان شده است.
 AICTactics_LordHuntRetarget_true: قلعه‌ای را که لرد در آن پنهان است محاصره می‌کند.
 AICTactics_LordHuntRetarget_false: 'مانند بازی: به قلعهٔ خود لرد حمله می‌کند.'
 AICTactics_LordHuntSiege: وقتی ارتش تقسیم می‌شود محاصرهٔ کامل به کدام قلعه می‌رود. تعقیب لرد فراری لازم است.
 AICTactics_LordHuntSiege_HidingCastle: محاصرهٔ کامل به قلعه‌ای می‌رود که لرد در آن پنهان است.
 AICTactics_LordHuntSiege_HomeCastle: محاصرهٔ کامل به قلعهٔ خود لرد می‌رود.
-AICTactics_LordHuntSwitchPercent: هنگام حمله فقط وقتی این درصد از ارتش مانده باشد قلعه را عوض می‌کند. تعقیب لرد فراری لازم است.
 AICTactics_LordHuntShare: 'درصدی از ارتش که پس از باز شدن راه به سراغ لرد انسانی می‌رود. ۰: بدون شکار، مانند بازی.'
 AICTactics_LordHuntSplitShare: درصدی از ارتش که به قلعهٔ بدون محاصرهٔ کامل فرستاده می‌شود. تعقیب لرد فراری لازم است.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: آیا این لرد با نیرو به متحدان کمک می‌کند.
 AICTactics_AllyRelief_true: بخشی از ارتش حملهٔ بیکار را به متحد زیر حمله، و هنگام درخواست متحد انسانی، می‌فرستد.
 AICTactics_AllyRelief_false: 'مانند بازی: با درخواست شما همهٔ نیروهای حمله، برای متحدان هوش مصنوعی هیچ.'

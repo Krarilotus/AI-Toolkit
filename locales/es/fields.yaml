@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Espadachín árabe: función inicial'
 AIVTroops_Movement_ArabianSwordsman: 'Espadachín árabe: movimiento'
 AIVTroops_InitialRole_FireThrower: 'Lanzafuego: función inicial'
 AIVTroops_Movement_FireThrower: 'Lanzafuego: movimiento'
-AICTactics_PatrolOrders: Órdenes de grupos de patrulla
-AICTactics_PatrolFormation: Formación de patrulla
-AICTactics_PatrolSpacing: Separación de patrullas
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Intervalo de reparación de edificios (s)
 BuildingRepairMinimumGold: Oro mínimo para reparar edificios
 RecruitPolicy: Regla de reclutamiento
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Hostigamiento de asedio coordinado
 SiegeHarassMinEngines: Mínimo de máquinas para hostigar
 LargerSiegeForces: Fuerzas de asedio ampliadas
 AICTactics_SiegeTowerCrew: Dotación de la torre de asedio
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: Patrullas de ataque adicionales
 AICTactics_PatrolMinSize: Tamaño mínimo de patrulla
 AICTactics_PatrolRadius: Radio de patrulla (casillas)
@@ -267,9 +266,9 @@ AttackActivation: Momento de iniciar el ataque
 ProvocationRules: Umbrales de provocación
 AICTactics_LordHuntRetarget: Perseguir al señor que huye
 AICTactics_LordHuntSiege: Objetivo de asedio durante la persecución
-AICTactics_LordHuntSwitchPercent: Umbral de cambio de objetivo en persecución (%)
 AICTactics_LordHuntShare: Tropas enviadas tras el señor fugitivo (%)
 AICTactics_LordHuntSplitShare: Cuota del destacamento de persecución (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Enviar tropas para ayudar a aliados
 AICTactics_AllyGoods: Suministrar bienes a los aliados
 AICTactics_AllyGoldKeep: Reserva de oro al ayudar a aliados

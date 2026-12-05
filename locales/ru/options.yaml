@@ -63,10 +63,9 @@ dig: копать
 hold: держать позицию
 patrol: патрулировать
 Native: Как в игре
-AllGroups: Все группы
-Wing: Фланг
-Mirror: Зеркально
-Routes: Разные маршруты
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Впереди осадных орудий
 HidingCastle: Замок-убежище
 HomeCastle: Родной замок

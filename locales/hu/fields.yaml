@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: "Arab kardforgató: kezdeti szerep"
 AIVTroops_Movement_ArabianSwordsman: "Arab kardforgató: mozgás"
 AIVTroops_InitialRole_FireThrower: "Tűzhajító: kezdeti szerep"
 AIVTroops_Movement_FireThrower: "Tűzhajító: mozgás"
-AICTactics_PatrolOrders: Járőrcsoportok parancsai
-AICTactics_PatrolFormation: Járőralakzat
-AICTactics_PatrolSpacing: Járőrtávolság
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Épületjavítási időköz (mp)
 BuildingRepairMinimumGold: Épületjavításhoz szükséges arany
 RecruitPolicy: Toborzási szabály
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Összehangolt ostromtűz
 SiegeHarassMinEngines: Zaklató ostromgépek minimális száma
 LargerSiegeForces: Nagyobb ostromsereg
 AICTactics_SiegeTowerCrew: Ostromtorony legénysége
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: További támadó járőrök
 AICTactics_PatrolMinSize: Járőr minimális létszáma
 AICTactics_PatrolRadius: Járőrözési sugár (mező)
@@ -267,9 +266,9 @@ AttackActivation: Támadás indítása
 ProvocationRules: Provokációs küszöbök
 AICTactics_LordHuntRetarget: Menekülő lord üldözése
 AICTactics_LordHuntSiege: Ostromcél üldözéskor
-AICTactics_LordHuntSwitchPercent: Üldözési célváltási küszöb (%)
 AICTactics_LordHuntShare: A lordot üldöző csapatok aránya (%)
 AICTactics_LordHuntSplitShare: Az üldöző különítmény aránya (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Csapatok küldése a szövetségeseknek
 AICTactics_AllyGoods: Áruk küldése a szövetségeseknek
 AICTactics_AllyGoldKeep: Szövetségesek segítésekor megtartott arany

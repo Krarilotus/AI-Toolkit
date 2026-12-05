@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Arabischer Schwertkämpfer: Startaufgab
 AIVTroops_Movement_ArabianSwordsman: 'Arabischer Schwertkämpfer: Bewegung'
 AIVTroops_InitialRole_FireThrower: 'Feuerwerfer: Startaufgabe'
 AIVTroops_Movement_FireThrower: 'Feuerwerfer: Bewegung'
-AICTactics_PatrolOrders: Befehle für Patrouillengruppen
-AICTactics_PatrolFormation: Patrouillenformation
-AICTactics_PatrolSpacing: Patrouillenabstand
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Gebäudereparaturintervall (s)
 BuildingRepairMinimumGold: Mindestgold für Gebäudereparaturen
 RecruitPolicy: Rekrutierungsregeln
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Koordinierter Beschuss
 SiegeHarassMinEngines: Mindestzahl an Geräten für Beschuss
 LargerSiegeForces: Größere Belagerungstrupps
 AICTactics_SiegeTowerCrew: Besatzung des Belagerungsturms
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: Zusätzliche Angriffspatrouillen
 AICTactics_PatrolMinSize: Mindestgröße der Patrouille
 AICTactics_PatrolRadius: Patrouillenradius (Felder)
@@ -267,9 +266,9 @@ AttackActivation: Angriffsauslöser
 ProvocationRules: Schwellen für Provokation
 AICTactics_LordHuntRetarget: Fliehenden Lord verfolgen
 AICTactics_LordHuntSiege: Belagerungsziel bei Verfolgung
-AICTactics_LordHuntSwitchPercent: Schwelle zum Wechsel des Verfolgungsziels (%)
 AICTactics_LordHuntShare: Truppen zur Verfolgung des Lords (%)
 AICTactics_LordHuntSplitShare: Anteil des Verfolgungstrupps (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Truppenhilfe für Verbündete
 AICTactics_AllyGoods: Verbündete mit Waren versorgen
 AICTactics_AllyGoldKeep: Goldreserve bei Bündnishilfe

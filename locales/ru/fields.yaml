@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: "Арабский мечник: нача
 AIVTroops_Movement_ArabianSwordsman: "Арабский мечник: передвижение"
 AIVTroops_InitialRole_FireThrower: "Огнеметатель: начальная роль"
 AIVTroops_Movement_FireThrower: "Огнеметатель: передвижение"
-AICTactics_PatrolOrders: Приказы группам патруля
-AICTactics_PatrolFormation: Построение патруля
-AICTactics_PatrolSpacing: Интервал патрулей
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Интервал ремонта зданий (с)
 BuildingRepairMinimumGold: Минимум золота для ремонта зданий
 RecruitPolicy: Правило набора войск
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Согласованный осадный обстр
 SiegeHarassMinEngines: Минимум орудий для обстрела
 LargerSiegeForces: Увеличенные осадные силы
 AICTactics_SiegeTowerCrew: Расчёт осадной башни
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: Дополнительные ударные патрули
 AICTactics_PatrolMinSize: Минимальный размер патруля
 AICTactics_PatrolRadius: Радиус патруля (клетки)
@@ -267,9 +266,9 @@ AttackActivation: Момент начала атаки
 ProvocationRules: Пороги провокации
 AICTactics_LordHuntRetarget: Преследовать бегущего лорда
 AICTactics_LordHuntSiege: Цель осады при преследовании
-AICTactics_LordHuntSwitchPercent: Порог смены цели преследования (%)
 AICTactics_LordHuntShare: Доля войск для погони за лордом (%)
 AICTactics_LordHuntSplitShare: Доля отряда преследования (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Посылать войска на помощь союзникам
 AICTactics_AllyGoods: Снабжать союзников товарами
 AICTactics_AllyGoldKeep: Запас золота при помощи союзникам

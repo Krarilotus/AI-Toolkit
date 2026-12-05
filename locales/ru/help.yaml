@@ -955,15 +955,10 @@ ActualSiegeResourcePayment: Осадные орудия стоят матери�
 CoordinatedSiegeHarassment: Собирает осадные орудия и посылает их вместе на доступные цели.
 SiegeHarassMinEngines: Сколько осадных орудий должно быть готово до выхода группы. Нужен «Согласованный осадный обстрел».
 LargerSiegeForces: Строит больше осадных орудий, пока есть свободные инженеры.
-AICTactics_PatrolOrders: Какие группы патруля присоединяются к атаке.
-AICTactics_PatrolOrders_Native: 'Как в игре: к атаке присоединяется только первая группа патруля.'
-AICTactics_PatrolOrders_AllGroups: К атаке присоединяются все группы патруля.
-AICTactics_PatrolFormation: Куда идут группы патруля после первой. Нужно «Все группы».
-AICTactics_PatrolFormation_Native: Каждая группа ищет свой путь, как в игре.
-AICTactics_PatrolFormation_Wing: В линию рядом с первой группой.
-AICTactics_PatrolFormation_Mirror: С другой стороны донжона цели.
-AICTactics_PatrolFormation_Routes: Вокруг и перед замком цели.
-AICTactics_PatrolSpacing: Клетки между группами патруля во «Фланг» и «Зеркально».
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Дополнительные группы патруля, отделяемые во время атаки. 0 оставляет собственные группы лорда.
 AICTactics_PatrolMinSize: Наименьшая группа, которую может оставить разделение. Для дополнительных групп патруля и прикрытия.
 AICTactics_PatrolRadius: Расстояние кольца «Разные маршруты» от замка цели. 12 — кольцо патруля игры.
@@ -975,15 +970,18 @@ AICTactics_SiegeScreenExtraGroups: Дополнительные группы п�
 AICTactics_SiegeTowerCrew: Едут ли войска прикрытия в осадных башнях.
 AICTactics_SiegeTowerCrew_true: Войска прикрытия садятся в осадные башни этого лорда.
 AICTactics_SiegeTowerCrew_false: Как в игре.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Следует ли лорд за лордом-человеком, который прячется в замке союзника.
 AICTactics_LordHuntRetarget_true: Осаждает замок, где прячется лорд.
 AICTactics_LordHuntRetarget_false: 'Как в игре: атакует собственный замок лорда.'
 AICTactics_LordHuntSiege: Какой замок получает полную осаду, когда армия делится. Нужно «Преследовать бегущего лорда».
 AICTactics_LordHuntSiege_HidingCastle: Полная осада идёт на замок, где прячется лорд.
 AICTactics_LordHuntSiege_HomeCastle: Полная осада идёт на собственный замок лорда.
-AICTactics_LordHuntSwitchPercent: Меняет замок во время атаки, только пока осталось столько процентов армии. Нужно «Преследовать бегущего лорда».
 AICTactics_LordHuntShare: 'Процент армии, идущий за лордом-человеком, когда путь к нему открыт. 0: без охоты, как в игре.'
 AICTactics_LordHuntSplitShare: Процент армии, посылаемый к замку без полной осады. Нужно «Преследовать бегущего лорда».
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Помогает ли лорд союзникам войсками.
 AICTactics_AllyRelief_true: Посылает часть свободной атакующей армии союзнику под атакой и когда просит союзник-человек.
 AICTactics_AllyRelief_false: 'Как в игре: все атакующие войска по вашей просьбе, ничего для союзников-ИИ.'

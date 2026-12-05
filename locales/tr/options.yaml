@@ -63,10 +63,9 @@ dig: Kaz
 hold: Mevziyi koru
 patrol: Devriye gez
 Native: Orijinal
-AllGroups: Tüm gruplar
-Wing: Kanat
-Mirror: Ayna
-Routes: Ayrı rotalar
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Kuşatma araçlarının önü
 HidingCastle: Sığınılan kale
 HomeCastle: Kendi kalesi

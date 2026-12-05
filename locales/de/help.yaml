@@ -925,15 +925,10 @@ ActualSiegeResourcePayment: Belagerungsgeräte kosten ihr Material und Gold, bev
 CoordinatedSiegeHarassment: Sammelt Belagerungsgeräte und schickt sie gemeinsam gegen erreichbare Ziele.
 SiegeHarassMinEngines: Bereite Belagerungsgeräte, bevor eine Störgruppe aufbricht. Braucht Koordinierter Beschuss.
 LargerSiegeForces: Baut mehr Belagerungsgeräte, solange freie Ingenieure da sind.
-AICTactics_PatrolOrders: Welche Patrouillengruppen sich einem Angriff anschließen.
-AICTactics_PatrolOrders_Native: 'Wie im Spiel: Nur die erste Patrouillengruppe greift mit an.'
-AICTactics_PatrolOrders_AllGroups: Jede Patrouillengruppe greift mit an.
-AICTactics_PatrolFormation: Wohin die Patrouillengruppen nach der ersten gehen. Braucht Alle Gruppen.
-AICTactics_PatrolFormation_Native: Jede Gruppe sucht ihren eigenen Weg, wie im Spiel.
-AICTactics_PatrolFormation_Wing: In einer Linie neben der ersten Gruppe.
-AICTactics_PatrolFormation_Mirror: Auf der anderen Seite des Ziel-Bergfrieds.
-AICTactics_PatrolFormation_Routes: Rund um und vor der Zielburg.
-AICTactics_PatrolSpacing: Felder zwischen Patrouillengruppen bei Flügel und Gespiegelt.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Zusätzliche Patrouillengruppen, die sich im Angriff abspalten. 0 behält die eigenen Gruppen des Lords.
 AICTactics_PatrolMinSize: Kleinste Gruppe, die eine Teilung übrig lassen darf. Gilt für zusätzliche Patrouillen- und Eskortgruppen.
 AICTactics_PatrolRadius: Abstand des Rings Getrennte Wege von der Zielburg. 12 ist der Patrouillenring des Spiels.
@@ -945,15 +940,18 @@ AICTactics_SiegeScreenExtraGroups: Zusätzliche Eskortgruppen, je eine an einem 
 AICTactics_SiegeTowerCrew: Ob Eskorttruppen in den Belagerungstürmen mitfahren.
 AICTactics_SiegeTowerCrew_true: Eskorttruppen besteigen die Belagerungstürme dieses Lords.
 AICTactics_SiegeTowerCrew_false: Wie im Spiel.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Ob dieser Lord einem menschlichen Lord folgt, der sich in der Burg eines Verbündeten versteckt.
 AICTactics_LordHuntRetarget_true: Belagert die Burg, in der sich der Lord versteckt.
 AICTactics_LordHuntRetarget_false: 'Wie im Spiel: Greift die eigene Burg des Lords an.'
 AICTactics_LordHuntSiege: Welche Burg die volle Belagerung erhält, wenn sich die Armee teilt. Braucht Fliehenden Lord verfolgen.
 AICTactics_LordHuntSiege_HidingCastle: Die volle Belagerung geht an die Burg, in der sich der Lord versteckt.
 AICTactics_LordHuntSiege_HomeCastle: Die volle Belagerung geht an die eigene Burg des Lords.
-AICTactics_LordHuntSwitchPercent: Wechselt im Angriff die Burg nur, solange dieser Prozentsatz der Armee übrig ist. Braucht Fliehenden Lord verfolgen.
 AICTactics_LordHuntShare: 'Prozent der Armee, die den menschlichen Lord angeht, sobald der Weg zu ihm offen ist. 0: keine Jagd, wie im Spiel.'
 AICTactics_LordHuntSplitShare: Prozent der Armee, die zur Burg ohne volle Belagerung geht. Braucht Fliehenden Lord verfolgen.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Ob dieser Lord Verbündeten mit Truppen hilft.
 AICTactics_AllyRelief_true: Schickt einen Teil der ruhenden Angriffsarmee zu einem angegriffenen Verbündeten und wenn ein menschlicher Verbündeter bittet.
 AICTactics_AllyRelief_false: 'Wie im Spiel: Alle Angriffstruppen, wenn du bittest, nichts für KI-Verbündete.'

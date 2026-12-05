@@ -63,10 +63,9 @@ dig: حفاری
 hold: حفظ موضع
 patrol: گشت‌زنی
 Native: اصلی
-AllGroups: همه گروه‌ها
-Wing: جناح
-Mirror: قرینه
-Routes: مسیرهای جداگانه
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: پیشاپیش ادوات محاصره
 HidingCastle: قلعهٔ پناهگاه
 HomeCastle: قلعهٔ خود لرد

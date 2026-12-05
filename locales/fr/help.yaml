@@ -878,15 +878,10 @@ ActualSiegeResourcePayment: Les engins de siège coûtent leurs matériaux et le
 CoordinatedSiegeHarassment: Rassemble les engins de siège et les envoie ensemble contre des cibles accessibles.
 SiegeHarassMinEngines: Engins de siège prêts avant le départ d’un groupe de harcèlement. Nécessite Tirs de harcèlement coordonnés.
 LargerSiegeForces: Construit plus d’engins de siège tant qu’il reste des ingénieurs libres.
-AICTactics_PatrolOrders: Quels groupes de patrouille rejoignent une attaque.
-AICTactics_PatrolOrders_Native: 'Comme le jeu : seul le premier groupe de patrouille rejoint l’attaque.'
-AICTactics_PatrolOrders_AllGroups: Chaque groupe de patrouille rejoint l’attaque.
-AICTactics_PatrolFormation: Où vont les groupes de patrouille après le premier. Nécessite Tous les groupes.
-AICTactics_PatrolFormation_Native: Chaque groupe trouve son chemin, comme dans le jeu.
-AICTactics_PatrolFormation_Wing: En ligne à côté du premier groupe.
-AICTactics_PatrolFormation_Mirror: De l’autre côté du donjon visé.
-AICTactics_PatrolFormation_Routes: Autour et devant le château visé.
-AICTactics_PatrolSpacing: Cases entre les groupes de patrouille en Aile et Miroir.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Groupes de patrouille supplémentaires détachés pendant une attaque. 0 garde les groupes du seigneur.
 AICTactics_PatrolMinSize: Plus petit groupe qu’une division peut laisser. S’applique aux groupes supplémentaires de patrouille et d’escorte.
 AICTactics_PatrolRadius: Distance au château visé de l’anneau Itinéraires distincts. 12 est l’anneau de patrouille du jeu.
@@ -898,15 +893,18 @@ AICTactics_SiegeScreenExtraGroups: Groupes d’escorte supplémentaires, chacun 
 AICTactics_SiegeTowerCrew: Si les troupes d’escorte montent dans les tours de siège.
 AICTactics_SiegeTowerCrew_true: Les troupes d’escorte montent dans les tours de siège de ce seigneur.
 AICTactics_SiegeTowerCrew_false: Comme le jeu.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Si ce seigneur suit un seigneur humain caché dans le château d’un allié.
 AICTactics_LordHuntRetarget_true: Assiège le château où le seigneur se cache.
 AICTactics_LordHuntRetarget_false: 'Comme le jeu : attaque le château du seigneur.'
 AICTactics_LordHuntSiege: Quel château reçoit le siège complet quand l’armée se divise. Nécessite Poursuivre le seigneur en fuite.
 AICTactics_LordHuntSiege_HidingCastle: Le siège complet va au château où le seigneur se cache.
 AICTactics_LordHuntSiege_HomeCastle: Le siège complet va au château du seigneur.
-AICTactics_LordHuntSwitchPercent: Change de château pendant une attaque seulement s’il reste ce pourcentage de l’armée. Nécessite Poursuivre le seigneur en fuite.
 AICTactics_LordHuntShare: 'Pourcentage de l’armée qui part vers le seigneur humain dès que le chemin est ouvert. 0 : pas de traque, comme le jeu.'
 AICTactics_LordHuntSplitShare: Pourcentage de l’armée envoyé au château sans le siège complet. Nécessite Poursuivre le seigneur en fuite.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Si ce seigneur aide ses alliés avec des troupes.
 AICTactics_AllyRelief_true: Envoie une partie de l’armée d’attaque au repos à un allié attaqué, et quand un allié humain le demande.
 AICTactics_AllyRelief_false: 'Comme le jeu : toutes les troupes d’attaque quand vous demandez, rien pour les alliés IA.'

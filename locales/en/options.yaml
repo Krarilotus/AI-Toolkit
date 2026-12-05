@@ -63,10 +63,9 @@ dig: dig
 hold: hold
 patrol: patrol
 Native: Native
-AllGroups: All groups
-Wing: Wing
-Mirror: Mirror
-Routes: Independent routes
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Ahead of siege engines
 HidingCastle: Shelter castle
 HomeCastle: Home castle

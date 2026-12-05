@@ -63,10 +63,9 @@ dig: ásás
 hold: helyben maradás
 patrol: járőrözés
 Native: Eredeti
-AllGroups: Minden csoport
-Wing: Szárny
-Mirror: Tükrözött
-Routes: Külön útvonalak
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Az ostromgépek előtt
 HidingCastle: Menedékvár
 HomeCastle: Saját vár

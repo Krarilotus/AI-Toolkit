@@ -799,15 +799,10 @@ ActualSiegeResourcePayment: Kuşatma araçları inşa edilmeden önce malzeme ve
 CoordinatedSiegeHarassment: Kuşatma araçlarını toplar ve ulaşılabilir hedeflere birlikte gönderir.
 SiegeHarassMinEngines: Taciz grubu yola çıkmadan önce hazır kuşatma aracı sayısı. Eşgüdümlü kuşatma tacizi gerekir.
 LargerSiegeForces: Boşta mühendis kaldıkça daha fazla kuşatma aracı yapar.
-AICTactics_PatrolOrders: Hangi devriye gruplarının saldırıya katıldığı.
-AICTactics_PatrolOrders_Native: 'Oyundaki gibi: yalnızca ilk devriye grubu saldırıya katılır.'
-AICTactics_PatrolOrders_AllGroups: Her devriye grubu saldırıya katılır.
-AICTactics_PatrolFormation: İlkinden sonraki devriye gruplarının nereye gittiği. Tüm gruplar gerekir.
-AICTactics_PatrolFormation_Native: Her grup kendi yolunu bulur, oyundaki gibi.
-AICTactics_PatrolFormation_Wing: İlk grubun yanında bir hat halinde.
-AICTactics_PatrolFormation_Mirror: Hedef kalenin iç kulesinin öbür yanında.
-AICTactics_PatrolFormation_Routes: Hedef kalenin çevresinde ve önünde.
-AICTactics_PatrolSpacing: Kanat ve Ayna düzeninde devriye grupları arasındaki kare sayısı.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Saldırı sırasında ayrılan ek devriye grupları. 0 lordun kendi gruplarını korur.
 AICTactics_PatrolMinSize: Bir bölünmenin bırakabileceği en küçük grup. Ek devriye ve eskort gruplarına uygulanır.
 AICTactics_PatrolRadius: Ayrı rotalar halkasının hedef kaleye uzaklığı. 12 oyunun devriye halkasıdır.
@@ -819,15 +814,18 @@ AICTactics_SiegeScreenExtraGroups: Her biri kendi aracında ek eskort grupları.
 AICTactics_SiegeTowerCrew: Eskort askerlerinin kuşatma kulelerine binip binmediği.
 AICTactics_SiegeTowerCrew_true: Eskort askerleri bu lordun kuşatma kulelerine biner.
 AICTactics_SiegeTowerCrew_false: Oyundaki gibi.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Bu lordun bir müttefik kalesinde saklanan insan lordu takip edip etmediği.
 AICTactics_LordHuntRetarget_true: Lordun saklandığı kaleyi kuşatır.
 AICTactics_LordHuntRetarget_false: 'Oyundaki gibi: lordun kendi kalesine saldırır.'
 AICTactics_LordHuntSiege: Ordu bölündüğünde tam kuşatmanın hangi kaleye gittiği. Kaçan lordu takip et gerekir.
 AICTactics_LordHuntSiege_HidingCastle: Tam kuşatma lordun saklandığı kaleye gider.
 AICTactics_LordHuntSiege_HomeCastle: Tam kuşatma lordun kendi kalesine gider.
-AICTactics_LordHuntSwitchPercent: Saldırıda kaleyi yalnızca ordunun bu yüzdesi kaldıysa değiştirir. Kaçan lordu takip et gerekir.
 AICTactics_LordHuntShare: 'Yol açıldığında insan lorda giden ordu yüzdesi. 0: av yok, oyundaki gibi.'
 AICTactics_LordHuntSplitShare: Tam kuşatma almayan kaleye gönderilen ordu yüzdesi. Kaçan lordu takip et gerekir.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Bu lordun müttefiklere askerle yardım edip etmediği.
 AICTactics_AllyRelief_true: Boştaki saldırı ordusunun bir kısmını saldırı altındaki müttefike ve bir insan müttefik istediğinde gönderir.
 AICTactics_AllyRelief_false: 'Oyundaki gibi: istediğinizde tüm saldırı askerleri, yapay zekâ müttefiklerine hiçbir şey.'

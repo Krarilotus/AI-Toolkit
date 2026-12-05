@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 阿拉伯剑士：初始任务
 AIVTroops_Movement_ArabianSwordsman: 阿拉伯剑士：移动方式
 AIVTroops_InitialRole_FireThrower: 火焰投掷兵：初始任务
 AIVTroops_Movement_FireThrower: 火焰投掷兵：移动方式
-AICTactics_PatrolOrders: 巡逻组指令
-AICTactics_PatrolFormation: 巡逻阵型
-AICTactics_PatrolSpacing: 巡逻间距
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: 建筑修理间隔（秒）
 BuildingRepairMinimumGold: 修理建筑所需最低金币
 RecruitPolicy: 招募规则
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: 协同攻城骚扰
 SiegeHarassMinEngines: 实施骚扰所需最少器械
 LargerSiegeForces: 扩大攻城部队
 AICTactics_SiegeTowerCrew: 攻城塔操作人员
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: 额外进攻巡逻队
 AICTactics_PatrolMinSize: 巡逻队最少人数
 AICTactics_PatrolRadius: 巡逻半径（格）
@@ -267,9 +266,9 @@ AttackActivation: 开始进攻的时机
 ProvocationRules: 挑衅判定阈值
 AICTactics_LordHuntRetarget: 追击逃走的领主
 AICTactics_LordHuntSiege: 追击期间的攻城目标
-AICTactics_LordHuntSwitchPercent: 追击改换目标的阈值（%）
 AICTactics_LordHuntShare: 追击逃跑领主的部队占比（%）
 AICTactics_LordHuntSplitShare: 追击分队占比（%）
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: 派兵支援盟友
 AICTactics_AllyGoods: 向盟友提供物资
 AICTactics_AllyGoldKeep: 援助盟友时保留的金币

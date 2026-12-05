@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: نقش آغازین شمشیرزن عر�
 AIVTroops_Movement_ArabianSwordsman: حرکت شمشیرزن عرب
 AIVTroops_InitialRole_FireThrower: نقش آغازین آتش‌انداز
 AIVTroops_Movement_FireThrower: حرکت آتش‌انداز
-AICTactics_PatrolOrders: فرمان گروه‌های گشت
-AICTactics_PatrolFormation: آرایش گشت
-AICTactics_PatrolSpacing: فاصلهٔ گروه‌های گشت
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: فاصلهٔ تعمیر ساختمان (ثانیه)
 BuildingRepairMinimumGold: حداقل طلا برای تعمیر ساختمان
 RecruitPolicy: قاعدهٔ سربازگیری
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: آتش ایذایی هماهنگ محاصره
 SiegeHarassMinEngines: حداقل ادوات برای آتش ایذایی
 LargerSiegeForces: نیروهای محاصرهٔ بزرگ‌تر
 AICTactics_SiegeTowerCrew: خدمهٔ برج محاصره
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: گروه‌های گشت تهاجمی اضافی
 AICTactics_PatrolMinSize: حداقل نفرات گشت
 AICTactics_PatrolRadius: شعاع گشت (خانه)
@@ -267,9 +266,9 @@ AttackActivation: زمان آغاز حمله
 ProvocationRules: آستانه‌های تحریک
 AICTactics_LordHuntRetarget: تعقیب لرد فراری
 AICTactics_LordHuntSiege: هدف محاصره هنگام تعقیب
-AICTactics_LordHuntSwitchPercent: آستانهٔ تغییر هدف در تعقیب (٪)
 AICTactics_LordHuntShare: سهم نیروهای اعزامی به تعقیب لرد (٪)
 AICTactics_LordHuntSplitShare: سهم دستهٔ تعقیب (٪)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: فرستادن نیرو برای کمک به متحدان
 AICTactics_AllyGoods: تأمین کالا برای متحدان
 AICTactics_AllyGoldKeep: ذخیرهٔ طلا هنگام کمک به متحدان

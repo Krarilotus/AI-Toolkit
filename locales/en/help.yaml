@@ -1020,15 +1020,10 @@ ActualSiegeResourcePayment: Siege engines cost their materials and gold before t
 CoordinatedSiegeHarassment: Gathers siege engines and sends them against reachable targets together.
 SiegeHarassMinEngines: Ready siege engines before a harassment group leaves. Needs Coordinated siege harassment.
 LargerSiegeForces: Builds more siege engines while free engineers remain.
-AICTactics_PatrolOrders: Which patrol groups join an attack.
-AICTactics_PatrolOrders_Native: 'As the game does: only the first patrol group joins the attack.'
-AICTactics_PatrolOrders_AllGroups: Every patrol group joins the attack.
-AICTactics_PatrolFormation: Where the patrol groups after the first go. Needs All groups.
-AICTactics_PatrolFormation_Native: Each group finds its own way, as the game does.
-AICTactics_PatrolFormation_Wing: Beside the first group in a line.
-AICTactics_PatrolFormation_Mirror: On the other side of the target keep.
-AICTactics_PatrolFormation_Routes: Around and in front of the target castle.
-AICTactics_PatrolSpacing: Tiles between patrol groups in Wing and Mirror.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Extra patrol groups split off during an attack. 0 keeps the lord's own groups.
 AICTactics_PatrolMinSize: Smallest group a split may leave. Applies to extra patrol and siege escort groups.
 AICTactics_PatrolRadius: Distance from the target castle of the Independent routes ring. 12 is the game's patrol ring.
@@ -1040,15 +1035,18 @@ AICTactics_SiegeScreenExtraGroups: Extra siege escort groups, each at its own en
 AICTactics_SiegeTowerCrew: Whether siege escort troops ride the siege towers.
 AICTactics_SiegeTowerCrew_true: Siege escort troops board this lord's siege towers.
 AICTactics_SiegeTowerCrew_false: As the game does.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Whether this lord follows a human lord who hides in an ally's castle.
 AICTactics_LordHuntRetarget_true: Sieges the castle where the lord hides.
 AICTactics_LordHuntRetarget_false: 'As the game does: attacks the lord''s own castle.'
 AICTactics_LordHuntSiege: Which castle gets the full siege when the army splits. Needs Pursue a fleeing lord.
 AICTactics_LordHuntSiege_HidingCastle: The full siege goes to the castle where the lord hides.
 AICTactics_LordHuntSiege_HomeCastle: The full siege goes to the lord's own castle.
-AICTactics_LordHuntSwitchPercent: Changes castles during an attack only while this percent of the army remains. Needs Pursue a fleeing lord.
 AICTactics_LordHuntShare: 'Percent of the army that goes for the human lord once the way to him is open. 0: no hunt, as the game does.'
 AICTactics_LordHuntSplitShare: Percent of the army sent to the castle without the full siege. Needs Pursue a fleeing lord.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Whether this lord helps allies with troops.
 AICTactics_AllyRelief_true: Sends part of the idle attack army to an ally under attack, and when a human ally asks.
 AICTactics_AllyRelief_false: 'As the game does: every attack troop when you ask, nothing for AI allies.'

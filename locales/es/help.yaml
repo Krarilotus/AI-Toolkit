@@ -850,15 +850,10 @@ ActualSiegeResourcePayment: Las máquinas de asedio cuestan sus materiales y oro
 CoordinatedSiegeHarassment: Reúne máquinas de asedio y las envía juntas contra objetivos alcanzables.
 SiegeHarassMinEngines: Máquinas de asedio listas antes de que salga un grupo de hostigamiento. Requiere Hostigamiento de asedio coordinado.
 LargerSiegeForces: Construye más máquinas de asedio mientras queden ingenieros libres.
-AICTactics_PatrolOrders: Qué grupos de patrulla se unen a un ataque.
-AICTactics_PatrolOrders_Native: 'Como el juego: solo el primer grupo de patrulla se une al ataque.'
-AICTactics_PatrolOrders_AllGroups: Todos los grupos de patrulla se unen al ataque.
-AICTactics_PatrolFormation: Adónde van los grupos de patrulla tras el primero. Requiere Todos los grupos.
-AICTactics_PatrolFormation_Native: Cada grupo busca su camino, como en el juego.
-AICTactics_PatrolFormation_Wing: En línea junto al primer grupo.
-AICTactics_PatrolFormation_Mirror: Al otro lado de la torre del homenaje objetivo.
-AICTactics_PatrolFormation_Routes: Alrededor y delante del castillo objetivo.
-AICTactics_PatrolSpacing: Casillas entre grupos de patrulla en Ala y Espejo.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Grupos de patrulla extra que se separan durante un ataque. 0 mantiene los grupos propios del señor.
 AICTactics_PatrolMinSize: Grupo más pequeño que puede dejar una división. Se aplica a grupos extra de patrulla y de escolta.
 AICTactics_PatrolRadius: Distancia al castillo objetivo del anillo de Rutas independientes. 12 es el anillo de patrulla del juego.
@@ -870,15 +865,18 @@ AICTactics_SiegeScreenExtraGroups: Grupos de escolta extra, cada uno en su máqu
 AICTactics_SiegeTowerCrew: Si las tropas de escolta suben a las torres de asedio.
 AICTactics_SiegeTowerCrew_true: Las tropas de escolta suben a las torres de asedio de este señor.
 AICTactics_SiegeTowerCrew_false: Como el juego.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Si este señor sigue a un señor humano que se esconde en el castillo de un aliado.
 AICTactics_LordHuntRetarget_true: Asedia el castillo donde se esconde el señor.
 AICTactics_LordHuntRetarget_false: 'Como el juego: ataca el castillo propio del señor.'
 AICTactics_LordHuntSiege: Qué castillo recibe el asedio completo cuando el ejército se divide. Requiere Perseguir al señor que huye.
 AICTactics_LordHuntSiege_HidingCastle: El asedio completo va al castillo donde se esconde el señor.
 AICTactics_LordHuntSiege_HomeCastle: El asedio completo va al castillo propio del señor.
-AICTactics_LordHuntSwitchPercent: Cambia de castillo durante un ataque solo mientras quede este porcentaje del ejército. Requiere Perseguir al señor que huye.
 AICTactics_LordHuntShare: 'Porcentaje del ejército que va a por el señor humano cuando el camino está abierto. 0: sin caza, como el juego.'
 AICTactics_LordHuntSplitShare: Porcentaje del ejército enviado al castillo sin el asedio completo. Requiere Perseguir al señor que huye.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Si este señor ayuda a sus aliados con tropas.
 AICTactics_AllyRelief_true: Envía parte del ejército de ataque inactivo a un aliado atacado, y cuando lo pide un aliado humano.
 AICTactics_AllyRelief_false: 'Como el juego: todas las tropas de ataque cuando lo pides, nada para aliados IA.'

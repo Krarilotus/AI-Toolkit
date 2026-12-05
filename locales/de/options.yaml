@@ -63,10 +63,9 @@ dig: Graben
 hold: Stellung halten
 patrol: Patrouillieren
 Native: Original
-AllGroups: Alle Gruppen
-Wing: Flügel
-Mirror: Gespiegelt
-Routes: Getrennte Wege
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Vor den Belagerungsgeräten
 HidingCastle: Zufluchtsburg
 HomeCastle: Heimatburg

@@ -739,15 +739,10 @@ ActualSiegeResourcePayment: 攻城器械在建造前消耗其材料和黄金。
 CoordinatedSiegeHarassment: 集结攻城器械，一起派往可到达的目标。
 SiegeHarassMinEngines: 骚扰组出发前须就绪的攻城器械数。需要协同攻城骚扰。
 LargerSiegeForces: 只要还有空闲工程师就建造更多攻城器械。
-AICTactics_PatrolOrders: 哪些巡逻组加入进攻。
-AICTactics_PatrolOrders_Native: 与游戏相同：只有第一个巡逻组加入进攻。
-AICTactics_PatrolOrders_AllGroups: 所有巡逻组都加入进攻。
-AICTactics_PatrolFormation: 第一组之后的巡逻组去哪里。需要所有组。
-AICTactics_PatrolFormation_Native: 各组自行寻路，与游戏相同。
-AICTactics_PatrolFormation_Wing: 在第一组旁排成一线。
-AICTactics_PatrolFormation_Mirror: 在目标主堡的另一侧。
-AICTactics_PatrolFormation_Routes: 在目标城堡周围和前方。
-AICTactics_PatrolSpacing: 侧翼和镜像阵型中巡逻组之间的格数。
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: 进攻时额外分出的巡逻组。0 保留领主自己的组。
 AICTactics_PatrolMinSize: 分组后可留下的最小组。适用于额外的巡逻组和护卫组。
 AICTactics_PatrolRadius: 独立路线环与目标城堡的距离。12 是游戏的巡逻环。
@@ -759,15 +754,18 @@ AICTactics_SiegeScreenExtraGroups: 额外的护卫组，各守一台器械。0 �
 AICTactics_SiegeTowerCrew: 护卫部队是否登上攻城塔。
 AICTactics_SiegeTowerCrew_true: 护卫部队登上此领主的攻城塔。
 AICTactics_SiegeTowerCrew_false: 与游戏相同。
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: 此领主是否追击躲进盟友城堡的人类领主。
 AICTactics_LordHuntRetarget_true: 围攻领主藏身的城堡。
 AICTactics_LordHuntRetarget_false: 与游戏相同：进攻领主自己的城堡。
 AICTactics_LordHuntSiege: 军队分兵时哪座城堡承受全面围攻。需要追击逃走的领主。
 AICTactics_LordHuntSiege_HidingCastle: 全面围攻领主藏身的城堡。
 AICTactics_LordHuntSiege_HomeCastle: 全面围攻领主自己的城堡。
-AICTactics_LordHuntSwitchPercent: 进攻中只有剩余兵力不低于此百分比时才更换城堡。需要追击逃走的领主。
 AICTactics_LordHuntShare: 通往人类领主的路打开后，去追他的兵力百分比。0：不追击，与游戏相同。
 AICTactics_LordHuntSplitShare: 派往未受全面围攻的城堡的兵力百分比。需要追击逃走的领主。
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: 此领主是否派兵援助盟友。
 AICTactics_AllyRelief_true: 将部分空闲进攻部队派给遭到进攻的盟友，人类盟友请求时也派。
 AICTactics_AllyRelief_false: 与游戏相同：你请求时派出全部进攻部队，AI 盟友则不派。

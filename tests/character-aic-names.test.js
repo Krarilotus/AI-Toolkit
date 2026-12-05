@@ -48,7 +48,7 @@ test('holiday overrides appear in both layouts and retain their JSON types on ex
     context.data = {
       startTroops: {crusader: {Tunneler: 0}},
       aic: {
-        AICTactics_PatrolOrders: 'Native', AICTactics_PatrolFormation: 'Routes',
+        AICTactics_PatrolMode: 'Routes',
         AICTactics_AllyGoods: false, BuildingRepairMinimumGold: 0,
         AIOxTethers_DynamicMaxOxTethers: 2.5, RunningUnits_Spearmen: 2,
         RecruitConditions: [{When: {HomeUnderThreat: true}, Defense: 70, Raid: 0, Attack: 20, Sortie: 10}],
@@ -71,7 +71,7 @@ test('holiday overrides appear in both layouts and retain their JSON types on ex
     }
     assert.equal(result.output.startTroops.crusader.Tunneler, 0);
     assert.equal('Tunneler' in result.output.startTroops.normal, false);
-    assert.equal('AICTactics_PatrolSpacing' in result.output.aic, false);
+    assert.equal('AICTactics_PatrolRadius' in result.output.aic, false);
     assert.equal('AIOxTethers_MaxOxTethers' in result.output.aic, false);
   }
 });

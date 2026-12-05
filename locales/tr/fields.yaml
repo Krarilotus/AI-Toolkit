@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Arap kılıçlı: ilk rol'
 AIVTroops_Movement_ArabianSwordsman: 'Arap kılıçlı: hareket'
 AIVTroops_InitialRole_FireThrower: 'Ateş atıcı: ilk rol'
 AIVTroops_Movement_FireThrower: 'Ateş atıcı: hareket'
-AICTactics_PatrolOrders: Devriye grubu emirleri
-AICTactics_PatrolFormation: Devriye düzeni
-AICTactics_PatrolSpacing: Devriye aralığı
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Bina onarım aralığı (sn)
 BuildingRepairMinimumGold: Bina onarımı için asgari altın
 RecruitPolicy: Asker toplama kuralı
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Eşgüdümlü kuşatma tacizi
 SiegeHarassMinEngines: Taciz için gereken en az araç
 LargerSiegeForces: Daha büyük kuşatma kuvveti
 AICTactics_SiegeTowerCrew: Kuşatma kulesi mürettebatı
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: Ek saldırı devriyeleri
 AICTactics_PatrolMinSize: En küçük devriye grubu
 AICTactics_PatrolRadius: Devriye yarıçapı (kare)
@@ -267,9 +266,9 @@ AttackActivation: Saldırı başlangıcı
 ProvocationRules: Kışkırtma eşikleri
 AICTactics_LordHuntRetarget: Kaçan lordu takip et
 AICTactics_LordHuntSiege: Takipte kuşatma hedefi
-AICTactics_LordHuntSwitchPercent: Takip hedefini değiştirme eşiği (%)
 AICTactics_LordHuntShare: Kaçan lordu kovalayan birlikler (%)
 AICTactics_LordHuntSplitShare: Takip müfrezesinin payı (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Müttefiklere birlik gönder
 AICTactics_AllyGoods: Müttefiklere malzeme gönder
 AICTactics_AllyGoldKeep: Müttefik desteğinde altın rezervi

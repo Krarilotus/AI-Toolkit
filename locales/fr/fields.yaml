@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Épéiste arabe : rôle initial'
 AIVTroops_Movement_ArabianSwordsman: 'Épéiste arabe : déplacement'
 AIVTroops_InitialRole_FireThrower: 'Lanceur de feu : rôle initial'
 AIVTroops_Movement_FireThrower: 'Lanceur de feu : déplacement'
-AICTactics_PatrolOrders: Ordres des groupes de patrouille
-AICTactics_PatrolFormation: Formation de patrouille
-AICTactics_PatrolSpacing: Espacement des patrouilles
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Intervalle de réparation des bâtiments (s)
 BuildingRepairMinimumGold: Or minimal pour réparer les bâtiments
 RecruitPolicy: Règle de recrutement
@@ -254,6 +252,7 @@ CoordinatedSiegeHarassment: Tirs de harcèlement coordonnés
 SiegeHarassMinEngines: Nombre minimal d’engins de harcèlement
 LargerSiegeForces: Forces de siège renforcées
 AICTactics_SiegeTowerCrew: Équipage de tour de siège
+AICTactics_BuildingParts: Building targets in the wall assault
 AICTactics_PatrolExtraGroups: Patrouilles d’attaque supplémentaires
 AICTactics_PatrolMinSize: Taille minimale d’une patrouille
 AICTactics_PatrolRadius: Rayon de patrouille (cases)
@@ -267,9 +266,9 @@ AttackActivation: Déclenchement de l’attaque
 ProvocationRules: Seuils de provocation
 AICTactics_LordHuntRetarget: Poursuivre le seigneur en fuite
 AICTactics_LordHuntSiege: Cible du siège pendant la poursuite
-AICTactics_LordHuntSwitchPercent: Seuil de changement de cible en poursuite (%)
 AICTactics_LordHuntShare: Troupes envoyées poursuivre le seigneur (%)
 AICTactics_LordHuntSplitShare: Part du détachement de poursuite (%)
+AICTactics_LordHuntBreachBuildings: Split the army at a breach
 AICTactics_AllyRelief: Envoyer des troupes aider les alliés
 AICTactics_AllyGoods: Fournir des marchandises aux alliés
 AICTactics_AllyGoldKeep: Réserve d’or pour l’aide aux alliés

@@ -931,15 +931,10 @@ ActualSiegeResourcePayment: Az ostromgépek az építés előtt anyagba és aran
 CoordinatedSiegeHarassment: Összegyűjti az ostromgépeket, és együtt küldi őket elérhető célokra.
 SiegeHarassMinEngines: Kész ostromgépek, mielőtt egy zaklatócsoport elindul. Összehangolt ostromtűz kell hozzá.
 LargerSiegeForces: Több ostromgépet épít, amíg vannak szabad mérnökök.
-AICTactics_PatrolOrders: Mely járőrcsoportok csatlakoznak a támadáshoz.
-AICTactics_PatrolOrders_Native: 'Ahogy a játék: csak az első járőrcsoport csatlakozik.'
-AICTactics_PatrolOrders_AllGroups: Minden járőrcsoport csatlakozik a támadáshoz.
-AICTactics_PatrolFormation: Hová mennek a járőrcsoportok az első után. Minden csoport kell hozzá.
-AICTactics_PatrolFormation_Native: Minden csoport maga keres utat, ahogy a játékban.
-AICTactics_PatrolFormation_Wing: Vonalban az első csoport mellett.
-AICTactics_PatrolFormation_Mirror: A célpont lakótornyának túloldalán.
-AICTactics_PatrolFormation_Routes: A célvár körül és előtt.
-AICTactics_PatrolSpacing: Mezők a járőrcsoportok között Szárny és Tükrözött alakzatban.
+AICTactics_PatrolMode: How the patrol groups move during an attack.
+AICTactics_PatrolMode_Vanilla: The game's behaviour with one patrol group.
+AICTactics_PatrolMode_Spread: All groups spread evenly around the castle, circling one way.
+AICTactics_PatrolMode_Routes: All groups take smart routes around and in front of the castle.
 AICTactics_PatrolExtraGroups: Támadás közben leváló plusz járőrcsoportok. 0 a lord saját csoportjait tartja.
 AICTactics_PatrolMinSize: A legkisebb csoport, amit egy szétválás hagyhat. Plusz járőr- és kíséretcsoportokra vonatkozik.
 AICTactics_PatrolRadius: A Külön útvonalak gyűrű távolsága a célvártól. 12 a játék járőrgyűrűje.
@@ -951,15 +946,18 @@ AICTactics_SiegeScreenExtraGroups: Plusz kíséretcsoportok, mindegyik a saját 
 AICTactics_SiegeTowerCrew: Utaznak-e kísérőcsapatok az ostromtornyokban.
 AICTactics_SiegeTowerCrew_true: A kísérőcsapatok beszállnak e lord ostromtornyaiba.
 AICTactics_SiegeTowerCrew_false: Ahogy a játék.
+AICTactics_BuildingParts: 'Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings; empty uses UCP2-Legacy''s setting.'
 AICTactics_LordHuntRetarget: Követi-e ez a lord az emberi lordot, aki egy szövetséges várában bújik el.
 AICTactics_LordHuntRetarget_true: Ostromolja a várat, ahol a lord rejtőzik.
 AICTactics_LordHuntRetarget_false: 'Ahogy a játék: a lord saját várát támadja.'
 AICTactics_LordHuntSiege: Melyik vár kapja a teljes ostromot, ha a sereg kettéválik. Menekülő lord üldözése kell hozzá.
 AICTactics_LordHuntSiege_HidingCastle: A teljes ostrom a várra megy, ahol a lord rejtőzik.
 AICTactics_LordHuntSiege_HomeCastle: A teljes ostrom a lord saját várára megy.
-AICTactics_LordHuntSwitchPercent: Támadás közben csak akkor vált várat, ha a sereg ennyi százaléka megmaradt. Menekülő lord üldözése kell hozzá.
 AICTactics_LordHuntShare: 'A sereg hány százaléka megy az emberi lordra, amint az út nyitva. 0: nincs vadászat, ahogy a játékban.'
 AICTactics_LordHuntSplitShare: A sereg százaléka, amely a teljes ostrom nélküli várhoz megy. Menekülő lord üldözése kell hozzá.
+AICTactics_LordHuntBreachBuildings: Whether part of the army attacks buildings after a breach while the rest goes for the lord.
+AICTactics_LordHuntBreachBuildings_true: After a breach, some groups attack buildings and the rest go for the lord.
+AICTactics_LordHuntBreachBuildings_false: The breach orders stay as they are.
 AICTactics_AllyRelief: Segít-e ez a lord csapatokkal a szövetségeseknek.
 AICTactics_AllyRelief_true: A tétlen támadó sereg egy részét a megtámadott szövetségeshez küldi, és ha egy emberi szövetséges kéri.
 AICTactics_AllyRelief_false: 'Ahogy a játék: kérésre minden támadó csapat, MI-szövetségesnek semmi.'
