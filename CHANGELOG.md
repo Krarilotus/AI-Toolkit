@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.14.0 - 2026-12-05
+
+### Changed
+
+- Character editor: the AIC Tactics fields follow AIC Tactics 0.0.33.
+  Patrol mode (Vanilla, Spread, Routes) replaces patrol orders, formation
+  and spacing; files with the old fields open with the matching mode. The
+  patrol group count is written from the patrol troops. Breach buildings
+  and Building parts are added. Building parts and Lord hunt share offer
+  the launcher setting. Maximum assault siege engines and the lord hunt
+  switch percent are retired and dropped when a file opens.
+- Character editor: one Target and one Keep target choice replace the
+  separate target fields; files save the same values as before. The four
+  attack group counts stay within the game's limits.
+
+### Fixed
+
+- After a plugin update the editor reopens the last AI from the plugin's
+  new version folder.
+
 ## 0.13.3 - 2026-12-02
 
 ### Fixed
