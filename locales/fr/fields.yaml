@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Nombre minimal d’engins de harcèlement
 LargerSiegeForces: Forces de siège renforcées
 AICTactics_SiegeTowerCrew: Équipage de tour de siège
 AICTactics_BuildingParts: Part des bâtiments
+ImprovedSiegeEngines_AILogic: IA d’Improved Siegeengines
+ImprovedSiegeEngines_DefensiveCrews: Équipage des engins du château
 AICTactics_PatrolExtraGroups: Groupes de patrouille en plus
 AICTactics_PatrolMinSize: Taille minimale de groupe
 AICTactics_PatrolRadius: Distance de l’anneau (cases)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Escorte de défense de siège
 AICTactics_SiegeScreenForward: Avance de défense de siège
 AICTactics_SiegeScreenExtraGroups: Groupes de défense en plus
 AttackPreparation: Préparation de l’attaque
+AICTactics_CrossFords: Rassemblement par les gués
+AICTactics_DefenceDistances: Rassemblement loin des défenses
 AttackTargetPolicy: Règle de ciblage des attaques
 AttackTargetCommitment: Maintien de la cible d’attaque
 AttackActivation: Déclenchement de l’attaque

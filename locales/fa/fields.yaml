@@ -253,6 +253,8 @@ SiegeHarassMinEngines: حداقل ادوات برای آتش ایذایی
 LargerSiegeForces: نیروهای محاصرهٔ بزرگ‌تر
 AICTactics_SiegeTowerCrew: خدمهٔ برج محاصره
 AICTactics_BuildingParts: سهم ساختمان‌ها
+ImprovedSiegeEngines_AILogic: هوش مصنوعی Improved Siegeengines
+ImprovedSiegeEngines_DefensiveCrews: خدمهٔ ادوات خانگی
 AICTactics_PatrolExtraGroups: گروه‌های گشت اضافه
 AICTactics_PatrolMinSize: حداقل اندازهٔ گروه
 AICTactics_PatrolRadius: فاصلهٔ حلقه (کاشی)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: اسکورت دفاع محاصره
 AICTactics_SiegeScreenForward: پیش‌روی دفاع محاصره (کاشی)
 AICTactics_SiegeScreenExtraGroups: گروه‌های اضافهٔ دفاع محاصره
 AttackPreparation: آماده‌سازی حمله
+AICTactics_CrossFords: گردآمدن از راه گدارها
+AICTactics_DefenceDistances: گردآمدن دور از پدافند
 AttackTargetPolicy: قاعدهٔ انتخاب هدف حمله
 AttackTargetCommitment: حفظ هدف حمله
 AttackActivation: زمان آغاز حمله

@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Mindestzahl an Geräten für Beschuss
 LargerSiegeForces: Größere Belagerungstrupps
 AICTactics_SiegeTowerCrew: Belagerungsturm-Besatzung
 AICTactics_BuildingParts: Gebäudeanteil
+ImprovedSiegeEngines_AILogic: Improved-Siegeengines-KI
+ImprovedSiegeEngines_DefensiveCrews: Besatzung der Heimgeräte
 AICTactics_PatrolExtraGroups: Zusätzliche Patrouillengruppen
 AICTactics_PatrolMinSize: Mindestgruppengröße
 AICTactics_PatrolRadius: Ringabstand (Felder)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Belagerungsschutz-Eskorte
 AICTactics_SiegeScreenForward: Belagerungsschutz-Vorsprung (Felder)
 AICTactics_SiegeScreenExtraGroups: Zusätzliche Belagerungsschutz-Gruppen
 AttackPreparation: Angriffsvorbereitung
+AICTactics_CrossFords: Sammeln über Furten
+AICTactics_DefenceDistances: Sammeln fern der Verteidigung
 AttackTargetPolicy: Zielwahl für Angriffe
 AttackTargetCommitment: Angriffsziel beibehalten
 AttackActivation: Angriffsauslöser

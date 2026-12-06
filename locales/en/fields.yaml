@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Minimum engines for harassment
 LargerSiegeForces: Larger siege forces
 AICTactics_SiegeTowerCrew: Siege tower crew
 AICTactics_BuildingParts: Building share
+ImprovedSiegeEngines_AILogic: Improved siege engine AI
+ImprovedSiegeEngines_DefensiveCrews: Home engine crews
 AICTactics_PatrolExtraGroups: Extra patrol groups
 AICTactics_PatrolMinSize: Minimum group size
 AICTactics_PatrolRadius: Ring distance (tiles)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Siege defence escort
 AICTactics_SiegeScreenForward: Siege defence lead (tiles)
 AICTactics_SiegeScreenExtraGroups: Extra siege defence groups
 AttackPreparation: Attack preparation
+AICTactics_CrossFords: Rally across fords
+AICTactics_DefenceDistances: Rally clear of defences
 AttackTargetPolicy: Attack targeting rule
 AttackTargetCommitment: Attack target retention
 AttackActivation: When to attack

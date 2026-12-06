@@ -901,6 +901,8 @@ ProvocationRules_WindowTicks: Zeitfenster für beide Prüfungen. 32–9600, ein 
 AttackPreparation: Ob dieser Lord seine nächste Welle aufstellt, während er angreift.
 AttackPreparation_Native: 'Wie im Spiel: Die nächste Welle wird nach dem Angriff aufgestellt.'
 AttackPreparation_DuringAttack: Stellt eine nächste Welle daheim auf, während die Armee angreift; behält das Ziel für den Angriff.
+AICTactics_CrossFords: Der Sammelabstand der Hauptarmee führt über Furten, so kann sie sich am eigenen Ufer sammeln.
+AICTactics_DefenceDistances: Die Hauptarmee hält ihren Sammelabstand auch zu besetzten Türmen, Mauern und Toren des Ziels. Patrouillenhalte wägen die Verteidiger in Reichweite ab.
 RaidTargetPolicy: Welche Gebäude die Plünderer dieses Lords angehen. Jede Regel außer Original zeigt die anderen Überfallfelder.
 RaidTargetPolicy_Native: Die Überfälle des Spiels; die anderen Überfallfelder wirken nicht.
 RaidTargetPolicy_NearestReachable: Überfällt das nächste Gebäude, das die Plünderer erreichen.
@@ -941,6 +943,12 @@ AICTactics_SiegeTowerCrew: Ob Belagerungsschutz auf den Belagerungstürmen diese
 AICTactics_SiegeTowerCrew_true: Belagerungsschutz steigt auf Belagerungstürme, die zur Mauer fahren.
 AICTactics_SiegeTowerCrew_false: Übliches Betreten von Belagerungstürmen.
 AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
+ImprovedSiegeEngines_AILogic: Ob Improved Siegeengines die Ingenieure, Zelte, Katapulte, Tribocke, Schilde und Belagerungstürme dieser KI lenkt.
+ImprovedSiegeEngines_AILogic_true: Die Optionen des Moduls entscheiden.
+ImprovedSiegeEngines_AILogic_false: Diese KI nutzt die Belagerungslogik des Spiels.
+ImprovedSiegeEngines_DefensiveCrews: Ob Improved Siegeengines die Verteidigungsgeräte dieser KI zu Hause mit Ingenieuren besetzt.
+ImprovedSiegeEngines_DefensiveCrews_true: Die Option des Moduls entscheidet.
+ImprovedSiegeEngines_DefensiveCrews_false: Diese KI besetzt ihre Verteidigungsgeräte zu Hause wie im Spiel.
 AICTactics_LordHuntRetarget: Gegen einen menschlichen Spieler verlegt dies die Belagerung zur Burg eines Verbündeten, wenn der Lord dort unerreichbar steckt. Solange aktiv, zählt der Durchbruch erst, wenn eine Einheit ihn erreicht; bis dahin bleiben die Mauern unter Angriff.
 AICTactics_LordHuntRetarget_true: Verlegt die Belagerung zur verbündeten Burg, in der der Lord unerreichbar steckt.
 AICTactics_LordHuntRetarget_false: Greift nie die Burg eines Verbündeten an; bleibt bei der eigenen Burg des Lords.

@@ -931,6 +931,8 @@ ProvocationRules_WindowTicks: Окно времени для обеих пров
 AttackPreparation: Собирает ли лорд следующую волну во время атаки.
 AttackPreparation_Native: 'Как в игре: следующая волна готовится после атаки.'
 AttackPreparation_DuringAttack: Готовит следующую волну дома, пока армия атакует; держит цель на всю атаку.
+AICTactics_CrossFords: Расстояние сбора основной армии проходит через броды, и она может собраться на своём берегу.
+AICTactics_DefenceDistances: Основная армия держит расстояние сбора и от занятых башен, стен и ворот цели. Остановки патрулей учитывают защитников в зоне досягаемости.
 RaidTargetPolicy: Какие здания выбирают налётчики этого лорда. Любое правило, кроме «Как в игре», показывает остальные поля набегов.
 RaidTargetPolicy_Native: Набеги как в игре; остальные поля набегов не действуют.
 RaidTargetPolicy_NearestReachable: Нападает на ближайшее здание, до которого могут дойти налётчики.
@@ -971,6 +973,12 @@ AICTactics_SiegeTowerCrew: Сажать ли прикрытие осадных �
 AICTactics_SiegeTowerCrew_true: Прикрытие осадных орудий садится в осадные башни, идущие к стенам.
 AICTactics_SiegeTowerCrew_false: Обычная посадка на башни.
 AICTactics_BuildingParts: При штурме стен из каждых 6 + N целей 4 — стены, 2 — башни или барбаканы и N — здания. После прорыва все группы атаки, кроме резерва, идут на лорда.
+ImprovedSiegeEngines_AILogic: Управляет ли Improved Siegeengines инженерами, шатрами, катапультами, требушетами, щитами и осадными башнями этого ИИ.
+ImprovedSiegeEngines_AILogic_true: Решают настройки модуля.
+ImprovedSiegeEngines_AILogic_false: Этот ИИ использует осадную логику игры.
+ImprovedSiegeEngines_DefensiveCrews: Ставит ли Improved Siegeengines инженеров к защитным орудиям этого ИИ дома.
+ImprovedSiegeEngines_DefensiveCrews_true: Решает настройка модуля.
+ImprovedSiegeEngines_DefensiveCrews_false: Этот ИИ обслуживает защитные орудия дома, как в игре.
 AICTactics_LordHuntRetarget: Против игрока-человека переносит осаду на замок союзника, если лорд скрылся там вне досягаемости. Пока включено, прорыв засчитывается, лишь когда боец может дойти до лорда; до тех пор штурмуют стены.
 AICTactics_LordHuntRetarget_true: Переносит осаду на замок союзника, где недосягаемо скрылся лорд.
 AICTactics_LordHuntRetarget_false: Никогда не атакует замок союзника; остаётся у замка самого лорда.

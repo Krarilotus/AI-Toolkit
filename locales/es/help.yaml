@@ -826,6 +826,8 @@ ProvocationRules_WindowTicks: Ventana de tiempo de ambas comprobaciones. 32–96
 AttackPreparation: Si este señor forma su siguiente oleada mientras ataca.
 AttackPreparation_Native: 'Como el juego: la siguiente oleada se prepara tras el ataque.'
 AttackPreparation_DuringAttack: Prepara una siguiente oleada en casa mientras el ejército ataca; mantiene el objetivo del ataque.
+AICTactics_CrossFords: La distancia de reunión del ejército principal cruza los vados, así puede reunirse en su propia orilla.
+AICTactics_DefenceDistances: El ejército principal también guarda su distancia de reunión de las torres, murallas y puertas guarnecidas del objetivo. Las paradas de patrulla sopesan a los defensores al alcance.
 RaidTargetPolicy: A qué edificios van los saqueadores de este señor. Toda regla salvo Original muestra los demás campos de incursión.
 RaidTargetPolicy_Native: Las incursiones del juego; los demás campos de incursión no hacen nada.
 RaidTargetPolicy_NearestReachable: Saquea el edificio más cercano al que llegan los saqueadores.
@@ -866,6 +868,12 @@ AICTactics_SiegeTowerCrew: Si la defensa del asedio sube a las torres de asedio 
 AICTactics_SiegeTowerCrew_true: La defensa del asedio embarca en las torres que avanzan hacia la muralla.
 AICTactics_SiegeTowerCrew_false: Embarque estándar del juego.
 AICTactics_BuildingParts: En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Tras la brecha, todos los grupos de ataque salvo la reserva van a por el señor.
+ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige a los ingenieros, tiendas, catapultas, trabuquetes, escudos y torres de asedio de esta IA.
+ImprovedSiegeEngines_AILogic_true: Deciden las opciones del módulo.
+ImprovedSiegeEngines_AILogic_false: Esta IA usa la lógica de asedio del juego.
+ImprovedSiegeEngines_DefensiveCrews: Si Improved Siegeengines pone ingenieros en las máquinas defensivas de esta IA en casa.
+ImprovedSiegeEngines_DefensiveCrews_true: Decide la opción del módulo.
+ImprovedSiegeEngines_DefensiveCrews_false: Esta IA dota sus máquinas defensivas en casa como el juego.
 AICTactics_LordHuntRetarget: Contra un jugador humano, traslada el asedio al castillo de un aliado si el señor se oculta allí fuera de alcance. Activo, la brecha solo cuenta cuando una tropa puede alcanzar al señor; hasta entonces siguen asaltando murallas.
 AICTactics_LordHuntRetarget_true: Traslada el asedio al castillo aliado donde el señor se oculta fuera de alcance.
 AICTactics_LordHuntRetarget_false: Nunca ataca un castillo aliado; permanece en el castillo del propio señor.
