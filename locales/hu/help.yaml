@@ -907,6 +907,8 @@ ProvocationRules_WindowTicks: A két ellenőrzés időablaka. 32–9600, 32 töb
 AttackPreparation: Felállítja-e ez a lord a következő hullámot támadás közben.
 AttackPreparation_Native: 'Ahogy a játék: a következő hullám a támadás után készül.'
 AttackPreparation_DuringAttack: Otthon felkészít egy következő hullámot, amíg a sereg támad; a támadás célját megtartja.
+AICTactics_CrossFords: A fősereg gyülekezési távolsága átmegy a gázlókon, így a saját partján gyülekezhet.
+AICTactics_DefenceDistances: A fősereg a célpont megszállt tornyaitól, falaitól és kapuitól is tartja a gyülekezési távolságot. A járőrmegállók mérlegelik a hatótávon belüli védőket.
 RaidTargetPolicy: Mely épületekre mennek e lord portyázói. Az Eredeti kivételével minden szabály megmutatja a többi portyamezőt.
 RaidTargetPolicy_Native: A játék portyái; a többi portyamező hatástalan.
 RaidTargetPolicy_NearestReachable: A legközelebbi elérhető épületet portyázza.
@@ -947,6 +949,12 @@ AICTactics_SiegeTowerCrew: Felszálljon-e az ostromvédelem az MI ostromtornyair
 AICTactics_SiegeTowerCrew_true: Az ostromvédelem felszáll a fal felé tartó ostromtornyokra.
 AICTactics_SiegeTowerCrew_false: A játék szokásos toronybeszállása.
 AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
+ImprovedSiegeEngines_AILogic: Az Improved Siegeengines irányítja-e ennek az MI-nek a mérnökeit, sátrait, katapultjait, trebuchetjeit, pajzsait és ostromtornyait.
+ImprovedSiegeEngines_AILogic_true: A modul beállításai döntenek.
+ImprovedSiegeEngines_AILogic_false: Ez az MI a játék saját ostromlogikáját használja.
+ImprovedSiegeEngines_DefensiveCrews: Az Improved Siegeengines mérnököket állít-e ennek az MI-nek az otthoni védelmi gépeihez.
+ImprovedSiegeEngines_DefensiveCrews_true: A modul beállítása dönt.
+ImprovedSiegeEngines_DefensiveCrews_false: Ez az MI a játék módján kezeli otthoni védelmi gépeit.
 AICTactics_LordHuntRetarget: Emberi játékos ellen áthelyezi az ostromot egy szövetséges várára, ha a lord ott elérhetetlenül bujkál. Bekapcsolva csak akkor számít áttörésnek, ha egy egység eléri a lordot; addig a falakat támadják.
 AICTactics_LordHuntRetarget_true: Áthelyezi az ostromot arra a szövetséges várra, ahol a lord elérhetetlenül bujkál.
 AICTactics_LordHuntRetarget_false: Soha nem támad szövetséges várat; a lord saját váránál marad.

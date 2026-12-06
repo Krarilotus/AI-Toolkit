@@ -775,6 +775,8 @@ ProvocationRules_WindowTicks: İki kontrolün zaman aralığı. 32–9600, 32'ni
 AttackPreparation: Bu lordun saldırırken bir sonraki dalgayı toplayıp toplamadığı.
 AttackPreparation_Native: 'Oyundaki gibi: sonraki dalga saldırıdan sonra hazırlanır.'
 AttackPreparation_DuringAttack: Ordu saldırırken evde bir sonraki dalgayı hazırlar; saldırının hedefini korur.
+AICTactics_CrossFords: Ana ordunun toplanma mesafesi sığlıklardan geçer, böylece kendi kıyısında toplanabilir.
+AICTactics_DefenceDistances: Ana ordu toplanma mesafesini hedefin askerli kule, sur ve kapılarından da korur. Devriye durakları menzildeki savunucuları tartar.
 RaidTargetPolicy: Bu lordun akıncılarının hangi binalara gittiği. Orijinal dışındaki her kural diğer akın alanlarını gösterir.
 RaidTargetPolicy_Native: Oyunun akınları; diğer akın alanları etkisizdir.
 RaidTargetPolicy_NearestReachable: Akıncıların ulaşabildiği en yakın binaya akın eder.
@@ -815,6 +817,12 @@ AICTactics_SiegeTowerCrew: Kuşatma savunması askerlerinin sura giden kuşatma 
 AICTactics_SiegeTowerCrew_true: Kuşatma savunması askerleri sura ilerleyen kuşatma kulelerine biner.
 AICTactics_SiegeTowerCrew_false: Standart kuleye binme.
 AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
+ImprovedSiegeEngines_AILogic: Improved Siegeengines bu yapay zekânın mühendislerini, çadırlarını, mancınıklarını, trebuşelerini, kalkanlarını ve kuşatma kulelerini yönetir mi.
+ImprovedSiegeEngines_AILogic_true: Modülün seçenekleri karar verir.
+ImprovedSiegeEngines_AILogic_false: Bu yapay zekâ oyunun kendi kuşatma mantığını kullanır.
+ImprovedSiegeEngines_DefensiveCrews: Improved Siegeengines bu yapay zekânın evdeki savunma makinelerine mühendis koyar mı.
+ImprovedSiegeEngines_DefensiveCrews_true: Modülün seçeneği karar verir.
+ImprovedSiegeEngines_DefensiveCrews_false: Bu yapay zekâ evdeki savunma makinelerini oyundaki gibi kullanır.
 AICTactics_LordHuntRetarget: İnsan oyuncuya karşı, lord ulaşılamayan bir müttefik kalesine saklanırsa kuşatmayı oraya taşır. Açıkken gedik yalnızca bir asker lorda ulaşabildiğinde sayılır; o zamana dek surlara saldırı sürer.
 AICTactics_LordHuntRetarget_true: Kuşatmayı lordun ulaşılamaz biçimde saklandığı müttefik kalesine taşır.
 AICTactics_LordHuntRetarget_false: Asla bir müttefik kalesine saldırmaz; lordun kendi kalesinde kalır.

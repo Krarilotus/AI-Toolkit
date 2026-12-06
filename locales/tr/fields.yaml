@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Taciz için gereken en az araç
 LargerSiegeForces: Daha büyük kuşatma kuvveti
 AICTactics_SiegeTowerCrew: Kuşatma kulesi ekibi
 AICTactics_BuildingParts: Bina payı
+ImprovedSiegeEngines_AILogic: Improved Siegeengines yapay zekâsı
+ImprovedSiegeEngines_DefensiveCrews: Evdeki makine ekipleri
 AICTactics_PatrolExtraGroups: Ek devriye grupları
 AICTactics_PatrolMinSize: Asgari grup boyutu
 AICTactics_PatrolRadius: Halka mesafesi (kare)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Kuşatma savunması eşliği
 AICTactics_SiegeScreenForward: Kuşatma savunması önü (kare)
 AICTactics_SiegeScreenExtraGroups: Ek kuşatma savunması grubu
 AttackPreparation: Saldırı hazırlığı
+AICTactics_CrossFords: Sığlıklardan toplanma
+AICTactics_DefenceDistances: Savunmadan uzak toplanma
 AttackTargetPolicy: Saldırı hedefi seçimi
 AttackTargetCommitment: Saldırı hedefini koruma
 AttackActivation: Saldırı başlangıcı

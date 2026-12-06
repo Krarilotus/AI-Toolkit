@@ -1324,6 +1324,11 @@ const optionalCharacterFields = {
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
   AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting },
+  ImprovedSiegeEngines_AILogic: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: true },
+  ImprovedSiegeEngines_DefensiveCrews: {
+    after: "DefSiegeEngineBuildDelay", values: [true, false], vanilla: false, absent: true,
+    ...unlessOff("ImprovedSiegeEngines_AILogic", false)
+  },
   AICTactics_PatrolMode: {
     topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Vanilla", "Spread", "Routes"],
     labels: ["PatrolVanilla", "PatrolSpread", "PatrolRoutes"], vanilla: "Vanilla", ...launcherSetting
@@ -1335,6 +1340,8 @@ const optionalCharacterFields = {
   AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, absent: 4, ...siegeScreen },
   AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, absent: 0, ...siegeScreen },
   AttackPreparation: { topic: "Attacks", after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
+  AICTactics_CrossFords: { topic: "Attacks", after: "AttMainGroupsCount", values: [true, false], vanilla: false, moduleSetting: true },
+  AICTactics_DefenceDistances: { topic: "Attacks", after: "AttMainGroupsCount", values: [true, false], vanilla: false, moduleSetting: true },
   AttackTargetPolicy: {
     after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...tacticsTargets], vanilla: "Inherit", folded: true,
     validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },

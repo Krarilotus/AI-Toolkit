@@ -996,6 +996,8 @@ ProvocationRules_WindowTicks: Time window for both checks. 32–9600, a multiple
 AttackPreparation: Whether this lord raises his next wave while attacking.
 AttackPreparation_Native: 'As the game does: the next wave is prepared after the attack.'
 AttackPreparation_DuringAttack: Prepares one next wave at home while the army attacks; keeps the target for the attack.
+AICTactics_CrossFords: The main army's gathering distance crosses fords, so it can gather on its own bank.
+AICTactics_DefenceDistances: The main army also keeps its gathering distance from the target's manned towers, walls and gates. Patrol stops weigh the defenders in range.
 RaidTargetPolicy: Which buildings this lord's raiders go for. Every rule except Native shows the other raid fields.
 RaidTargetPolicy_Native: The game's raids; the other raid fields do nothing.
 RaidTargetPolicy_NearestReachable: Raids the nearest building the raiders can reach.
@@ -1036,6 +1038,12 @@ AICTactics_SiegeTowerCrew: Whether siege defence troops ride this AI's siege tow
 AICTactics_SiegeTowerCrew_true: Siege defence troops board siege towers moving to the walls.
 AICTactics_SiegeTowerCrew_false: Standard tower boarding.
 AICTactics_BuildingParts: In the wall assault, of every 6 + N targets, 4 are walls, 2 towers or gatehouses and N buildings. After a breach, every attack group but the backup goes for the lord.
+ImprovedSiegeEngines_AILogic: Whether Improved Siegeengines steers this AI's engineers, tents, catapults, trebuchets, shields and siege towers.
+ImprovedSiegeEngines_AILogic_true: The module's options decide.
+ImprovedSiegeEngines_AILogic_false: This AI uses the game's own siege logic.
+ImprovedSiegeEngines_DefensiveCrews: Whether Improved Siegeengines has engineers man this AI's defensive engines at home.
+ImprovedSiegeEngines_DefensiveCrews_true: The module's option decides.
+ImprovedSiegeEngines_DefensiveCrews_false: This AI mans its defensive engines at home the game's way.
 AICTactics_LordHuntRetarget: Against a human player, moves the siege to an ally's castle if the lord hides there out of reach. While on, the breach counts only once a troop can reach the lord; until then, walls stay under assault.
 AICTactics_LordHuntRetarget_true: Moves the siege to the ally's castle where the lord hides out of reach.
 AICTactics_LordHuntRetarget_false: Never attacks an ally's castle; stays on the lord's own castle.

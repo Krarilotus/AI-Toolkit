@@ -854,6 +854,8 @@ ProvocationRules_WindowTicks: Fenêtre de temps des deux contrôles. 32–9600, 
 AttackPreparation: Si ce seigneur lève sa vague suivante pendant qu’il attaque.
 AttackPreparation_Native: 'Comme le jeu : la vague suivante est préparée après l’attaque.'
 AttackPreparation_DuringAttack: Prépare une vague suivante au château pendant que l’armée attaque ; garde la cible pour l’attaque.
+AICTactics_CrossFords: La distance de rassemblement de l’armée principale passe par les gués, elle peut donc se rassembler sur sa propre rive.
+AICTactics_DefenceDistances: L’armée principale garde aussi sa distance de rassemblement des tours, murs et portes garnis de la cible. Les haltes de patrouille pèsent les défenseurs à portée.
 RaidTargetPolicy: Quels bâtiments visent les pillards de ce seigneur. Toute règle sauf Natif affiche les autres champs de raid.
 RaidTargetPolicy_Native: Les raids du jeu ; les autres champs de raid sont sans effet.
 RaidTargetPolicy_NearestReachable: Pille le bâtiment le plus proche que les pillards peuvent atteindre.
@@ -894,6 +896,12 @@ AICTactics_SiegeTowerCrew: Si la défense de siège monte dans les tours de siè
 AICTactics_SiegeTowerCrew_true: La défense de siège embarque dans les tours de siège en route vers les murs.
 AICTactics_SiegeTowerCrew_false: Embarquement standard du jeu.
 AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
+ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige les ingénieurs, tentes, catapultes, trébuchets, mantelets et tours de siège de cette IA.
+ImprovedSiegeEngines_AILogic_true: Les options du module décident.
+ImprovedSiegeEngines_AILogic_false: Cette IA suit la logique de siège du jeu.
+ImprovedSiegeEngines_DefensiveCrews: Si Improved Siegeengines fait servir les engins défensifs de cette IA au château par des ingénieurs.
+ImprovedSiegeEngines_DefensiveCrews_true: L’option du module décide.
+ImprovedSiegeEngines_DefensiveCrews_false: Cette IA sert ses engins défensifs au château comme le jeu.
 AICTactics_LordHuntRetarget: Contre un joueur humain, déplace le siège vers le château d’un allié si le seigneur s’y cache hors d’atteinte. Activé, la brèche ne compte qu’une fois le seigneur atteignable ; avant cela, les murs restent assaillis.
 AICTactics_LordHuntRetarget_true: Déplace le siège vers le château allié où le seigneur se cache hors d’atteinte.
 AICTactics_LordHuntRetarget_false: N’attaque jamais un château allié ; reste sur le château du seigneur.

@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Mínimo de máquinas para hostigar
 LargerSiegeForces: Fuerzas de asedio ampliadas
 AICTactics_SiegeTowerCrew: Dotación de torre de asedio
 AICTactics_BuildingParts: Cuota de edificios
+ImprovedSiegeEngines_AILogic: IA de Improved Siegeengines
+ImprovedSiegeEngines_DefensiveCrews: Dotación de máquinas en casa
 AICTactics_PatrolExtraGroups: Grupos de patrulla extra
 AICTactics_PatrolMinSize: Tamaño mínimo de grupo
 AICTactics_PatrolRadius: Distancia del anillo (casillas)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Escolta de defensa del asedio
 AICTactics_SiegeScreenForward: Avance de defensa del asedio
 AICTactics_SiegeScreenExtraGroups: Grupos extra de defensa
 AttackPreparation: Preparación del ataque
+AICTactics_CrossFords: Reunión cruzando vados
+AICTactics_DefenceDistances: Reunión lejos de defensas
 AttackTargetPolicy: Regla de objetivos de ataque
 AttackTargetCommitment: Retención del objetivo de ataque
 AttackActivation: Momento de iniciar el ataque

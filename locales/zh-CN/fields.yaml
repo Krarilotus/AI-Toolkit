@@ -253,6 +253,8 @@ SiegeHarassMinEngines: 实施骚扰所需最少器械
 LargerSiegeForces: 扩大攻城部队
 AICTactics_SiegeTowerCrew: 攻城塔乘员
 AICTactics_BuildingParts: 建筑目标占比
+ImprovedSiegeEngines_AILogic: Improved Siegeengines AI
+ImprovedSiegeEngines_DefensiveCrews: 本城器械操作员
 AICTactics_PatrolExtraGroups: 额外巡逻组数
 AICTactics_PatrolMinSize: 最小分组人数
 AICTactics_PatrolRadius: 巡逻环距离（格）
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: 攻城护卫阵位
 AICTactics_SiegeScreenForward: 攻城护卫前置（格）
 AICTactics_SiegeScreenExtraGroups: 额外攻城护卫组数
 AttackPreparation: 进攻准备
+AICTactics_CrossFords: 跨浅滩集结
+AICTactics_DefenceDistances: 远离守军集结
 AttackTargetPolicy: 进攻目标选择规则
 AttackTargetCommitment: 进攻目标保持方式
 AttackActivation: 开始进攻的时机

@@ -715,6 +715,8 @@ ProvocationRules_WindowTicks: 两项检查的时间窗口。32–9600，须为 3
 AttackPreparation: 此领主是否在进攻时组建下一波。
 AttackPreparation_Native: 与游戏相同：进攻结束后才准备下一波。
 AttackPreparation_DuringAttack: 军队进攻时在本城准备下一波；本次进攻保持目标。
+AICTactics_CrossFords: 主力部队的集结距离可跨越浅滩，因此能在己方河岸集结。
+AICTactics_DefenceDistances: 主力部队也与目标有人驻守的塔楼、城墙和城门保持集结距离。巡逻停留点会权衡射程内的守军。
 RaidTargetPolicy: 此领主的袭扰部队去打哪些建筑。除原版外的每条规则都会显示其他袭扰字段。
 RaidTargetPolicy_Native: 游戏原有的袭扰；其他袭扰字段无效。
 RaidTargetPolicy_NearestReachable: 袭扰部队能到达的最近建筑。
@@ -755,6 +757,12 @@ AICTactics_SiegeTowerCrew: 是否让攻城护卫队登上此 AI 驶向城墙的�
 AICTactics_SiegeTowerCrew_true: 攻城护卫队登上驶向城墙的攻城塔。
 AICTactics_SiegeTowerCrew_false: 按游戏标准规则登塔。
 AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
+ImprovedSiegeEngines_AILogic: Improved Siegeengines 是否指挥此 AI 的工程师、帐篷、投石车、配重投石机、盾牌和攻城塔。
+ImprovedSiegeEngines_AILogic_true: 由模块选项决定。
+ImprovedSiegeEngines_AILogic_false: 此 AI 使用游戏自带的攻城逻辑。
+ImprovedSiegeEngines_DefensiveCrews: Improved Siegeengines 是否让工程师操作此 AI 本城的防御器械。
+ImprovedSiegeEngines_DefensiveCrews_true: 由模块选项决定。
+ImprovedSiegeEngines_DefensiveCrews_false: 此 AI 按游戏方式操作本城的防御器械。
 AICTactics_LordHuntRetarget: 进攻人类玩家时，若领主躲进进攻部队无法抵达的盟友城堡，则将攻城转往该城堡。开启时，只有部队能抵达领主才算突破，此前持续猛攻城墙。
 AICTactics_LordHuntRetarget_true: 将攻城转往领主藏身且无法抵达的盟友城堡。
 AICTactics_LordHuntRetarget_false: 绝不进攻盟友城堡，始终留在领主自己的城堡。

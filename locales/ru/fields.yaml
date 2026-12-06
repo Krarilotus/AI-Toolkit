@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Минимум орудий для обстрела
 LargerSiegeForces: Увеличенные осадные силы
 AICTactics_SiegeTowerCrew: Десант осадных башен
 AICTactics_BuildingParts: Доля зданий
+ImprovedSiegeEngines_AILogic: ИИ Improved Siegeengines
+ImprovedSiegeEngines_DefensiveCrews: Расчёты домашних орудий
 AICTactics_PatrolExtraGroups: Доп. группы патруля
 AICTactics_PatrolMinSize: Мин. размер группы
 AICTactics_PatrolRadius: Дистанция кольца (клетки)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Прикрытие осадных орудий
 AICTactics_SiegeScreenForward: Выдвижение прикрытия (клетки)
 AICTactics_SiegeScreenExtraGroups: Доп. группы прикрытия
 AttackPreparation: Подготовка атаки
+AICTactics_CrossFords: Сбор через броды
+AICTactics_DefenceDistances: Сбор вдали от обороны
 AttackTargetPolicy: Выбор целей для атаки
 AttackTargetCommitment: Удержание цели атаки
 AttackActivation: Момент начала атаки

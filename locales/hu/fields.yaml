@@ -253,6 +253,8 @@ SiegeHarassMinEngines: Zaklató ostromgépek minimális száma
 LargerSiegeForces: Nagyobb ostromsereg
 AICTactics_SiegeTowerCrew: Ostromtorony legénysége
 AICTactics_BuildingParts: Épületrész
+ImprovedSiegeEngines_AILogic: Improved Siegeengines MI
+ImprovedSiegeEngines_DefensiveCrews: Otthoni gépek kezelői
 AICTactics_PatrolExtraGroups: Extra járőrcsoportok
 AICTactics_PatrolMinSize: Minimális csoportméret
 AICTactics_PatrolRadius: Gyűrűtávolság (mező)
@@ -260,6 +262,8 @@ AICTactics_SiegeScreen: Ostromvédelmi kíséret
 AICTactics_SiegeScreenForward: Ostromvédelmi előretolás
 AICTactics_SiegeScreenExtraGroups: Extra ostromvédelmi csoportok
 AttackPreparation: Támadás előkészítése
+AICTactics_CrossFords: Gyülekezés gázlókon át
+AICTactics_DefenceDistances: Gyülekezés a védelemtől távol
 AttackTargetPolicy: Támadási cél kiválasztása
 AttackTargetCommitment: Támadási cél megtartása
 AttackActivation: Támadás indítása
