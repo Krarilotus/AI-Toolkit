@@ -28,7 +28,7 @@ dependencies = [
 
 [[package]]
 name = "ai-toolkit"
-version = "0.14.1"
+version = "0.14.2"
 dependencies = [
  "asar",
  "base64 0.22.1",

@@ -83,7 +83,7 @@ DuringAttack: حین حمله
 Default: پیش‌فرض
 PerAttack: برای یک حمله
 UntilDefeated: تا شکست هدف
-SwitchDuringAttack: ممکن است در طول حمله عوض شود
+SwitchDuringAttack: مانند بازی
 Immediate: فوری
 AfterProvocation: پس از تحریک
 Dynamic: پویا

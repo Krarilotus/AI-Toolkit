@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.2 - 2026-12-07
+
+### Changed
+
+- Character editor: the Keep target choice "May switch during the attack" is
+  now "As the game". Its help says the game keeps the opponent during the
+  siege when UCP2's "No target switching during a siege" is on, and may
+  still pick another before the siege.
+
 ## 0.14.1 - 2026-12-06
 
 ### Added

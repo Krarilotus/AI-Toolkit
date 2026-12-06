@@ -835,11 +835,11 @@ AttackTargetPolicy_Choice: L’adversaire que ce seigneur attaque.
 AttackTargetPolicy_UntilDefeated: Garde l’adversaire jusqu’à la défaite de ce joueur.
 AttackTargetPolicy_Provocation: Seuils pour Dernier agresseur. Les valeurs non ajoutées ici viennent des seuils de provocation.
 AttackTargetCommitment: Combien de temps ce seigneur reste sur l’adversaire choisi. Ancien champ ; une règle de ciblage combinée le remplace.
-AttackTargetCommitment_Default: Comme le jeu, ou comme le dit la règle de ciblage.
+AttackTargetCommitment_Default: Comme le jeu, sauf si la règle de ciblage fixe la durée. Avec « Pas de changement de cible pendant un siège » d’UCP2 activé, le jeu garde l’adversaire pendant le siège ; avant, il peut encore en choisir un autre.
 AttackTargetCommitment_PerAttack: Garde un adversaire pour toute l’attaque.
 AttackTargetCommitment_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
-KeepTarget: Combien de temps ce seigneur reste sur l’adversaire choisi.
-KeepTarget_SwitchDuringAttack: Le jeu peut choisir un autre adversaire pendant l’attaque.
+KeepTarget: 'Combien de temps ce seigneur reste sur l’adversaire choisi : comme le jeu, du lancement de l’attaque à sa fin, ou d’une attaque à l’autre jusqu’à la défaite de ce joueur.'
+KeepTarget_SwitchDuringAttack: Avec « Pas de changement de cible pendant un siège » d’UCP2 activé, le jeu garde l’adversaire pendant le siège. Avant le siège, il peut encore en choisir un autre.
 KeepTarget_PerAttack: Garde un adversaire pour toute l’attaque.
 KeepTarget_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
 TargetChoice_Fallback: La cible tant que personne n’a attaqué ce seigneur.

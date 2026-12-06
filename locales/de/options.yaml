@@ -83,7 +83,7 @@ DuringAttack: Während des Angriffs
 Default: Standard
 PerAttack: Für einen Angriff
 UntilDefeated: Bis zur Niederlage
-SwitchDuringAttack: Darf im Angriff wechseln
+SwitchDuringAttack: Wie im Spiel
 Immediate: Sofort
 AfterProvocation: Nach Provokation
 Dynamic: Dynamisch

@@ -756,11 +756,11 @@ AttackTargetPolicy_Choice: Bu lordun saldırdığı rakip.
 AttackTargetPolicy_UntilDefeated: O oyuncu yenilene kadar rakipte kalır.
 AttackTargetPolicy_Provocation: Son saldıran için eşikler. Burada eklenmeyen değerler kışkırtma eşiklerinden gelir.
 AttackTargetCommitment: Bu lordun seçilen rakipte ne kadar kaldığı. Eski alan; birleşik hedef kuralı onun yerini alır.
-AttackTargetCommitment_Default: Oyundaki gibi ya da hedef kuralının dediği gibi.
+AttackTargetCommitment_Default: 'Hedef kuralı süreyi belirlemiyorsa oyundaki gibi. UCP2''nin "Kuşatma sırasında hedef değişmez" ayarı açıksa oyun kuşatma boyunca rakipte kalır; kuşatmadan önce yine başka birini seçebilir.'
 AttackTargetCommitment_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
 AttackTargetCommitment_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
-KeepTarget: Bu lordun seçilen rakipte ne kadar kaldığı.
-KeepTarget_SwitchDuringAttack: Oyun saldırı sırasında başka bir rakip seçebilir.
+KeepTarget: 'Bu lordun seçilen rakipte ne kadar kaldığı: oyundaki gibi, saldırının başlangıcından sonuna kadar ya da o oyuncu yenilene kadar saldırılar boyunca.'
+KeepTarget_SwitchDuringAttack: 'UCP2''nin "Kuşatma sırasında hedef değişmez" ayarı açıksa oyun kuşatma boyunca rakipte kalır. Kuşatmadan önce yine başka birini seçebilir.'
 KeepTarget_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
 KeepTarget_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
 TargetChoice_Fallback: Kimse bu lorda saldırmadığı sürece hedef.

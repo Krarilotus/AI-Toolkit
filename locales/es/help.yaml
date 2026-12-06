@@ -807,11 +807,11 @@ AttackTargetPolicy_Choice: El oponente al que ataca este señor.
 AttackTargetPolicy_UntilDefeated: Mantiene al oponente hasta que ese jugador sea derrotado.
 AttackTargetPolicy_Provocation: Umbrales para Último agresor. Los valores no añadidos aquí vienen de los umbrales de provocación.
 AttackTargetCommitment: Cuánto tiempo sigue este señor con el oponente elegido. Campo antiguo; una regla de objetivos combinada lo sustituye.
-AttackTargetCommitment_Default: Como el juego, o como diga la regla de objetivos.
+AttackTargetCommitment_Default: Como el juego, salvo que la regla de objetivos fije la duración. Con «Sin cambio de objetivo durante un asedio» de UCP2 activado, el juego mantiene al oponente durante el asedio; antes aún puede elegir otro.
 AttackTargetCommitment_PerAttack: Mantiene un oponente durante todo el ataque.
 AttackTargetCommitment_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
-KeepTarget: Cuánto tiempo sigue este señor con el oponente elegido.
-KeepTarget_SwitchDuringAttack: El juego puede elegir otro oponente durante el ataque.
+KeepTarget: 'Cuánto tiempo sigue este señor con el oponente elegido: como el juego, desde el inicio del ataque hasta su fin, o a lo largo de los ataques hasta que ese jugador sea derrotado.'
+KeepTarget_SwitchDuringAttack: Con «Sin cambio de objetivo durante un asedio» de UCP2 activado, el juego mantiene al oponente durante el asedio. Antes del asedio aún puede elegir otro.
 KeepTarget_PerAttack: Mantiene un oponente durante todo el ataque.
 KeepTarget_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
 TargetChoice_Fallback: El objetivo mientras nadie haya atacado a este señor.
