@@ -882,11 +882,11 @@ AttackTargetPolicy_Choice: Der Gegner, den dieser Lord angreift.
 AttackTargetPolicy_UntilDefeated: Bleibt beim Gegner, bis dieser Spieler besiegt ist.
 AttackTargetPolicy_Provocation: Schwellen für Letzter Angreifer. Hier nicht hinzugefügte Werte kommen aus den Schwellen für Provokation.
 AttackTargetCommitment: Wie lange dieser Lord beim gewählten Gegner bleibt. Älteres Feld; eine kombinierte Zielregel ersetzt es.
-AttackTargetCommitment_Default: Wie im Spiel oder wie die Zielregel es vorgibt.
+AttackTargetCommitment_Default: Wie im Spiel, außer die Zielregel legt die Dauer fest. Ist UCP2s „Kein Zielwechsel während der Belagerung“ an, behält das Spiel den Gegner während der Belagerung; davor kann es noch einen anderen wählen.
 AttackTargetCommitment_PerAttack: Behält einen Gegner für den ganzen Angriff.
 AttackTargetCommitment_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
-KeepTarget: Wie lange dieser Lord beim gewählten Gegner bleibt.
-KeepTarget_SwitchDuringAttack: Das Spiel darf während des Angriffs einen anderen Gegner wählen.
+KeepTarget: 'Wie lange dieser Lord beim gewählten Gegner bleibt: wie im Spiel, vom Start des Angriffs bis zu seinem Ende oder über Angriffe hinweg, bis dieser Spieler besiegt ist.'
+KeepTarget_SwitchDuringAttack: Ist UCP2s „Kein Zielwechsel während der Belagerung“ an, behält das Spiel den Gegner während der Belagerung. Vor der Belagerung kann es noch einen anderen wählen.
 KeepTarget_PerAttack: Behält einen Gegner für den ganzen Angriff.
 KeepTarget_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
 TargetChoice_Fallback: Das Ziel, solange niemand diesen Lord angegriffen hat.

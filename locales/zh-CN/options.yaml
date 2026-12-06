@@ -83,7 +83,7 @@ DuringAttack: 进攻期间
 Default: 默认
 PerAttack: 仅本次进攻
 UntilDefeated: 直至击败
-SwitchDuringAttack: 进攻中可更换
+SwitchDuringAttack: 与游戏相同
 Immediate: 立即
 AfterProvocation: 受到挑衅后
 Dynamic: 动态

@@ -83,7 +83,7 @@ DuringAttack: Во время атаки
 Default: По умолчанию
 PerAttack: На одну атаку
 UntilDefeated: До поражения цели
-SwitchDuringAttack: Может смениться во время атаки
+SwitchDuringAttack: Как в игре
 Immediate: Сразу
 AfterProvocation: После провокации
 Dynamic: Динамический

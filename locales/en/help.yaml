@@ -977,11 +977,11 @@ AttackTargetPolicy_Choice: The opponent this lord attacks.
 AttackTargetPolicy_UntilDefeated: Keeps the opponent until that player is defeated.
 AttackTargetPolicy_Provocation: Thresholds for Last aggressor. Values not added here come from Provocation thresholds.
 AttackTargetCommitment: How long this lord stays with the chosen opponent. Older field; a combined targeting rule replaces it.
-AttackTargetCommitment_Default: As the game does, or as the targeting rule says.
+AttackTargetCommitment_Default: 'As the game, unless the targeting rule sets the duration. With UCP2''s "No target switching during a siege" on, the game keeps the opponent during the siege; before the siege it may still pick another.'
 AttackTargetCommitment_PerAttack: Keeps one opponent for the whole attack.
 AttackTargetCommitment_UntilDefeated: Keeps one opponent until that player is defeated.
-KeepTarget: How long this lord stays with the chosen opponent.
-KeepTarget_SwitchDuringAttack: The game may choose another opponent while the attack runs.
+KeepTarget: 'How long this lord stays with the chosen opponent: as the game, from the attack''s launch to its end, or across attacks until that player is defeated.'
+KeepTarget_SwitchDuringAttack: 'With UCP2''s "No target switching during a siege" on, the game keeps the opponent during the siege. Before the siege it may still pick another.'
 KeepTarget_PerAttack: Keeps one opponent for the whole attack.
 KeepTarget_UntilDefeated: Keeps one opponent until that player is defeated.
 TargetChoice_Fallback: The target while nobody has attacked this lord.

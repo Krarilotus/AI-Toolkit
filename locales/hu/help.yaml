@@ -888,11 +888,11 @@ AttackTargetPolicy_Choice: Az ellenfél, akit ez a lord támad.
 AttackTargetPolicy_UntilDefeated: Az ellenfélnél marad, amíg azt a játékost le nem győzik.
 AttackTargetPolicy_Provocation: Küszöbök az Utolsó támadóhoz. Az itt nem hozzáadott értékek a provokációs küszöbökből jönnek.
 AttackTargetCommitment: Meddig marad ez a lord a választott ellenfélnél. Régebbi mező; az összetett célzási szabály helyettesíti.
-AttackTargetCommitment_Default: Ahogy a játék, vagy ahogy a célzási szabály mondja.
+AttackTargetCommitment_Default: Ahogy a játék, hacsak a célzási szabály nem adja meg az időtartamot. Ha az UCP2 „Nincs célpontváltás ostrom közben” beállítása be van kapcsolva, a játék az ostrom alatt megtartja az ellenfelet; előtte még választhat másikat.
 AttackTargetCommitment_PerAttack: Egy ellenfelet tart az egész támadás alatt.
 AttackTargetCommitment_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
-KeepTarget: Meddig marad ez a lord a választott ellenfélnél.
-KeepTarget_SwitchDuringAttack: A játék a támadás közben másik ellenfelet választhat.
+KeepTarget: 'Meddig marad ez a lord a választott ellenfélnél: ahogy a játék, a támadás indításától a végéig, vagy támadásokon át, amíg azt a játékost le nem győzik.'
+KeepTarget_SwitchDuringAttack: Ha az UCP2 „Nincs célpontváltás ostrom közben” beállítása be van kapcsolva, a játék az ostrom alatt megtartja az ellenfelet. Az ostrom előtt még választhat másikat.
 KeepTarget_PerAttack: Egy ellenfelet tart az egész támadás alatt.
 KeepTarget_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
 TargetChoice_Fallback: A célpont, amíg senki sem támadta meg ezt a lordot.

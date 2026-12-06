@@ -696,11 +696,11 @@ AttackTargetPolicy_Choice: 此领主进攻的对手。
 AttackTargetPolicy_UntilDefeated: 盯住对手直到该玩家被击败。
 AttackTargetPolicy_Provocation: 用于最近的进攻者的阈值。此处未添加的值取自挑衅判定阈值。
 AttackTargetCommitment: 此领主在选定对手上停留多久。旧字段；组合目标规则会取代它。
-AttackTargetCommitment_Default: 与游戏相同，或按目标规则。
+AttackTargetCommitment_Default: 与游戏相同，除非目标规则设定了时长。开启 UCP2 的“围城期间不更换目标”时，游戏在围城期间保持该对手；围城之前仍可能选择其他对手。
 AttackTargetCommitment_PerAttack: 整次进攻中保持同一对手。
 AttackTargetCommitment_UntilDefeated: 保持同一对手直到该玩家被击败。
-KeepTarget: 此领主在选定对手上停留多久。
-KeepTarget_SwitchDuringAttack: 进攻期间游戏可以选择其他对手。
+KeepTarget: 此领主在选定对手上停留多久：与游戏相同、从进攻发起到结束，或跨越多次进攻直到该玩家被击败。
+KeepTarget_SwitchDuringAttack: 开启 UCP2 的“围城期间不更换目标”时，游戏在围城期间保持该对手。围城之前仍可能选择其他对手。
 KeepTarget_PerAttack: 整次进攻中保持同一对手。
 KeepTarget_UntilDefeated: 保持同一对手直到该玩家被击败。
 TargetChoice_Fallback: 无人进攻此领主时的目标。
