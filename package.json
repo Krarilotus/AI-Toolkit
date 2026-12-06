@@ -1,7 +1,7 @@
 {
   "name": "ai-toolkit",
   "productName": "AI Toolkit",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Stronghold Crusader AI Character, AIV castle, and UCP AI library editor",
   "author": "Schlossgespenst",
   "private": true,

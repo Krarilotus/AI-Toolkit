@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.1 - 2026-12-06
+
+### Added
+
+- Character editor: AIC Tactics Rally across fords and Rally clear of
+  defences in the Attacks topic, and Improved Siegeengines' siege logic
+  and home engine crews. Files with `AICTactics_CrossFords`,
+  `AICTactics_DefenceDistances`, `ImprovedSiegeEngines_AILogic` or
+  `ImprovedSiegeEngines_DefensiveCrews` open without the unknown-parameters
+  warning.
+
 ## 0.14.0 - 2026-12-05
 
 ### Changed
