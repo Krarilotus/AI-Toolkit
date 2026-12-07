@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.5 - 2026-12-07
+
+### Fixed
+
+- Castle editor, 2.5D view on a game map: at a start place where the game
+  turns the castle, the keep's stockpile and campfire yard and the yards of
+  barracks, mercenary post, guilds and oil smelter turn with the castle, as
+  the game builds it. Before, they kept the unturned layout.
+
 ## 0.14.4 - 2026-12-07
 
 ### Fixed
