@@ -41,6 +41,24 @@ original keep by `(0,0)`, `(0,7)`, `(7,7)` or `(7,0)` for game orientations
 The former rotated-anchor subtraction cancelled this intentional shift.
 Camera rotation is separate and must not change the absolute placement.
 
+Ground plates turn with the AIV as well. The keep is placed with
+`placeBuilding(..., keep, 7, aivs[].orientation)` (classic `0x00441ecc`,
+Extreme `0x0044208c`). Its sprite and entrance stay as they are, but its
+stockpile and campfire yard move to the turned offsets. Training buildings
+and the oil smelter take their yards from per-turn tables, indexed by
+`orientation / 2`:
+- barracks, mercenary post and guilds: classic `0x00b49090`, Extreme
+  `0x00b49220`;
+- oil smelter: classic `0x00b490f0`, Extreme `0x00b49280`;
+- read at classic `0x004ed9af` and Extreme `0x004edd68`.
+
+These tables equal `rotateGrid` of the turn-0 offsets. A saved Extreme game on
+Door08_bonus start 3 (345,183), turn 2, confirms it: keep at (345,190),
+stockpile pieces at (347..350,185..188) and yard at (353,190).
+
+The map's own starting compounds are placed with orientation 15 and never
+turn.
+
 Absolute-coordinate regressions run without a game installation. Read-only
 integration tests additionally compare the rotated construction grids of
 installed AIVs at every available map start; they do not launch the game.
