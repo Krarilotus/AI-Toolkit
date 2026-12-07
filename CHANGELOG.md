@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.4 - 2026-12-07
+
+### Fixed
+
+- Castle editor: an AI without a castle opens with the keep already placed,
+  as New castle does, instead of an empty "Untitled.aiv".
+- Castle editor: Add to AI on a new castle saves it straight into the AI's
+  `aiv` folder as the first free `castleN.aiv`, without a Save As dialog.
+
 ## 0.14.3 - 2026-12-07
 
 ### Fixed
