@@ -710,15 +710,24 @@
     });
   }
 
-  // Ground plates next to keeps and training buildings use local tile offsets.
+  // Ground plates next to keeps and training buildings use local tile offsets
+  // in the AIV grid and turn with the whole AIV (item.aivRotation = start
+  // place turn + camera), like every other AIV cell. The game takes them from
+  // per-turn tables indexed by aivs[].orientation / 2: keep stockpile and yard
+  // via placeBuilding(..., keep, 7, orientation) (1.41 0x00441ecc, Extreme
+  // 0x0044208c); barracks, mercenary post and guilds 0x00b49090 (Extreme
+  // 0x00b49220), oil smelter 0x00b490f0 (0x00b49280), read at 0x004ed9af
+  // (0x004edd68). Those tables equal rotateGrid of the turn-0 offsets.
+  // Without aivRotation only the camera turns them (the map's own compounds,
+  // which the game never turns).
   function collectPlates(items) {
     const out = [];
     for (const item of items) {
       const plates = (item.entry && item.entry.platten) || [];
-      const camera = item.cameraRotation || 0;
-      const origin = rotateGrid(item.gx, item.gy, item.tiles, (8 - camera) % 8);
+      const turn = Number.isInteger(item.aivRotation) ? item.aivRotation : (item.cameraRotation || 0);
+      const origin = rotateGrid(item.gx, item.gy, item.tiles, (8 - turn) % 8);
       for (const plate of plates) {
-        const position = rotateGrid(origin.gx + plate.dx, origin.gy + plate.dy, plate.kacheln, camera);
+        const position = rotateGrid(origin.gx + plate.dx, origin.gy + plate.dy, plate.kacheln, turn);
         out.push({
           gx: position.gx,
           gy: position.gy,
@@ -731,16 +740,20 @@
   }
 
   // Resolve synthetic standby/lord groups against the visible keep, not a
-  // future build step. Keep plates have world offsets; only the camera rotates
-  // those offsets. Return AIV coordinates so all troops share one tile layout.
+  // future build step. The keep sprite itself never turns, so lord and standby
+  // offsets turn with the camera only; the campfire yard turns with the AIV
+  // (see collectPlates). Return AIV coordinates so all troops share one layout.
   function troopAnchors(groups, keep, rotation) {
     const camera = keep?.cameraRotation || 0;
     const origin = keep && rotateGrid(keep.gx,keep.gy,keep.tiles,(8-camera)%8);
     const camp = keep && collectPlates([keep]).find(plate=>plate.sprite.dx===0 && plate.sprite.dy===8);
-    const campOrigin = camp && rotateGrid(camp.gx,camp.gy,camp.tiles,(8-camera)%8);
+    const campTurn = Number.isInteger(keep?.aivRotation) ? keep.aivRotation : camera;
+    const campOrigin = camp && rotateGrid(camp.gx,camp.gy,camp.tiles,(8-campTurn)%8);
     return groups.flatMap(group=>{
       if (!group.destination) return [{...group,...gridFromOffset(group.offset)}];
       if (!origin || (group.destination==='campfire' && !campOrigin)) return [];
+      if (group.destination==='campfire' && Number.isInteger(keep.aivRotation))
+        return [{...group,...rotateGrid(campOrigin.gx+3,campOrigin.gy,1,(8-rotation+keep.aivRotation)%8)}];
       const anchor = group.destination==='campfire'
         ? {gx:campOrigin.gx+3,gy:campOrigin.gy}
         : {gx:origin.gx+3,gy:origin.gy+(group.destination==='lord' ? 3 : 4)};

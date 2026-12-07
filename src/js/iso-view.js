@@ -405,7 +405,7 @@
         ? (Number(item.itemType) ^ 1) : item.itemType;
       const base = state.catalogue?.gegenstaende[gateType] || item.entry;
       const layouts = base?.cameraPartsLayouts?.[viewRotation() / 2];
-      return { ...item, gx: turned.gx, gy: turned.gy, itemType: gateType, cameraRotation: viewRotation(),
+      return { ...item, gx: turned.gx, gy: turned.gy, itemType: gateType, cameraRotation: viewRotation(), aivRotation: rotation,
         entry: layouts ? { ...base, partsLayouts: layouts } : base };
     });
   }
@@ -1225,15 +1225,13 @@
     if (!options.reuseTerrain) state.nativeTerrain = paintMapTiles(ctx, width, height);
     if (!state.nativeTerrain) state.hoehenFeld = null;
 
-    // Die Bodenplatten haengen an der GEDREHTEN Ecke ihres Gebaeudes, und ihr
-    // eigener Versatz wird NICHT mitgedreht.
-    //
-    // GEMESSEN am 07.09.2026 an 201 Startplaetzen aus 60 Karten: bei 194 von
-    // ihnen liegt der Lagerplatz (Bautyp 10) genau 7 Felder rechts und 2
-    // Felder unter der Ecke des Bergfrieds - bei Drehung 0, 2, 4 und 6
-    // gleichermassen. Der Startaufbau auf der Karte dreht sich also nicht mit;
-    // das Spiel setzt ihn immer gleich hin. Genau diese 7/2 stehen auch im
-    // Katalog. Wer die Platten mitdreht, schiebt den Lagerplatz von der Karte.
+    // Ground plates (keep stockpile and campfire yard, training-building
+    // yards) turn with the AIV, as the game turns them when it builds an AIV
+    // at a start place (geo.collectPlates). The map's own starting compounds
+    // never turn (the map editor places them with orientation 15), which is
+    // what the 07.09.2026 measurement of 201 map starts saw. Checked against
+    // a saved game on Door08_bonus start 3 (turn 2): keep (345,190),
+    // stockpile pieces (347..350,185..188), yard (353,190).
     const items = visibleSceneItems();
     state.renderItems = items;
     const plates = geo.collectPlates(items);
