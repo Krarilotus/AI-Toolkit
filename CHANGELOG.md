@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.14.3 - 2026-12-07
+
+### Fixed
+
+- Castle editor: the game map list also shows maps from the game's
+  `mapsExtreme` folder and the folders the map editors save to: the game
+  data path (`configpath.txt`, a folder such as `_data` set by the UCP
+  launcher) and `Documents\Stronghold Crusader`, each with `Maps` and
+  `MapsExtreme`. Each map shows the folder it comes from.
+- Castle editor: maps saved with a texture pack whose plugin folder has no
+  version in its name, such as ConqueringChristmas, show the pack's tiles.
+- Castle editor: maps smaller than 400x400 show only their own area,
+  without the sand plain around it and the cliff strips on its border.
+
 ## 0.14.2 - 2026-12-07
 
 ### Changed
