@@ -39,6 +39,11 @@ fn valid_tile(x: i32, y: i32) -> bool {
     let (a, b) = row_range(y);
     x >= a && x <= b
 }
+/// Section 1050 holds the map size. A map smaller than 400x400 fills the
+/// centred size x size diamond of the layers; the tiles around it are off-map.
+fn on_map(x: i32, y: i32, size: i32) -> bool {
+    valid_tile(x, y) && (2 * x - 399).abs() + (2 * y - 399).abs() <= size
+}
 fn keep_orientation(x: i32, y: i32) -> i32 {
     let dx = (x - 200).abs();
     let dy = (y - 200).abs();
@@ -153,6 +158,14 @@ impl MapFile {
             }));
         }
         Ok(None)
+    }
+    fn size(&self) -> Result<i32> {
+        Ok(self
+            .section(1050)?
+            .filter(|bytes| bytes.len() == 4)
+            .and_then(|bytes| u32le(&bytes, 0).ok())
+            .filter(|size| (1..=EDGE as u32).contains(size))
+            .map_or(EDGE as i32, |size| size as i32))
     }
     fn preview_url(&self) -> Result<String> {
         if self.preview.len() != 40512 {
@@ -298,13 +311,48 @@ impl MapFile {
         )
     }
 }
-fn map_folders(root: &Path) -> Vec<PathBuf> {
-    let mut folders = vec![root.join("maps")];
+fn map_folders(root: &Path) -> Vec<(PathBuf, String)> {
+    let name = |p: &Path| p.file_name().map(|s| s.to_string_lossy().into_owned());
+    let label = |p: &Path| p.parent().and_then(name).unwrap_or_default();
+    let mut folders = vec![(root.join("maps"), label(&root.join("maps")))];
     if let Ok(entries) = fs::read_dir(root.join("ucp/plugins")) {
         for e in entries.flatten() {
             let path = e.path().join("resources/maps");
             if path.is_dir() {
-                folders.push(path)
+                let source = label(&path);
+                folders.push((path, source))
+            }
+        }
+    }
+    let extreme = root.join("mapsExtreme");
+    folders.push((
+        extreme,
+        format!("{}/mapsExtreme", name(root).unwrap_or_default()),
+    ));
+    // The map editors save to the game data path instead: the folder named in
+    // configpath.txt, one the UCP launcher passes (such as <install>\_data) or
+    // Documents, each followed by Stronghold Crusader\Maps or MapsExtreme.
+    let mut data = Vec::new();
+    if let Ok(text) = fs::read_to_string(root.join("configpath.txt")) {
+        let line = text.lines().next().unwrap_or("").trim_end_matches('\\');
+        if line.len() > 2 {
+            data.push(root.join(line));
+        }
+    }
+    if let Ok(entries) = fs::read_dir(root) {
+        data.extend(entries.flatten().map(|e| e.path()));
+    }
+    data.extend(dirs::document_dir());
+    let mut seen: HashSet<_> = folders
+        .iter()
+        .filter_map(|(path, _)| fs::canonicalize(path).ok())
+        .collect();
+    for base in data {
+        for sub in ["Maps", "MapsExtreme"] {
+            let path = base.join("Stronghold Crusader").join(sub);
+            if fs::canonicalize(&path).is_ok_and(|real| seen.insert(real)) {
+                let source = format!("{}/{sub}", name(&base).unwrap_or_default());
+                folders.push((path, source));
             }
         }
     }
@@ -315,12 +363,12 @@ pub fn list_game_maps(root: &Path) -> Result<Value> {
         return Ok(json!({"gameRoot":null,"maps":[]}));
     }
     let mut maps = Vec::new();
-    for dir in map_folders(root) {
+    for (dir, source) in map_folders(root) {
         if let Ok(entries) = fs::read_dir(&dir) {
             for e in entries.flatten() {
                 let p = e.path();
                 if p.extension().is_some_and(|s| s.eq_ignore_ascii_case("map")) && p.is_file() {
-                    maps.push(json!({"name":p.file_stem().unwrap().to_string_lossy(),"path":p,"source":dir.parent().and_then(Path::file_name).map(|s|s.to_string_lossy())}));
+                    maps.push(json!({"name":p.file_stem().unwrap().to_string_lossy(),"path":p,"source":source}));
                 }
             }
         }
@@ -687,6 +735,7 @@ fn build_atlas(
     files: &mut Files,
     atlas_cache: &Path,
     flat: bool,
+    size: i32,
 ) -> Result<Value> {
     let mut slots = HashMap::new();
     let mut values = Vec::new();
@@ -729,7 +778,7 @@ fn build_atlas(
     let mut tile_slots = vec![u16::MAX; EDGE * EDGE];
     for y in 0..400 {
         let (a, b) = row_range(y);
-        for x in a..=b {
+        for x in (a..=b).filter(|x| on_map(*x, y, size)) {
             let value = u16le(gfx, tile_index(x, y) * 2)?;
             if let Some(i) = slots.get(&value) {
                 tile_slots[(y * 400 + x) as usize] = *i as u16;
@@ -740,7 +789,7 @@ fn build_atlas(
     let mut cliff_indices = HashMap::<String, usize>::new();
     if let Some(heights) = height.filter(|h| h.len() == TILES) {
         let at_height = |x, y, fallback| {
-            if valid_tile(x, y) {
+            if on_map(x, y, size) {
                 heights[tile_index(x, y)]
             } else {
                 fallback
@@ -874,7 +923,7 @@ fn extract_map_tiles(
             map.section(1045).ok().flatten().as_deref() == Some(capture.base_heights.as_slice())
         });
     let identity = format!(
-        "rust-map-atlas-11:{}:{}:{}",
+        "rust-map-atlas-12:{}:{}:{}",
         hash(&map.bytes),
         graphics.revision,
         capture.as_ref().map_or("saved", |c| c.revision.as_str())
@@ -921,6 +970,7 @@ fn extract_map_tiles(
         stock.layout = "capture";
     }
     let keeps = map.keeps()?;
+    let size = map.size()?;
     let desert = stock
         .entries
         .iter()
@@ -949,6 +999,7 @@ fn extract_map_tiles(
                 &mut files,
                 &atlas_cache,
                 false,
+                size,
             )?);
         }
         let mut value = cameras[0].clone();
@@ -967,6 +1018,7 @@ fn extract_map_tiles(
             &mut files,
             &atlas_cache,
             false,
+            size,
         )?
     };
     let rules: Value = serde_json::from_slice(&read(
@@ -989,6 +1041,7 @@ fn extract_map_tiles(
             &mut files,
             &atlas_cache,
             true,
+            size,
         )?);
     }
     value["flat"] = flat_cameras[0].clone();

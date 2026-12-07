@@ -28,10 +28,11 @@ dependencies = [
 
 [[package]]
 name = "ai-toolkit"
-version = "0.14.2"
+version = "0.14.3"
 dependencies = [
  "asar",
  "base64 0.22.1",
+ "dirs",
  "dunce",
  "explode",
  "flate2",
