@@ -311,13 +311,48 @@ impl MapFile {
         )
     }
 }
-fn map_folders(root: &Path) -> Vec<PathBuf> {
-    let mut folders = vec![root.join("maps")];
+fn map_folders(root: &Path) -> Vec<(PathBuf, String)> {
+    let name = |p: &Path| p.file_name().map(|s| s.to_string_lossy().into_owned());
+    let label = |p: &Path| p.parent().and_then(name).unwrap_or_default();
+    let mut folders = vec![(root.join("maps"), label(&root.join("maps")))];
     if let Ok(entries) = fs::read_dir(root.join("ucp/plugins")) {
         for e in entries.flatten() {
             let path = e.path().join("resources/maps");
             if path.is_dir() {
-                folders.push(path)
+                let source = label(&path);
+                folders.push((path, source))
+            }
+        }
+    }
+    let extreme = root.join("mapsExtreme");
+    folders.push((
+        extreme,
+        format!("{}/mapsExtreme", name(root).unwrap_or_default()),
+    ));
+    // The map editors save to the game data path instead: the folder named in
+    // configpath.txt, one the UCP launcher passes (such as <install>\_data) or
+    // Documents, each followed by Stronghold Crusader\Maps or MapsExtreme.
+    let mut data = Vec::new();
+    if let Ok(text) = fs::read_to_string(root.join("configpath.txt")) {
+        let line = text.lines().next().unwrap_or("").trim_end_matches('\\');
+        if line.len() > 2 {
+            data.push(root.join(line));
+        }
+    }
+    if let Ok(entries) = fs::read_dir(root) {
+        data.extend(entries.flatten().map(|e| e.path()));
+    }
+    data.extend(dirs::document_dir());
+    let mut seen: HashSet<_> = folders
+        .iter()
+        .filter_map(|(path, _)| fs::canonicalize(path).ok())
+        .collect();
+    for base in data {
+        for sub in ["Maps", "MapsExtreme"] {
+            let path = base.join("Stronghold Crusader").join(sub);
+            if fs::canonicalize(&path).is_ok_and(|real| seen.insert(real)) {
+                let source = format!("{}/{sub}", name(&base).unwrap_or_default());
+                folders.push((path, source));
             }
         }
     }
@@ -328,12 +363,12 @@ pub fn list_game_maps(root: &Path) -> Result<Value> {
         return Ok(json!({"gameRoot":null,"maps":[]}));
     }
     let mut maps = Vec::new();
-    for dir in map_folders(root) {
+    for (dir, source) in map_folders(root) {
         if let Ok(entries) = fs::read_dir(&dir) {
             for e in entries.flatten() {
                 let p = e.path();
                 if p.extension().is_some_and(|s| s.eq_ignore_ascii_case("map")) && p.is_file() {
-                    maps.push(json!({"name":p.file_stem().unwrap().to_string_lossy(),"path":p,"source":dir.parent().and_then(Path::file_name).map(|s|s.to_string_lossy())}));
+                    maps.push(json!({"name":p.file_stem().unwrap().to_string_lossy(),"path":p,"source":source}));
                 }
             }
         }

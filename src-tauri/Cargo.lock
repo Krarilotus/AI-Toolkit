@@ -32,6 +32,7 @@ version = "0.14.2"
 dependencies = [
  "asar",
  "base64 0.22.1",
+ "dirs",
  "dunce",
  "explode",
  "flate2",
