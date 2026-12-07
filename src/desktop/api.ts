@@ -166,13 +166,17 @@ if ('__TAURI_INTERNALS__' in window) {
         .pop()
         ?.replace(/\.aivjson$/i, '.aiv');
       if (!fileName) {
-        const path = await rpc('pick-path', {
-          save: true,
-          defaultPath: String(request.aiRoot) + '/aiv/New Castle.aiv',
-          filters: [{ name: tr('native:castle_files'), extensions: ['aiv'] }],
-        });
-        if (!path) return null;
-        fileName = path.split(/[\\/]/).pop();
+        // A new castle goes straight into the AI's aiv folder under the first
+        // free castleN.aiv name; no file dialog.
+        for (let n = 1; !fileName; n += 1) {
+          const candidate = `castle${n}.aiv`;
+          const free = await rpc('castle-destination', {
+            gameRoot: request.gameRoot,
+            aiRoot: request.aiRoot,
+            fileName: candidate,
+          });
+          if (!free.exists) fileName = candidate;
+        }
       }
       if (!fileName) return null;
       if (!/\.aiv$/i.test(fileName)) fileName += '.aiv';

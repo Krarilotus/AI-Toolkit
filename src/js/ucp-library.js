@@ -601,11 +601,8 @@
           sourceBytes: project.castle.sourceBytes
         });
       } else {
-        window.castleEditor.loadDocument(
-          { pauseDelayAmount: 100, frames: [], miscItems: [] },
-          null,
-          { projectManaged: true }
-        );
+        // An AI without a castle starts like a new castle: keep preplaced.
+        window.castleEditor.loadDocument(window.castleEditor.newDocument(), null, { projectManaged: true });
       }
       if (!project.vanilla) window.aiContentEditor?.loadProject(project, ai, state.gameRoot);
       state.loadedProject = {

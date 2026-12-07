@@ -4638,6 +4638,7 @@
     saveFile,
     saveAs,
     newFile,
+    newDocument: newCastleDocument,
     loadDocument,
     loadFromContent,
     undo,
