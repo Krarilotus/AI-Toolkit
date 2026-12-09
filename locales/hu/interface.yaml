@@ -26,6 +26,7 @@ open_character: Karakter megnyitása
 save_character: Karakter mentése
 save_as: Mentés másként
 compare_view: Összehasonlító nézet
+one_column: Egy oszlop
 show_up_to_three_characters_side_by_side: Legfeljebb három karakter egymás mellett
 add_character: Karakter hozzáadása
 choose_a_character: Karakter kiválasztása

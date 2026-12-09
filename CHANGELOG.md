@@ -10,6 +10,10 @@
 - Character editor: "Building share after breach" sits under "Building share" in
   the siege fields, the share it keeps after a breach.
 
+- Character editor: a One column switch above the fields shows them as one
+  list, the way AIC files hold them, at every window width. The editor
+  remembers the choice.
+
 ### Fixed
 
 - UCP theme: the scrollbar's hook reaches the top and the bottom of the bar,

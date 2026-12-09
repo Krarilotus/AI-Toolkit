@@ -674,6 +674,8 @@ button:disabled { cursor: default; }
   #characterWorkspace .characterForm .characterFieldGrid > .field:hover { background: color-mix(in srgb, var(--accent) 4.5%, transparent); }
   #characterWorkspace .characterFieldGrid > .field > span { white-space: normal; overflow-wrap: anywhere; }
 }
+/* One column: the fields as one list, in the order of the AIC file. */
+#characterWorkspace .characterOneColumn .characterFieldGrid:not(.characterUnitTiles) { grid-template-columns: minmax(0, 1fr); background: none; }
 #characterWorkspace details {
   width: min(100%, 1040px);
   margin: 0 auto 10px;

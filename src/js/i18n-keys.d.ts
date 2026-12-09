@@ -1297,6 +1297,7 @@ export type TranslationKey =
   | "interface:save_character"
   | "interface:save_as"
   | "interface:compare_view"
+  | "interface:one_column"
   | "interface:show_up_to_three_characters_side_by_side"
   | "interface:add_character"
   | "interface:choose_a_character"

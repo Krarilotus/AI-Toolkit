@@ -2572,6 +2572,16 @@ document.getElementById('characterCollapseAllBtn').addEventListener('click', col
 document.getElementById('btnStandard').addEventListener('click', standardTemplate);
 document.getElementById('btnOrdered').addEventListener('click', orderedTemplate);
 
+// The fields as one list at every width, as the user last chose.
+const oneColumn = document.getElementById("characterOneColumn");
+const showOneColumn = () => document.getElementById("form").classList.toggle("characterOneColumn", oneColumn.checked);
+try { oneColumn.checked = window.localStorage.getItem("character-one-column") === "on"; } catch {}
+showOneColumn();
+oneColumn.addEventListener("change", () => {
+  showOneColumn();
+  try { window.localStorage.setItem("character-one-column", oneColumn.checked ? "on" : "off"); } catch {}
+});
+
 // The plugin switches belong to the active character.
 function setPluginSwitch(event) {
   commitTypedInput();

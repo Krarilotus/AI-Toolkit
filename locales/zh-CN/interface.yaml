@@ -26,6 +26,7 @@ open_character: 打开角色
 save_character: 保存角色
 save_as: 另存为
 compare_view: 对比视图
+one_column: 单列
 show_up_to_three_characters_side_by_side: 并排显示最多三个角色
 add_character: 添加角色
 choose_a_character: 选择角色
