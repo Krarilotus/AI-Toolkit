@@ -895,7 +895,9 @@ AICTactics_SiegeScreenExtraGroups: Divise la défense de siège en autant de gro
 AICTactics_SiegeTowerCrew: Si la défense de siège monte dans les tours de siège de cette IA vers les murs. Nécessite des tours escaladables dans Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: La défense de siège embarque dans les tours de siège en route vers les murs.
 AICTactics_SiegeTowerCrew_false: Embarquement standard du jeu.
-AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
+AICTactics_BuildingParts: |-
+  Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % de bâtiments.
 ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige les ingénieurs, tentes, catapultes, trébuchets, mantelets et tours de siège de cette IA.
 ImprovedSiegeEngines_AILogic_true: Les options du module décident.
 ImprovedSiegeEngines_AILogic_false: Cette IA suit la logique de siège du jeu.

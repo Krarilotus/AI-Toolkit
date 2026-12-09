@@ -942,7 +942,9 @@ AICTactics_SiegeScreenExtraGroups: Teilt den Belagerungsschutz während des Eins
 AICTactics_SiegeTowerCrew: Ob Belagerungsschutz auf den Belagerungstürmen dieser KI zur Mauer mitfährt. Braucht begehbare Türme in Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: Belagerungsschutz steigt auf Belagerungstürme, die zur Mauer fahren.
 AICTactics_SiegeTowerCrew_false: Übliches Betreten von Belagerungstürmen.
-AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
+AICTactics_BuildingParts: |-
+  Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % Gebäude.
 ImprovedSiegeEngines_AILogic: Ob Improved Siegeengines die Ingenieure, Zelte, Katapulte, Tribocke, Schilde und Belagerungstürme dieser KI lenkt.
 ImprovedSiegeEngines_AILogic_true: Die Optionen des Moduls entscheiden.
 ImprovedSiegeEngines_AILogic_false: Diese KI nutzt die Belagerungslogik des Spiels.

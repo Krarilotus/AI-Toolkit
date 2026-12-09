@@ -56,6 +56,7 @@ problem_needs: Requiere {{value}} en «{{field}}».
 problem_needs_other: Requiere una regla distinta de {{value}} en «{{field}}», o aquí el valor original.
 problem_total: Con Roles ponderados, las cuatro cuotas de esta fuerza deben sumar 100, no {{total}}.
 scale_shares_to_100: Ajustar a 100
+building_parts_shares: Edificios {{buildings}} % · murallas {{walls}} % · torres y cuerpos de guardia {{towers}} %
 problem_implicit_weighted: Una cuota de salida mayor que 0 pasa a este señor a Roles ponderados.
 problem_conflict: Choca con «{{field}}»; pon uno de los dos en el valor original.
 problem_provocation_unused: Sin Tras una provocación, Último agresor o una fila de Castillo amenazado no tiene efecto; solo se admiten los valores originales.

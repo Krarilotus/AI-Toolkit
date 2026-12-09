@@ -756,7 +756,9 @@ AICTactics_SiegeScreenExtraGroups: 攻城器械作业时，将攻城护卫额外
 AICTactics_SiegeTowerCrew: 是否让攻城护卫队登上此 AI 驶向城墙的攻城塔。需在 Improved Siegeengines 中启用可登攻城塔。
 AICTactics_SiegeTowerCrew_true: 攻城护卫队登上驶向城墙的攻城塔。
 AICTactics_SiegeTowerCrew_false: 按游戏标准规则登塔。
-AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
+AICTactics_BuildingParts: |-
+  攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
+  建筑占比：0 = 0%，1 = 14%，2 = 25%，3 = 33%，6 = 50%，10 = 63%，18 = 75%，24 = 80%。
 ImprovedSiegeEngines_AILogic: Improved Siegeengines 是否指挥此 AI 的工程师、帐篷、投石车、配重投石机、盾牌和攻城塔。
 ImprovedSiegeEngines_AILogic_true: 由模块选项决定。
 ImprovedSiegeEngines_AILogic_false: 此 AI 使用游戏自带的攻城逻辑。

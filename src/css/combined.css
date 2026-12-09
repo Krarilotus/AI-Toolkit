@@ -2157,6 +2157,8 @@ html.dockResizing * { user-select: none !important; }
 #characterWorkspace .characterSubvalues > .characterSubvalueButton { margin: 4px 0; }
 #characterWorkspace .characterSubvalues > select.characterSubvalueAdd { justify-self: start; width: auto; max-width: 260px; margin: 4px 0; }
 .characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
+#characterWorkspace .field > .characterSubvalueHint { grid-column: 1 / -1; margin-top: 0; }
+#characterWorkspace .field > .characterSubvalueHint:empty { display: none; }
 #characterWorkspace .characterFieldProblem { grid-column: 1 / -1; margin: 0 0 4px; color: var(--danger); font-size: 1.2rem; white-space: normal; }
 #characterWorkspace .characterFieldProblem.characterFieldNote { color: var(--text-muted); }
 /* Compare view: a label column, then one column per character. Each

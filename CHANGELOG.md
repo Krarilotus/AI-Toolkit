@@ -9,13 +9,15 @@
 - The theme menu is under View instead of Edit.
 - Character editor: "Building share after breach" sits under "Building share" in
   the siege fields, the share it keeps after a breach.
-
 - Character editor: a One column switch above the fields shows them as one
   list, the way AIC files hold them, at every window width. The editor
   remembers the choice.
 - Character editor: when the four Weighted roles shares of a strength don't
   total 100, "Scale to 100" under the warning scales them to 100 in whole
   numbers, keeping their proportions (100/94/0/0 becomes 52/48/0/0).
+- Character editor: "Building share" shows below its field what the number
+  means, for example "Buildings 25 % · walls 50 % · towers and gatehouses
+  25 %" at 2, and its help lists the building share of common values.
 
 ### Fixed
 

@@ -972,7 +972,9 @@ AICTactics_SiegeScreenExtraGroups: Делит прикрытие осадных 
 AICTactics_SiegeTowerCrew: Сажать ли прикрытие осадных орудий в осадные башни этого ИИ к стенам. Нужна посадка на башни в Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: Прикрытие осадных орудий садится в осадные башни, идущие к стенам.
 AICTactics_SiegeTowerCrew_false: Обычная посадка на башни.
-AICTactics_BuildingParts: При штурме стен из каждых 6 + N целей 4 — стены, 2 — башни или барбаканы и N — здания. После прорыва все группы атаки, кроме резерва, идут на лорда.
+AICTactics_BuildingParts: |-
+  При штурме стен из каждых 6 + N целей 4 — стены, 2 — башни или барбаканы и N — здания. После прорыва все группы атаки, кроме резерва, идут на лорда.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % зданий.
 ImprovedSiegeEngines_AILogic: Управляет ли Improved Siegeengines инженерами, шатрами, катапультами, требушетами, щитами и осадными башнями этого ИИ.
 ImprovedSiegeEngines_AILogic_true: Решают настройки модуля.
 ImprovedSiegeEngines_AILogic_false: Этот ИИ использует осадную логику игры.

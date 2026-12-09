@@ -1262,6 +1262,8 @@ function validRaidFocus(value) {
 // change how their stock field is read and stay beside it.
 // `folded` fields are shown through the Target row while targetState reads
 // them.
+// `readout(number)` is a line below a number field that says what the number
+// in its range means.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
@@ -1323,7 +1325,12 @@ const optionalCharacterFields = {
   SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, absent: 3 },
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
   AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...launcherSetting },
-  AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting },
+  // Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings.
+  AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting,
+    readout: n => {
+      const [buildings, walls, towers] = sharesOf100([n, 4, 2]);
+      return trCharacter("character:building_parts_shares", { buildings, walls, towers });
+    } },
   // It keeps the building share after a breach, so it sits under it.
   AICTactics_LordHuntBreachBuildings: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], absent: false },
   ImprovedSiegeEngines_AILogic: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: true },
@@ -1569,19 +1576,24 @@ function refreshAicProblems() {
   });
 }
 
-// The four role shares at `strength`, scaled to total 100 in whole numbers:
-// each rounded down, then the missing units one each to the largest
-// remainders, ties in role order. An absent share that stays 0 stays absent.
+// `parts` scaled to total 100 in whole numbers: each rounded down, then the
+// missing units one each to the largest remainders, ties in list order.
+function sharesOf100(parts) {
+  const total = parts.reduce((sum, part) => sum + part, 0);
+  const scaled = parts.map(part => part * 100 / total);
+  const shares = scaled.map(Math.floor);
+  const order = parts.map((_, index) => index).sort((a, b) => (scaled[b] - shares[b]) - (scaled[a] - shares[a]) || a - b);
+  const missing = 100 - shares.reduce((sum, share) => sum + share, 0);
+  for (let i = 0; i < missing; i++) shares[order[i]]++;
+  return shares;
+}
+
+// The four role shares at `strength`, scaled to total 100. An absent share
+// that stays 0 stays absent.
 function scaleSharesTo100(aic, strength) {
   commitTypedInput();
   const keys = ["Def", "Raid", "Attack", "Sortie"].map(role => `RecruitProb${role}${strength}`);
-  const exact = keys.map(key => aic[key] ?? 0);
-  const total = exact.reduce((sum, share) => sum + share, 0);
-  const scaled = exact.map(share => share * 100 / total);
-  const shares = scaled.map(Math.floor);
-  const order = keys.map((_, index) => index).sort((a, b) => (scaled[b] - shares[b]) - (scaled[a] - shares[a]) || a - b);
-  const missing = 100 - shares.reduce((sum, share) => sum + share, 0);
-  for (let i = 0; i < missing; i++) shares[order[i]]++;
+  const shares = sharesOf100(keys.map(key => aic[key] ?? 0));
   keys.forEach((key, index) => { if (aic[key] != null || shares[index] !== 0) aic[key] = shares[index]; });
   renderInPlace();
   updateHeaderInfo();
@@ -1988,6 +2000,17 @@ function createOptionalCharacterInput(key, value, parent) {
         list.appendChild(option);
         input.setAttribute("list", list.id);
         input.subvalues = list;
+      }
+      if (field.readout) {
+        const line = document.createElement("p");
+        line.className = "characterSubvalueHint";
+        const read = () => {
+          const number = Number(input.value.trim());
+          return input.value.trim() !== "" && integerInRange(number, field.min, field.max) ? field.readout(number) : "";
+        };
+        globalThis.toolkitI18n.bindText(line, read);
+        input.addEventListener("input", () => { line.textContent = read(); });
+        input.subvalues = line;
       }
       input.onchange = () => {
         const text = input.value.trim();

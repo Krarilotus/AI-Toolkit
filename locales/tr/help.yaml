@@ -816,7 +816,9 @@ AICTactics_SiegeScreenExtraGroups: Araçlar çalışırken ayrı araçları koru
 AICTactics_SiegeTowerCrew: Kuşatma savunması askerlerinin sura giden kuşatma kulelerine binip binmeyeceği. Improved Siegeengines içinde tırmanılabilir kule gerekir.
 AICTactics_SiegeTowerCrew_true: Kuşatma savunması askerleri sura ilerleyen kuşatma kulelerine biner.
 AICTactics_SiegeTowerCrew_false: Standart kuleye binme.
-AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
+AICTactics_BuildingParts: |-
+  Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
+  0 = %0, 1 = %14, 2 = %25, 3 = %33, 6 = %50, 10 = %63, 18 = %75, 24 = %80 bina.
 ImprovedSiegeEngines_AILogic: Improved Siegeengines bu yapay zekânın mühendislerini, çadırlarını, mancınıklarını, trebuşelerini, kalkanlarını ve kuşatma kulelerini yönetir mi.
 ImprovedSiegeEngines_AILogic_true: Modülün seçenekleri karar verir.
 ImprovedSiegeEngines_AILogic_false: Bu yapay zekâ oyunun kendi kuşatma mantığını kullanır.

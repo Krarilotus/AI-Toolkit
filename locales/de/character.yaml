@@ -56,6 +56,7 @@ problem_needs: Braucht {{value}} in „{{field}}“.
 problem_needs_other: Braucht eine andere Regel als {{value}} in „{{field}}“ oder hier den Vanilla-Wert.
 problem_total: Mit Gewichteten Rollen müssen die vier Anteile bei dieser Stärke 100 ergeben, nicht {{total}}.
 scale_shares_to_100: Auf 100 umrechnen
+building_parts_shares: Gebäude {{buildings}} % · Mauern {{walls}} % · Türme und Torhäuser {{towers}} %
 problem_implicit_weighted: Ein Ausfallanteil über 0 schaltet diesen Lord auf Gewichtete Rollen.
 problem_conflict: Widerspricht „{{field}}“; eines davon auf Vanilla setzen.
 problem_provocation_unused: Wirkt nur mit Nach Provokation, Letzter Angreifer oder einer Zeile mit Heimat bedroht; sonst sind nur die Vanilla-Werte erlaubt.

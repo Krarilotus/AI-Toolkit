@@ -56,6 +56,7 @@ problem_needs: Nécessite {{value}} dans « {{field}} ».
 problem_needs_other: Nécessite une autre règle que {{value}} dans « {{field}} », ou ici la valeur vanilla.
 problem_total: Avec Rôles pondérés, les quatre parts à cette force doivent faire 100, pas {{total}}.
 scale_shares_to_100: Ramener à 100
+building_parts_shares: Bâtiments {{buildings}} % · murs {{walls}} % · tours et corps de garde {{towers}} %
 problem_implicit_weighted: Une part de sortie supérieure à 0 fait passer ce seigneur en Rôles pondérés.
 problem_conflict: Contredit « {{field}} » ; remettez l’un des deux sur vanilla.
 problem_provocation_unused: Sans effet sans Après provocation, Dernier agresseur ou une ligne Château menacé ; seules les valeurs vanilla sont admises.

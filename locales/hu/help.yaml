@@ -948,7 +948,9 @@ AICTactics_SiegeScreenExtraGroups: Ennyivel több csoportra osztja az ostromvéd
 AICTactics_SiegeTowerCrew: Felszálljon-e az ostromvédelem az MI ostromtornyaira a falak felé. Megmászható tornyok kellenek az Improved Siegeengines modulban.
 AICTactics_SiegeTowerCrew_true: Az ostromvédelem felszáll a fal felé tartó ostromtornyokra.
 AICTactics_SiegeTowerCrew_false: A játék szokásos toronybeszállása.
-AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
+AICTactics_BuildingParts: |-
+  Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % épület.
 ImprovedSiegeEngines_AILogic: Az Improved Siegeengines irányítja-e ennek az MI-nek a mérnökeit, sátrait, katapultjait, trebuchetjeit, pajzsait és ostromtornyait.
 ImprovedSiegeEngines_AILogic_true: A modul beállításai döntenek.
 ImprovedSiegeEngines_AILogic_false: Ez az MI a játék saját ostromlogikáját használja.

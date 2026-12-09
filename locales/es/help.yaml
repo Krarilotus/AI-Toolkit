@@ -867,7 +867,9 @@ AICTactics_SiegeScreenExtraGroups: Divide la defensa del asedio en tantos grupos
 AICTactics_SiegeTowerCrew: Si la defensa del asedio sube a las torres de asedio de esta IA hacia la muralla. Requiere torres escalables en Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: La defensa del asedio embarca en las torres que avanzan hacia la muralla.
 AICTactics_SiegeTowerCrew_false: Embarque estándar del juego.
-AICTactics_BuildingParts: En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Tras la brecha, todos los grupos de ataque salvo la reserva van a por el señor.
+AICTactics_BuildingParts: |-
+  En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Tras la brecha, todos los grupos de ataque salvo la reserva van a por el señor.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % de edificios.
 ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige a los ingenieros, tiendas, catapultas, trabuquetes, escudos y torres de asedio de esta IA.
 ImprovedSiegeEngines_AILogic_true: Deciden las opciones del módulo.
 ImprovedSiegeEngines_AILogic_false: Esta IA usa la lógica de asedio del juego.
