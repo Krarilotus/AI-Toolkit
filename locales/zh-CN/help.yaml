@@ -169,7 +169,20 @@ MaxResourceOther: |-
   铁、沥青、啤酒花和面粉各自的库存上限，另加 ResourceVariance。
 
   分别适用于每种物资，不是合计值。
-MaxEquipment: 武器与铠甲各自的库存上限，另加 ResourceVariance。分别适用于每种类型，不是合计值。
+
+  AIC Tactics 字段可为啤酒花、铁或沥青单独设定上限。
+MaxEquipment: 武器与铠甲各自的库存上限，另加 ResourceVariance。分别适用于每种类型，不是合计值。 AIC Tactics 字段可为单种武器或铠甲单独设定上限。
+AICTactics_MaxHops: 此 AI 的啤酒花库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxIron: 此 AI 的铁库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxPitch: 此 AI 的沥青库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxBows: 此 AI 的弓库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxCrossbows: 此 AI 的弩库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxSpears: 此 AI 的长矛库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxPikes: 此 AI 的长戟库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxMaces: 此 AI 的链锤库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxSwords: 此 AI 的剑库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxLeatherArmor: 此 AI 的皮甲库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxMetalArmor: 此 AI 的铁甲库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
 MaxBeer: 啤酒库存上限，另加 ResourceVariance。
 MaxResourceVariance: 允许超出各项 Max[Resource] 上限的浮动量。
 RecruitGoldThreshold: AI 开始招募单位前所需的最低黄金数量。

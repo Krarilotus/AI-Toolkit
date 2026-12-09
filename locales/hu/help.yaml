@@ -194,9 +194,20 @@ MaxResourceOther: |-
   Vas, szurok, komló és liszt legnagyobb készlete (plusz ResourceVariance).
 
   A határ típusonként érvényes, nem az összegükre.
-MaxEquipment: >-
-  Fegyverek és páncélok legnagyobb készlete (plusz ResourceVariance). A határ típusonként érvényes, nem az
-  összegükre.
+
+  Egy AIC Tactics-mező felülírhatja komlóra, vasra vagy szurokra.
+MaxEquipment: Fegyverek és páncélok legnagyobb készlete (plusz ResourceVariance). A határ típusonként érvényes, nem az összegükre. Egy AIC Tactics-mező felülírhatja egyetlen fegyverre vagy páncélra.
+AICTactics_MaxHops: Komló legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxIron: Vas legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxPitch: Szurok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxBows: Íjak legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxCrossbows: Számszeríjak legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxSpears: Lándzsák legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxPikes: Pikák legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxMaces: Buzogányok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxSwords: Kardok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxLeatherArmor: Bőrpáncélok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxMetalArmor: Vaspáncélok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
 MaxBeer: Sör legnagyobb készlete (plusz ResourceVariance).
 MaxResourceVariance: A Max[Resource] értékektől megengedett eltérés.
 RecruitGoldThreshold: Az MI-nek legalább ennyi aranyra van szüksége a toborzás megkezdéséhez.

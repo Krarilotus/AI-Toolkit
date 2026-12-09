@@ -144,12 +144,19 @@ MinimumGoodsRequiredAfterTrade: >-
 DoubleRationsFoodThreshold: La IA ofrece raciones dobles cuando la suma de manzanas, queso, carne y pan supera este umbral.
 MaxWood: Cantidad máxima de madera, más MaxResourceVariance.
 MaxStone: Cantidad máxima de piedra, más MaxResourceVariance.
-MaxResourceOther: >-
-  Cantidad máxima de hierro, brea, lúpulo y harina, más MaxResourceVariance. Se aplica a cada recurso por
-  separado, no a su suma.
-MaxEquipment: >-
-  Cantidad máxima de cada arma o armadura, más MaxResourceVariance. Se aplica a cada tipo por separado, no a
-  su suma.
+MaxResourceOther: Cantidad máxima de hierro, brea, lúpulo y harina, más MaxResourceVariance. Se aplica a cada recurso por separado, no a su suma. Un campo de AIC Tactics puede sustituirla para el lúpulo, el hierro o la brea.
+MaxEquipment: Cantidad máxima de cada arma o armadura, más MaxResourceVariance. Se aplica a cada tipo por separado, no a su suma. Un campo de AIC Tactics puede sustituirla para un solo tipo de arma o armadura.
+AICTactics_MaxHops: 'Cantidad máxima de lúpulo que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxIron: 'Cantidad máxima de hierro que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxPitch: 'Cantidad máxima de brea que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxBows: 'Cantidad máxima de arcos que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxCrossbows: 'Cantidad máxima de ballestas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxSpears: 'Cantidad máxima de lanzas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxPikes: 'Cantidad máxima de picas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxMaces: 'Cantidad máxima de mazas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxSwords: 'Cantidad máxima de espadas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxLeatherArmor: 'Cantidad máxima de armaduras de cuero que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxMetalArmor: 'Cantidad máxima de armaduras de hierro que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
 MaxBeer: Cantidad máxima de cerveza, más MaxResourceVariance.
 MaxResourceVariance: Desviación permitida sobre cualquiera de los límites máximos de recursos.
 RecruitGoldThreshold: Cantidad mínima de oro necesaria antes de reclutar unidades.

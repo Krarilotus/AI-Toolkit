@@ -65,6 +65,17 @@ MaxWood: Максимум дерева
 MaxStone: Максимум камня
 MaxResourceOther: Максимум прочих ресурсов
 MaxEquipment: Максимум снаряжения
+AICTactics_MaxHops: Максимум хмеля
+AICTactics_MaxIron: Максимум железа
+AICTactics_MaxPitch: Максимум смолы
+AICTactics_MaxBows: Максимум луков
+AICTactics_MaxCrossbows: Максимум арбалетов
+AICTactics_MaxSpears: Максимум копий
+AICTactics_MaxPikes: Максимум пик
+AICTactics_MaxMaces: Максимум булав
+AICTactics_MaxSwords: Максимум мечей
+AICTactics_MaxLeatherArmor: Максимум кожаных доспехов
+AICTactics_MaxMetalArmor: Максимум лат
 MaxBeer: Максимум эля
 MaxResourceVariance: Разброс максимума ресурсов
 RecruitGoldThreshold: Порог золота для найма

@@ -18,6 +18,9 @@
 - Character editor: "Building share" shows below its field what the number
   means, for example "Buildings 25 % · walls 50 % · towers and gatehouses
   25 %" at 2, and its help lists the building share of common values.
+- Character editor: AIC Tactics' own storage maximums for hops, iron, pitch
+  and each weapon and armour sit under "Max Resource Other" and "Max
+  Equipment"; an empty one uses that field. Storage planning follows them.
 
 ### Fixed
 

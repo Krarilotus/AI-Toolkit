@@ -175,9 +175,24 @@ MaxStone: حداکثر ذخیرهٔ سنگ؛ ResourceVariance نیز به این
 MaxResourceOther: |-
   حداکثر ذخیرهٔ آهن، قیر، رازک و آرد؛ ResourceVariance نیز به سقف اضافه می‌شود.
   این مقدار برای هر نوع جداگانه است، نه مجموع آن‌ها.
+
+  یک فیلد AIC Tactics می‌تواند برای رازک، آهن یا قیر سقف جداگانه تعیین کند.
 MaxEquipment: |-
   حداکثر ذخیرهٔ سلاح و زره؛ ResourceVariance نیز به سقف اضافه می‌شود.
   این مقدار برای هر نوع جداگانه است، نه مجموع آن‌ها.
+
+  یک فیلد AIC Tactics می‌تواند برای یک سلاح یا زره خاص سقف جداگانه تعیین کند.
+AICTactics_MaxHops: بیشترین ذخیرهٔ رازک این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxIron: بیشترین ذخیرهٔ آهن این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxPitch: بیشترین ذخیرهٔ قیر این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxBows: بیشترین ذخیرهٔ کمان این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxCrossbows: بیشترین ذخیرهٔ کمان زنبورکی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxSpears: بیشترین ذخیرهٔ نیزه این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxPikes: بیشترین ذخیرهٔ نیزهٔ بلند این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxMaces: بیشترین ذخیرهٔ گرز این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxSwords: بیشترین ذخیرهٔ شمشیر این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxLeatherArmor: بیشترین ذخیرهٔ زره چرمی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxMetalArmor: بیشترین ذخیرهٔ زره آهنی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
 MaxBeer: حداکثر ذخیرهٔ آبجو؛ ResourceVariance نیز به این سقف افزوده می‌شود.
 MaxResourceVariance: مقدار انحراف مجاز از هر یک از سقف‌های Max[Resource].
 RecruitGoldThreshold: حداقل طلایی که هوش مصنوعی باید داشته باشد تا سربازگیری را آغاز کند.

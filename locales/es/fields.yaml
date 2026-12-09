@@ -65,6 +65,17 @@ MaxWood: Máximo de madera
 MaxStone: Máximo de piedra
 MaxResourceOther: Máximo de otros recursos
 MaxEquipment: Máximo de equipo
+AICTactics_MaxHops: Máximo de lúpulo
+AICTactics_MaxIron: Máximo de hierro
+AICTactics_MaxPitch: Máximo de brea
+AICTactics_MaxBows: Máximo de arcos
+AICTactics_MaxCrossbows: Máximo de ballestas
+AICTactics_MaxSpears: Máximo de lanzas
+AICTactics_MaxPikes: Máximo de picas
+AICTactics_MaxMaces: Máximo de mazas
+AICTactics_MaxSwords: Máximo de espadas
+AICTactics_MaxLeatherArmor: Máximo de armaduras de cuero
+AICTactics_MaxMetalArmor: Máximo de armaduras de hierro
 MaxBeer: Máximo de cerveza
 MaxResourceVariance: Variación máxima de recursos
 RecruitGoldThreshold: Umbral de oro para reclutar

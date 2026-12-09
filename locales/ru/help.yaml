@@ -197,9 +197,20 @@ MaxResourceOther: |-
   Максимальные запасы железа, смолы, хмеля и муки (плюс ResourceVariance).
 
   Лимит действует на каждый вид отдельно, а не на сумму.
-MaxEquipment: >-
-  Максимальные запасы оружия и доспехов (плюс ResourceVariance). Лимит действует на каждый вид отдельно, а не
-  на сумму.
+
+  Поле AIC Tactics может задать свой лимит для хмеля, железа или смолы.
+MaxEquipment: Максимальные запасы оружия и доспехов (плюс ResourceVariance). Лимит действует на каждый вид отдельно, а не на сумму. Поле AIC Tactics может задать свой лимит для отдельного вида оружия или доспехов.
+AICTactics_MaxHops: Максимальный запас хмеля у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxResourceOther.
+AICTactics_MaxIron: Максимальный запас железа у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxResourceOther.
+AICTactics_MaxPitch: Максимальный запас смолы у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxResourceOther.
+AICTactics_MaxBows: Максимальный запас луков у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxCrossbows: Максимальный запас арбалетов у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxSpears: Максимальный запас копий у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxPikes: Максимальный запас пик у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxMaces: Максимальный запас булав у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxSwords: Максимальный запас мечей у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxLeatherArmor: Максимальный запас кожаных доспехов у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
+AICTactics_MaxMetalArmor: Максимальный запас лат у этого ИИ. Всё, что выше этого значения плюс MaxResourceVariance, ИИ продаёт. Пусто — действует MaxEquipment.
 MaxBeer: Максимальный запас эля (плюс ResourceVariance).
 MaxResourceVariance: Допустимое отклонение от любого значения Max[Resource].
 RecruitGoldThreshold: Минимальное количество золота, необходимое ИИ для начала найма войск.

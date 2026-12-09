@@ -65,6 +65,17 @@ MaxWood: حداکثر چوب
 MaxStone: حداکثر سنگ
 MaxResourceOther: حداکثر سایر منابع
 MaxEquipment: حداکثر تجهیزات
+AICTactics_MaxHops: حداکثر رازک
+AICTactics_MaxIron: حداکثر آهن
+AICTactics_MaxPitch: حداکثر قیر
+AICTactics_MaxBows: حداکثر کمان
+AICTactics_MaxCrossbows: حداکثر کمان زنبورکی
+AICTactics_MaxSpears: حداکثر نیزه
+AICTactics_MaxPikes: حداکثر نیزهٔ بلند
+AICTactics_MaxMaces: حداکثر گرز
+AICTactics_MaxSwords: حداکثر شمشیر
+AICTactics_MaxLeatherArmor: حداکثر زره چرمی
+AICTactics_MaxMetalArmor: حداکثر زره آهنی
 MaxBeer: حداکثر آبجو
 MaxResourceVariance: دامنهٔ تغییر سقف منابع
 RecruitGoldThreshold: آستانهٔ طلا برای سربازگیری

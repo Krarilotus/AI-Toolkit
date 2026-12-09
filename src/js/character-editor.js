@@ -1264,6 +1264,7 @@ function validRaidFocus(value) {
 // them.
 // `readout(number)` is a line below a number field that says what the number
 // in its range means.
+// `fallback` names the stock field an empty value uses; it is the placeholder.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
@@ -1283,9 +1284,13 @@ const allyGoods = unlessOff("AICTactics_AllyGoods", false);
 const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
 const weightedRoles = { shownWhen: recruitWeighted };
 const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
+const storageMaximums = (goods, fallback) => Object.fromEntries(goods.map(good =>
+  [`AICTactics_Max${good}`, { after: fallback, fallback, min: 0, max: 2147483647 }]));
 const optionalCharacterFields = {
   BuildingRepairInterval: { after: "BuildInterval", min: 1, max: 53687091 },
   BuildingRepairMinimumGold: { after: "BuildInterval", min: 0, max: 2147483647 },
+  ...storageMaximums(["Hops", "Iron", "Pitch"], "MaxResourceOther"),
+  ...storageMaximums(["Bows", "Crossbows", "Spears", "Pikes", "Maces", "Swords", "LeatherArmor", "MetalArmor"], "MaxEquipment"),
   RecruitPolicy: { after: "RecruitProbAttackStrong", values: ["Native", "WeightedRoles"], vanilla: "Native" },
   RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
@@ -1907,7 +1912,7 @@ function createTargetInput(aic, state) {
 
 function createOptionalCharacterInput(key, value, parent) {
   const field = optionalCharacterFields[key];
-  const inherit = field.launcher ? "character:launcher_setting"
+  const inherit = field.fallback ? `fields:${field.fallback}` : field.launcher ? "character:launcher_setting"
     : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
   const compound = Boolean(field.parts || field.item);
   let body = null;

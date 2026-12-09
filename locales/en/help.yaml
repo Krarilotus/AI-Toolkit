@@ -208,9 +208,24 @@ MaxResourceOther: |-
   The maximum amount stored of iron, pitch, hop and flour (+ResourceVariance on top).
 
   Amount chosen is per type, not combined.
+
+  An AIC Tactics field can override it for hops, iron or pitch.
 MaxEquipment: |-
   The maximum amount stored of weapons and armors (+ResourceVariance on top).
   Amount chosen is per type, not combined.
+
+  An AIC Tactics field can override it for a single weapon or armour.
+AICTactics_MaxHops: Most hops this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxResourceOther.
+AICTactics_MaxIron: Most iron this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxResourceOther.
+AICTactics_MaxPitch: Most pitch this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxResourceOther.
+AICTactics_MaxBows: Most bows this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxCrossbows: Most crossbows this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxSpears: Most spears this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxPikes: Most pikes this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxMaces: Most maces this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxSwords: Most swords this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxLeatherArmor: Most leather armour this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
+AICTactics_MaxMetalArmor: Most metal armour this AI stores. It sells what is above this plus MaxResourceVariance. Empty uses MaxEquipment.
 MaxBeer: The maximum amount stored of Beer (+ResourceVariance on top).
 MaxResourceVariance: The deviation allowed from any 'Max[Recource]' Value.
 RecruitGoldThreshold: The minimum amount of gold the AI needs to have, before it starts recruiting units.
