@@ -14,6 +14,9 @@
 
 - UCP theme: the scrollbar's hook reaches the top and the bottom of the bar,
   and the chain runs from the top down to the hook.
+- Character editor, UCP theme: the sidebar's scrollbar sits beside the cards
+  without a dark strip, and the population steps move under their label
+  when both don't fit on one line, so they are never cut off.
 
 ## 0.14.5 - 2026-12-07
 

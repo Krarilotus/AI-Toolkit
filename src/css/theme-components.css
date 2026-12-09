@@ -134,6 +134,8 @@ html[data-themed-panels="true"] #appRoot {
 html[data-themed-panels="true"] :is(.characterApp, .characterMain, .characterSidebar, .characterEditorPanel, .castleBuildPanel, .ucpLibraryApp, .ucpLibraryMain, .aiContentApp, .aiContentEditor) {
   background: transparent;
 }
+/* The chain's room is the gap beside the cards; padding there would double it. */
+html[data-themed-scrollbars="true"] .characterSidebar { padding-right: 2px; }
 html[data-themed-panels="true"] :is(.workspaceCommandBar, .characterControlBar, .panelHeader, .areaTabs, .dockTitlebar, .buildScrubber, .buildHint) {
   background: var(--semantic-surface-chrome);
   color: var(--semantic-content-on-chrome);

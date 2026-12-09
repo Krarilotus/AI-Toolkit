@@ -437,6 +437,7 @@ button:disabled { cursor: default; }
 }
 .populationInputRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -462,9 +463,11 @@ button:disabled { cursor: default; }
   margin: 0;
   -webkit-appearance: none;
 }
+/* A label too long for one line with the stepper puts it on the next, at the end. */
 .populationStepper {
   display: inline-flex;
   align-items: stretch;
+  margin-inline-start: auto;
 }
 
 
