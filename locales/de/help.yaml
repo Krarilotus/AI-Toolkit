@@ -200,17 +200,17 @@ MaxResourceOther: |-
 
   Ein AIC-Tactics-Feld kann ihn für Hopfen, Eisen oder Pech ersetzen.
 MaxEquipment: Höchstbestand an Waffen und Rüstungen, zuzüglich ResourceVariance. Gilt je Typ, nicht insgesamt. Ein AIC-Tactics-Feld kann ihn für eine einzelne Waffe oder Rüstung ersetzen.
-AICTactics_MaxHops: Höchstbestand an Hopfen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxResourceOther.
-AICTactics_MaxIron: Höchstbestand an Eisen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxResourceOther.
-AICTactics_MaxPitch: Höchstbestand an Pech für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxResourceOther.
-AICTactics_MaxBows: Höchstbestand an Bögen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxCrossbows: Höchstbestand an Armbrüsten für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxSpears: Höchstbestand an Lanzen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxPikes: Höchstbestand an Piken für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxMaces: Höchstbestand an Streitkolben für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxSwords: Höchstbestand an Schwertern für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxLeatherArmor: Höchstbestand an Lederharnischen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
-AICTactics_MaxMetalArmor: Höchstbestand an eisernen Rüstungen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Leer gilt MaxEquipment.
+AICTactics_MaxHops: Höchstbestand an Hopfen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxIron: Höchstbestand an Eisen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxPitch: Höchstbestand an Pech für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxBows: Höchstbestand an Bögen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxCrossbows: Höchstbestand an Armbrüsten für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxSpears: Höchstbestand an Lanzen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxPikes: Höchstbestand an Piken für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxMaces: Höchstbestand an Streitkolben für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxSwords: Höchstbestand an Schwertern für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxLeatherArmor: Höchstbestand an Lederharnischen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxMetalArmor: Höchstbestand an eisernen Rüstungen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
 MaxBeer: Höchster Bierbestand, zuzüglich ResourceVariance.
 MaxResourceVariance: Erlaubte Abweichung von jedem „Max[Resource]“-Wert.
 RecruitGoldThreshold: Mindestgoldbestand, bevor die KI mit dem Rekrutieren beginnt.

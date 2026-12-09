@@ -1266,7 +1266,7 @@ function validRaidFocus(value) {
 // them.
 // `readout(number)` is a line below a number field that says what the number
 // in its range means.
-// `fallback` names the stock field an empty value uses; it is the placeholder.
+// `fallback` names the stock field an empty value uses; its value is the placeholder.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
@@ -2020,7 +2020,10 @@ function createOptionalCharacterInput(key, value, parent) {
     };
   } else {
     input = document.createElement(raw ? "textarea" : "input");
-    if (field.absent === undefined) {
+    if (field.fallback) {
+      input.dataset.fallback = field.fallback;
+      showFallback(input);
+    } else if (field.absent === undefined) {
       input.placeholder = trCharacter(inherit);
       input.dataset.i18nAttrs = `placeholder=${inherit}`;
     }
@@ -2287,7 +2290,14 @@ document.getElementById("availablePopulation").addEventListener("change", event 
     setAvailablePopulation(event.currentTarget.value);
 });
 
+// An empty field with a stock fallback shows the value it uses.
+function showFallback(input) {
+  const value = data?.aic?.[input.dataset.fallback];
+  input.placeholder = value == null ? trCharacter(`fields:${input.dataset.fallback}`) : String(value);
+}
+
 function updateHeaderInfo() {
+    document.querySelectorAll("input[data-fallback]").forEach(showFallback);
     if (followCastlePopulation) {
       const provided = Number(getCastlePopulationSummary().provided) || 10;
       document.getElementById("availablePopulation").value = String(Math.max(10, provided));
