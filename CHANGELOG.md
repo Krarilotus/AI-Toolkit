@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.6 - 2026-12-09
+
+### Changed
+
+- The UCP theme is the theme of anyone who hasn't chosen one. The plain
+  Default theme stays selectable and is used when a theme can't load.
+- The theme menu is under View instead of Edit.
+
 ## 0.14.5 - 2026-12-07
 
 ### Fixed
