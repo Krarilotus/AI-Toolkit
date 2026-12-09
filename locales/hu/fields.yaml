@@ -65,6 +65,17 @@ MaxWood: Fa felső határa
 MaxStone: Kő felső határa
 MaxResourceOther: Egyéb nyersanyagok felső határa
 MaxEquipment: Felszerelés felső határa
+AICTactics_MaxHops: Komló felső határa
+AICTactics_MaxIron: Vas felső határa
+AICTactics_MaxPitch: Szurok felső határa
+AICTactics_MaxBows: Íjak felső határa
+AICTactics_MaxCrossbows: Számszeríjak felső határa
+AICTactics_MaxSpears: Lándzsák felső határa
+AICTactics_MaxPikes: Pikák felső határa
+AICTactics_MaxMaces: Buzogányok felső határa
+AICTactics_MaxSwords: Kardok felső határa
+AICTactics_MaxLeatherArmor: Bőrpáncélok felső határa
+AICTactics_MaxMetalArmor: Vaspáncélok felső határa
 MaxBeer: Sör felső határa
 MaxResourceVariance: Erőforrásmaximum eltérése
 RecruitGoldThreshold: Toborzás aranyküszöbe

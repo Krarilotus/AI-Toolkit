@@ -101,7 +101,7 @@ export function createMenus() {
         command('common:actions.save', 'trigger-save', 'CmdOrCtrl+S'),
         command('native:save_as', 'trigger-save-as', 'CmdOrCtrl+Shift+S'),
       ];
-    if (request.menu === 'edit') {
+    const themeMenu = async () => {
       await window.ToolkitTheme?.refresh?.();
       const settings = await rpc('interface-settings');
       const themeItems = await Promise.all(
@@ -122,6 +122,10 @@ export function createMenus() {
           }),
         ),
       );
+      return Submenu.new({ text: tr('common:preferences.theme'), items: themeItems });
+    };
+    if (request.menu === 'edit') {
+      const settings = await rpc('interface-settings');
       const registry = await (await fetch('locales/registry.json')).json();
       const languageEntries = Array.isArray(registry) ? registry : registry.languages;
       const languageItems = await Promise.all(
@@ -142,7 +146,6 @@ export function createMenus() {
         command('common:actions.undo', 'trigger-undo', 'CmdOrCtrl+Z'),
         command('common:actions.redo', 'trigger-redo', 'CmdOrCtrl+Y'),
         await separator(),
-        await Submenu.new({ text: tr('common:preferences.theme'), items: themeItems }),
         await Submenu.new({ text: tr('common:preferences.language'), items: languageItems }),
       ];
       if (state.workspace === 'castle') {
@@ -210,6 +213,7 @@ export function createMenus() {
         viewCommand('native:zoom_in', 'zoom-in', 'Ctrl++'),
         viewCommand('native:zoom_out', 'zoom-out', 'Ctrl+-'),
         viewCommand('native:reset_zoom', 'reset-zoom', 'Ctrl+0'),
+        await themeMenu(),
         await separator(),
         viewCommand('native:reload', 'reload', 'Ctrl+R'),
         viewCommand('native:fullscreen', 'fullscreen', 'F11'),

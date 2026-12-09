@@ -13,6 +13,8 @@
   const SLOTS = Object.freeze(['control', 'controlHover', 'controlPressed', 'panel', 'panelSurface', 'ornament', 'checkbox', 'checkboxChecked', 'sidebar', 'backdrop', "tab", "tabActive", "input", "value", "dropdown", "outline", "rangeTrack", "rangeStart", "rangeEnd", "rangeThumb", "rangeThumbActive", "scrollTrack", "scrollThumb", "moveUp", "moveUpHover", "moveUpPressed", "moveDown", "moveDownHover", "moveDownPressed", "add", "addHover", "remove", "removeHover"]);
   const IDENTIFIER = /^[a-z][a-z0-9-]{0,47}$/;
   const STORAGE_KEY = 'ai-toolkit-theme';
+  // The theme a user who never chose one gets.
+  const PREFERRED = 'ucp';
   const hyphenate = value => value.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
 
   /** Validate the intentionally small manifest; token interpretation belongs to Style Dictionary. */
@@ -64,7 +66,12 @@
     let generation = 0;
     let initialized;
     let allowedNames;
-    if (document) windows.add(environment);
+    // A scroll container gets the scrollbar's progress animation from its
+    // first scroll on; one on every element would slow every style pass.
+    const markScrolled = target => target.addEventListener?.('scroll', event => {
+      if (event.target.nodeType === 1 && !event.target.hasAttribute('data-scrolled')) event.target.setAttribute('data-scrolled', '');
+    }, { capture: true, passive: true });
+    if (document) { windows.add(environment); markScrolled(document); }
 
     async function read(url, type) {
       const response = await environment.fetch(url);
@@ -167,6 +174,7 @@
     function attachWindow(win) {
       if (!win?.document || windows.has(win)) return;
       windows.add(win);
+      markScrolled(win.document);
       const link = win.document.createElement('link');
       link.rel = 'stylesheet';
       link.href = new URL('css/theme-detached.css', scriptBase).href;
@@ -179,16 +187,16 @@
       if (initialized) return initialized;
       initialized = (async () => {
         const bridge = environment.electronAPI;
-        let preference = 'default';
+        let preference = PREFERRED;
         try { preference = environment.localStorage?.getItem(STORAGE_KEY) || preference; } catch (_) { /* Storage optional. */ }
         try {
           const settings = await bridge?.getInterfaceSettings?.();
           preference = settings?.theme || preference;
           await refresh();
         } catch (error) { environment.console?.warn('Theme settings unavailable:', error); }
-        bridge?.onThemeChanged?.(value => apply(typeof value === 'string' ? value : value?.theme || 'default').catch(error => environment.console?.warn('Theme switch failed:', error)));
+        bridge?.onThemeChanged?.(value => apply(typeof value === 'string' ? value : value?.theme || PREFERRED).catch(error => environment.console?.warn('Theme switch failed:', error)));
         environment.addEventListener?.('storage', event => {
-          if (!bridge?.setTheme && event.key === STORAGE_KEY) apply(event.newValue || 'default').catch(() => {});
+          if (!bridge?.setTheme && event.key === STORAGE_KEY) apply(event.newValue || PREFERRED).catch(() => {});
         });
         try { await apply(preference); }
         catch (error) { environment.console?.warn('Theme unavailable; using Default:', error); await apply('default'); }

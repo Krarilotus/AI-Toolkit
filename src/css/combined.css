@@ -437,6 +437,7 @@ button:disabled { cursor: default; }
 }
 .populationInputRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -462,9 +463,11 @@ button:disabled { cursor: default; }
   margin: 0;
   -webkit-appearance: none;
 }
+/* A label too long for one line with the stepper puts it on the next, at the end. */
 .populationStepper {
   display: inline-flex;
   align-items: stretch;
+  margin-inline-start: auto;
 }
 
 
@@ -483,6 +486,7 @@ button:disabled { cursor: default; }
   color: var(--text-main);
   font: 650 1.3rem var(--font-data);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .metricPrimary {
   background: color-mix(in srgb, var(--accent) 5.5%, transparent);
@@ -671,6 +675,8 @@ button:disabled { cursor: default; }
   #characterWorkspace .characterForm .characterFieldGrid > .field:hover { background: color-mix(in srgb, var(--accent) 4.5%, transparent); }
   #characterWorkspace .characterFieldGrid > .field > span { white-space: normal; overflow-wrap: anywhere; }
 }
+/* One column: the fields as one list, in the order of the AIC file. */
+#characterWorkspace .characterOneColumn .characterFieldGrid:not(.characterUnitTiles) { grid-template-columns: minmax(0, 1fr); background: none; }
 #characterWorkspace details {
   width: min(100%, 1040px);
   margin: 0 auto 10px;
@@ -795,7 +801,7 @@ button:disabled { cursor: default; }
 }
 
 :is(.characterApp, .castleApp, .ucpLibraryApp, .aiContentApp, .ucpCreateDialog)
-  :is(button, input, select, textarea, summary):focus-visible {
+  :is(button, input, select, textarea, summary, .characterUnavailable):focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -2152,21 +2158,21 @@ html.dockResizing * { user-select: none !important; }
 #characterWorkspace .characterSubvalues > .characterSubvalueButton { margin: 4px 0; }
 #characterWorkspace .characterSubvalues > select.characterSubvalueAdd { justify-self: start; width: auto; max-width: 260px; margin: 4px 0; }
 .characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
+#characterWorkspace .field > .characterSubvalueHint { grid-column: 1 / -1; margin-top: 0; }
+#characterWorkspace .field > .characterSubvalueHint:empty { display: none; }
+/* A field shown while unused; its select greys through select:disabled. */
+#characterWorkspace .field.characterUnavailable > :is(span, input, textarea) { opacity: .55; }
+#characterWorkspace .field.characterUnavailable:not(:hover, :focus-within) > .characterSubvalueHint { display: none; }
 #characterWorkspace .characterFieldProblem { grid-column: 1 / -1; margin: 0 0 4px; color: var(--danger); font-size: 1.2rem; white-space: normal; }
 #characterWorkspace .characterFieldProblem.characterFieldNote { color: var(--text-muted); }
 /* Compare view: a label column, then one column per character. Each
    character's colour marks its heading and its cells. */
 .characterHeaderActions .characterCompareToggle {
   min-height: 32px;
-  padding: 5px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-3);
   color: var(--text-main);
   font: 600 1.25rem/1.25 var(--font-ui);
   cursor: pointer;
 }
-.characterHeaderActions .characterCompareToggle:has(input:checked) { border-color: var(--selected); background: var(--accent-soft); }
 #characterWorkspace .characterCompare { --compare-slot: 0px; }
 #characterWorkspace .characterCompare.characterCompareSlot { --compare-slot: 150px; }
 #characterWorkspace .characterCompare > * { width: auto; min-width: calc(200px + var(--compare-columns) * 240px + var(--compare-slot)); }

@@ -582,7 +582,7 @@ function buildForm(obj, container) {
     return sec;
   }
 
-  fields.forEach(({ key, value, parent, path }) => {
+  fields.forEach(({ key, value, parent, path, unavailable }) => {
 
     if (!pluginSwitches.toggleOx && path.includes("AIOx")) return;
     if (!pluginSwitches.toggleRun && path.includes("RunningUnits")) return;
@@ -604,6 +604,7 @@ function buildForm(obj, container) {
       ? createUnitTile(key, value, parent) : createField(key, value, parent);
     if (!field) return;
     field.dataset.path = path;
+    if (unavailable) markUnavailable(field, optionalCharacterFields[key].uses);
 
     if (activeGroupBreaks.includes(key)) {
       field.classList.add("sectionDivider");
@@ -1256,34 +1257,50 @@ function validRaidFocus(value) {
 // as the default, and entering it or nothing removes the key.
 // `shownWhen(record)` tells whether the reader uses the field in the record
 // holding it. An unused field is shown only while the file holds a value, and
-// a change that turns it off removes its value.
+// a change that turns it off removes its value. `uses` says what shownWhen
+// reads, for the notice of a field shown while unused (see usedWhen).
 // `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
 // the AIC Tactics section under that topic. AIC Tactics fields without one
 // change how their stock field is read and stay beside it.
 // `folded` fields are shown through the Target row while targetState reads
 // them.
+// `readout(number)` is a line below a number field that says what the number
+// in its range means.
+// `fallback` names the stock field an empty value uses; its value is the placeholder.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
+// A field used while `field` of its record holds one of `is`, or none of
+// `not`; a missing `field` counts as `absent`. `test` replaces that check when
+// more decides it, and without `is` or `not` the notice names only the field.
+// `name` labels `field` when it differs from the key.
+const usedWhen = (field, { is, not, absent, test, name = field }) => ({
+  uses: { name, is, not },
+  shownWhen: test ?? (owner => is ? is.includes(owner[field] ?? absent) : !not.includes(owner[field] ?? absent))
+});
 const policyProvocation = { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
-  shownWhen: policy => policy.Choice === "LastAggressor",
+  ...usedWhen("Choice", { is: ["LastAggressor"], name: "AttackTargetPolicy_Choice" }),
   hint: "character:uses_provocation_rules", parts: provocationParts(true) };
 // A missing value of these fields takes the launcher's option. AIC Tactics
 // options hidden in the launcher keep their default, given as `absent`.
 const launcherSetting = { launcher: true };
-const unlessOff = (key, off) => ({ shownWhen: aic => aic[key] !== off });
+const unlessOff = (key, off) => usedWhen(key, { not: [off] });
 const patrolGroups = unlessOff("AICTactics_PatrolMode", "Vanilla");
 const siegeScreen = unlessOff("AICTactics_SiegeScreen", "Native");
 const lordHunt = unlessOff("AICTactics_LordHuntRetarget", false);
 const allyRelief = unlessOff("AICTactics_AllyRelief", false);
 const allyGoods = unlessOff("AICTactics_AllyGoods", false);
 const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
-const weightedRoles = { shownWhen: recruitWeighted };
-const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
+const weightedRoles = usedWhen("RecruitPolicy", { is: ["WeightedRoles"], test: recruitWeighted });
+const raidRule = usedWhen("RaidTargetPolicy", { not: ["Native"], absent: "Native" });
+const storageMaximums = (goods, fallback) => Object.fromEntries(goods.map(good =>
+  [`AICTactics_Max${good}`, { after: fallback, fallback, min: 0, max: 2147483647 }]));
 const optionalCharacterFields = {
   BuildingRepairInterval: { after: "BuildInterval", min: 1, max: 53687091 },
   BuildingRepairMinimumGold: { after: "BuildInterval", min: 0, max: 2147483647 },
+  ...storageMaximums(["Hops", "Iron", "Pitch"], "MaxResourceOther"),
+  ...storageMaximums(["Bows", "Crossbows", "Spears", "Pikes", "Maces", "Swords", "LeatherArmor", "MetalArmor"], "MaxEquipment"),
   RecruitPolicy: { after: "RecruitProbAttackStrong", values: ["Native", "WeightedRoles"], vanilla: "Native" },
   RecruitProbSortieDefault: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
   RecruitProbSortieWeak: { after: "RecruitProbAttackStrong", min: 0, max: 100, vanilla: 0, ...weightedRoles },
@@ -1310,7 +1327,7 @@ const optionalCharacterFields = {
   // `rest` shows what the percentages leave to any building.
   RaidFocus: {
     topic: "Raids", after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
-    shownWhen: aic => !["Native", "NearestReachable"].includes(raidPolicy(aic)),
+    ...usedWhen("RaidTargetPolicy", { not: ["Native", "NearestReachable"], absent: "Native" }),
     record: "character:percentages", initial: Object.fromEntries(raidFocusCategories.map(key => [key, 0])), rest: "RaidFocus_Rest",
     parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
   },
@@ -1323,7 +1340,14 @@ const optionalCharacterFields = {
   SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, absent: 3 },
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
   AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...launcherSetting },
-  AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting },
+  // Of every 6 + N wall assault targets, 4 are walls, 2 towers or gatehouses and N buildings.
+  AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting,
+    readout: n => {
+      const [buildings, walls, towers] = sharesOf100([n, 4, 2]);
+      return trCharacter("character:building_parts_shares", { buildings, walls, towers });
+    } },
+  // It keeps the building share after a breach, so it sits under it.
+  AICTactics_LordHuntBreachBuildings: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], absent: false },
   ImprovedSiegeEngines_AILogic: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: true },
   ImprovedSiegeEngines_DefensiveCrews: {
     after: "DefSiegeEngineBuildDelay", values: [true, false], vanilla: false, absent: true,
@@ -1353,19 +1377,20 @@ const optionalCharacterFields = {
   },
   AttackTargetCommitment: {
     after: "TargetChoice", values: targetCommitments, vanilla: "Default", folded: true,
-    shownWhen: aic => !commitmentInTargetPolicy(aic)
+    ...usedWhen("AttackTargetPolicy", { test: aic => !commitmentInTargetPolicy(aic) })
   },
   AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
   ProvocationRules: {
     topic: "Attacks", after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
     initial: provocationDefaults, parts: provocationParts(false),
-    shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
+    ...usedWhen("AttackActivation", {
+      test: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
+    })
   },
   AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], absent: "HidingCastle", ...lordHunt },
   AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...launcherSetting },
   AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, absent: 50, ...lordHunt },
-  AICTactics_LordHuntBreachBuildings: { topic: "LordHunt", after: "TargetChoice", values: [true, false], absent: false },
   AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, absent: 1000, ...allyGoods },
@@ -1427,6 +1452,8 @@ function isOptionalCharacterPath(path, key) {
 }
 
 const optionalFieldShown = (spec, owner) => !spec.shownWhen || spec.shownWhen(owner) || owner[spec.key] != null;
+// The "Show unavailable fields" switch: unused fields are shown too, greyed.
+let showUnavailableFields = false;
 const fieldsInUse = (specs, owner) => new Map(specs.filter(spec => spec.shownWhen).map(spec => [spec.key, spec.shownWhen(owner)]));
 
 // After a change of `owner`: removes the values that are no longer used in
@@ -1444,11 +1471,36 @@ function placeOptionalCharacterFields(flat) {
   return flat.flatMap(row => {
     const prefix = row.path.slice(0, -row.key.length);
     const fields = optionalCharacterSpecs
-      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent)
-        && !(spec.folded && targetState(row.parent)))
-      .map(({ key }) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
+      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key)
+        && (showUnavailableFields || optionalFieldShown(spec, row.parent)) && !(spec.folded && targetState(row.parent)))
+      .map(spec => ({ key: spec.key, value: row.parent[spec.key], parent: row.parent, path: prefix + spec.key,
+        unavailable: !optionalFieldShown(spec, row.parent) }));
     return [row, ...fields];
   });
+}
+
+// What a field shown while unused waits for, from its `uses`, in the
+// current language.
+function usedWhenNotice({ name, is, not }) {
+  const field = characterFieldLabel(name);
+  const values = is ?? not;
+  if (!values) return trCharacter("character:used_depending", { field });
+  const spec = optionalCharacterFields[name];
+  const label = value => trCharacter(choiceLabel(spec?.values?.includes(value) ? spec : { values: [value] }, value), { defaultValue: String(value) });
+  const value = new Intl.ListFormat(globalThis.toolkitI18n.engine.language, { type: "disjunction" }).format(values.map(label));
+  return trCharacter(is ? "character:used_when" : "character:used_when_not", { field, value });
+}
+
+// An unused field: greyed and not editable, its notice shown on hover and
+// keyboard focus.
+function markUnavailable(row, uses) {
+  row.classList.add("characterUnavailable");
+  row.tabIndex = 0;
+  for (const control of row.querySelectorAll("input, select, textarea, button")) control.disabled = true;
+  const notice = document.createElement("p");
+  notice.className = "characterSubvalueHint";
+  globalThis.toolkitI18n.bindText(notice, () => usedWhenNotice(uses));
+  row.appendChild(notice);
 }
 
 function optionalCharacterValueValid(field, value) {
@@ -1545,16 +1597,50 @@ function refreshAicProblems() {
   eachDocument(index => {
     if (!data?.aic) return;
     const cell = compareDocuments ? `[data-column="${index}"] > ` : "";
-    for (const problem of aicTacticsProblems(data.aic)) {
+    const aic = data.aic;
+    for (const problem of aicTacticsProblems(aic)) {
       const row = form.querySelector(`${cell}[data-optional-character-field="${problem.key}"]`)?.closest(".field");
       if (!row) continue;
       const text = document.createElement("p");
       text.className = "characterFieldProblem";
       if (!problem.block) text.classList.add("characterFieldNote");
-      globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
+      const message = document.createElement("span");
+      globalThis.toolkitI18n.bindText(message, () => aicProblemText(problem));
+      text.appendChild(message);
+      if (problem.message === "character:problem_total" && problem.values.total > 0) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.i18n = "character:scale_shares_to_100";
+        button.textContent = trCharacter("character:scale_shares_to_100");
+        button.onclick = () => scaleSharesTo100(aic, problem.key.slice("RecruitProbSortie".length));
+        text.append(" ", button);
+      }
       row.appendChild(text);
     }
   });
+}
+
+// `parts` scaled to total 100 in whole numbers: each rounded down, then the
+// missing units one each to the largest remainders, ties in list order.
+function sharesOf100(parts) {
+  const total = parts.reduce((sum, part) => sum + part, 0);
+  const scaled = parts.map(part => part * 100 / total);
+  const shares = scaled.map(Math.floor);
+  const order = parts.map((_, index) => index).sort((a, b) => (scaled[b] - shares[b]) - (scaled[a] - shares[a]) || a - b);
+  const missing = 100 - shares.reduce((sum, share) => sum + share, 0);
+  for (let i = 0; i < missing; i++) shares[order[i]]++;
+  return shares;
+}
+
+// The four role shares at `strength`, scaled to total 100. An absent share
+// that stays 0 stays absent.
+function scaleSharesTo100(aic, strength) {
+  commitTypedInput();
+  const keys = ["Def", "Raid", "Attack", "Sortie"].map(role => `RecruitProb${role}${strength}`);
+  const shares = sharesOf100(keys.map(key => aic[key] ?? 0));
+  keys.forEach((key, index) => { if (aic[key] != null || shares[index] !== 0) aic[key] = shares[index]; });
+  renderInPlace();
+  updateHeaderInfo();
 }
 
 // Every write of the character (Save, Save as, Update My AI) passes here.
@@ -1705,7 +1791,8 @@ function fillRecordBody(body, spec, owner, changed) {
     body.appendChild(restRow(spec.rest, body));
     body.oninput();
   }
-  if (missing.length === 0) return;
+  const unavailable = showUnavailableFields ? spec.parts.filter(part => part.optional && !optionalFieldShown(part, owner)) : [];
+  if (missing.length + unavailable.length === 0) return;
   const add = document.createElement("select");
   add.className = "characterSubvalueAdd";
   add.dataset.i18nAttrs = "aria-label=character:add_value";
@@ -1716,6 +1803,12 @@ function fillRecordBody(body, spec, owner, changed) {
   for (const part of missing) {
     const option = new Option(characterFieldLabel(part.name), part.key);
     option.dataset.i18n = `fields:${part.name}`;
+    add.appendChild(option);
+  }
+  for (const part of unavailable) {
+    const option = new Option("", part.key);
+    option.disabled = true;
+    globalThis.toolkitI18n.bindText(option, () => `${characterFieldLabel(part.name)} – ${usedWhenNotice(part.uses)}`);
     add.appendChild(option);
   }
   add.onchange = () => {
@@ -1865,7 +1958,7 @@ function createTargetInput(aic, state) {
 
 function createOptionalCharacterInput(key, value, parent) {
   const field = optionalCharacterFields[key];
-  const inherit = field.launcher ? "character:launcher_setting"
+  const inherit = field.fallback ? `fields:${field.fallback}` : field.launcher ? "character:launcher_setting"
     : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
   const compound = Boolean(field.parts || field.item);
   let body = null;
@@ -1927,7 +2020,10 @@ function createOptionalCharacterInput(key, value, parent) {
     };
   } else {
     input = document.createElement(raw ? "textarea" : "input");
-    if (field.absent === undefined) {
+    if (field.fallback) {
+      input.dataset.fallback = field.fallback;
+      showFallback(input);
+    } else if (field.absent === undefined) {
       input.placeholder = trCharacter(inherit);
       input.dataset.i18nAttrs = `placeholder=${inherit}`;
     }
@@ -1958,6 +2054,17 @@ function createOptionalCharacterInput(key, value, parent) {
         list.appendChild(option);
         input.setAttribute("list", list.id);
         input.subvalues = list;
+      }
+      if (field.readout) {
+        const line = document.createElement("p");
+        line.className = "characterSubvalueHint";
+        const read = () => {
+          const number = Number(input.value.trim());
+          return input.value.trim() !== "" && integerInRange(number, field.min, field.max) ? field.readout(number) : "";
+        };
+        globalThis.toolkitI18n.bindText(line, read);
+        input.addEventListener("input", () => { line.textContent = read(); });
+        input.subvalues = line;
       }
       input.onchange = () => {
         const text = input.value.trim();
@@ -2183,7 +2290,14 @@ document.getElementById("availablePopulation").addEventListener("change", event 
     setAvailablePopulation(event.currentTarget.value);
 });
 
+// An empty field with a stock fallback shows the value it uses.
+function showFallback(input) {
+  const value = data?.aic?.[input.dataset.fallback];
+  input.placeholder = value == null ? trCharacter(`fields:${input.dataset.fallback}`) : String(value);
+}
+
 function updateHeaderInfo() {
+    document.querySelectorAll("input[data-fallback]").forEach(showFallback);
     if (followCastlePopulation) {
       const provided = Number(getCastlePopulationSummary().provided) || 10;
       document.getElementById("availablePopulation").value = String(Math.max(10, provided));
@@ -2570,6 +2684,24 @@ document.getElementById('characterExpandAllBtn').addEventListener('click', expan
 document.getElementById('characterCollapseAllBtn').addEventListener('click', collapseAll);
 document.getElementById('btnStandard').addEventListener('click', standardTemplate);
 document.getElementById('btnOrdered').addEventListener('click', orderedTemplate);
+
+// The fields as one list at every width, as the user last chose.
+const oneColumn = document.getElementById("characterOneColumn");
+const showOneColumn = () => document.getElementById("form").classList.toggle("characterOneColumn", oneColumn.checked);
+try { oneColumn.checked = window.localStorage.getItem("character-one-column") === "on"; } catch {}
+showOneColumn();
+oneColumn.addEventListener("change", () => {
+  showOneColumn();
+  try { window.localStorage.setItem("character-one-column", oneColumn.checked ? "on" : "off"); } catch {}
+});
+const unavailableFields = document.getElementById("characterUnavailableFields");
+try { unavailableFields.checked = window.localStorage.getItem("character-unavailable-fields") === "on"; } catch {}
+showUnavailableFields = unavailableFields.checked;
+unavailableFields.addEventListener("change", () => {
+  showUnavailableFields = unavailableFields.checked;
+  renderInPlace();
+  try { window.localStorage.setItem("character-unavailable-fields", unavailableFields.checked ? "on" : "off"); } catch {}
+});
 
 // The plugin switches belong to the active character.
 function setPluginSwitch(event) {

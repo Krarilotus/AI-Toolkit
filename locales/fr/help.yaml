@@ -189,7 +189,20 @@ MaxResourceOther: |-
   Stock maximal de fer, poix, houblon et farine, plus ResourceVariance.
 
   S'applique à chaque type, pas au total.
-MaxEquipment: Stock maximal d'armes et d'armures, plus ResourceVariance. S'applique à chaque type, pas au total.
+
+  Un champ AIC Tactics peut le remplacer pour le houblon, le fer ou la poix.
+MaxEquipment: Stock maximal d'armes et d'armures, plus ResourceVariance. S'applique à chaque type, pas au total. Un champ AIC Tactics peut le remplacer pour une seule arme ou armure.
+AICTactics_MaxHops: Stock maximal de houblon de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxResourceOther s'applique.
+AICTactics_MaxIron: Stock maximal de fer de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxResourceOther s'applique.
+AICTactics_MaxPitch: Stock maximal de poix de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxResourceOther s'applique.
+AICTactics_MaxBows: Stock maximal d'arcs de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxCrossbows: Stock maximal d'arbalètes de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxSpears: Stock maximal de lances de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxPikes: Stock maximal de piques de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxMaces: Stock maximal de masses de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxSwords: Stock maximal d'épées de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxLeatherArmor: Stock maximal d'armures de cuir de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
+AICTactics_MaxMetalArmor: Stock maximal d'armures de fer de cette IA. Elle vend ce qui dépasse cette valeur plus MaxResourceVariance. Vide, MaxEquipment s'applique.
 MaxBeer: Stock maximal de bière, plus ResourceVariance.
 MaxResourceVariance: Écart autorisé par rapport à chaque valeur « Max[Resource] ».
 RecruitGoldThreshold: Or minimal requis avant que l'IA commence à recruter.
@@ -895,7 +908,9 @@ AICTactics_SiegeScreenExtraGroups: Divise la défense de siège en autant de gro
 AICTactics_SiegeTowerCrew: Si la défense de siège monte dans les tours de siège de cette IA vers les murs. Nécessite des tours escaladables dans Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: La défense de siège embarque dans les tours de siège en route vers les murs.
 AICTactics_SiegeTowerCrew_false: Embarquement standard du jeu.
-AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
+AICTactics_BuildingParts: |-
+  Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Après la brèche, tous les groupes d’attaque sauf la réserve visent le seigneur.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % de bâtiments.
 ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige les ingénieurs, tentes, catapultes, trébuchets, mantelets et tours de siège de cette IA.
 ImprovedSiegeEngines_AILogic_true: Les options du module décident.
 ImprovedSiegeEngines_AILogic_false: Cette IA suit la logique de siège du jeu.

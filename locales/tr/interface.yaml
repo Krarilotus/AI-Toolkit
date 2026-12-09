@@ -29,6 +29,8 @@ open_character: Karakter aç
 save_character: Karakteri kaydet
 save_as: Farklı kaydet
 compare_view: Karşılaştırma görünümü
+one_column: Tek sütun
+show_unavailable_fields: Kullanılamayan alanları göster
 show_up_to_three_characters_side_by_side: En fazla üç karakteri yan yana göster
 add_character: Karakter ekle
 choose_a_character: Karakter seç

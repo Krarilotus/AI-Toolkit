@@ -65,6 +65,17 @@ MaxWood: En fazla odun
 MaxStone: En fazla taş
 MaxResourceOther: En fazla diğer kaynak
 MaxEquipment: En fazla teçhizat
+AICTactics_MaxHops: En fazla şerbetçiotu
+AICTactics_MaxIron: En fazla demir
+AICTactics_MaxPitch: En fazla zift
+AICTactics_MaxBows: En fazla yay
+AICTactics_MaxCrossbows: En fazla arbalet
+AICTactics_MaxSpears: En fazla mızrak
+AICTactics_MaxPikes: En fazla kargı
+AICTactics_MaxMaces: En fazla gürz
+AICTactics_MaxSwords: En fazla kılıç
+AICTactics_MaxLeatherArmor: En fazla deri zırh
+AICTactics_MaxMetalArmor: En fazla demir zırh
 MaxBeer: En fazla bira
 MaxResourceVariance: Kaynak üst sınırındaki değişim
 RecruitGoldThreshold: Asker alma altın eşiği

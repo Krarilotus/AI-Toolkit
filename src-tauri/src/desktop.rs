@@ -49,7 +49,7 @@ impl DocumentDelivery {
 fn interface_settings(app: &AppHandle) -> Result<Value> {
     let s = storage::settings(app)?;
     Ok(json!(InterfaceSettings {
-        theme: s["theme"].as_str().unwrap_or("default").into(),
+        theme: s["theme"].as_str().unwrap_or("ucp").into(),
         language: s["language"].as_str().unwrap_or("system").into(),
     }))
 }

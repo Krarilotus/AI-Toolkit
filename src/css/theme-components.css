@@ -134,6 +134,8 @@ html[data-themed-panels="true"] #appRoot {
 html[data-themed-panels="true"] :is(.characterApp, .characterMain, .characterSidebar, .characterEditorPanel, .castleBuildPanel, .ucpLibraryApp, .ucpLibraryMain, .aiContentApp, .aiContentEditor) {
   background: transparent;
 }
+/* The chain's room is the gap beside the cards; padding there would double it. */
+html[data-themed-scrollbars="true"] .characterSidebar { padding-right: 2px; }
 html[data-themed-panels="true"] :is(.workspaceCommandBar, .characterControlBar, .panelHeader, .areaTabs, .dockTitlebar, .buildScrubber, .buildHint) {
   background: var(--semantic-surface-chrome);
   color: var(--semantic-content-on-chrome);
@@ -353,25 +355,33 @@ html[data-themed-range="true"] input[type="range"]::-webkit-slider-runnable-trac
 }
 html[data-themed-range="true"] input[type="range"]::-webkit-slider-thumb { appearance: none; width: 12px; height: 20px; margin-top: -4px; border: 0; border-radius: 0; background: transparent var(--texture-range-thumb) center / 9px 20px no-repeat; }
 html[data-themed-range="true"] input[type="range"]::-webkit-slider-thumb:active { background-image: var(--texture-range-thumb-active); }
-/* UCP website paint rule: links and hook occupy separate areas. A native start
-   track ends at the thumb CENTER, so painting links on the thumb would duplicate
-   them. Reserve half the centered hook on the track; keep the native hit target. */
+/* UCP website paint rule: the chain runs from the top of the track to the hook,
+   and the hook travels from the top to the bottom of the track. The native
+   thumb keeps the hit target; its length follows the visible share, so the
+   hook sits in it at the scroll progress. The chain is painted on the whole
+   track and ends where the hook starts: the same progress of the track
+   less the hook. */
+@property --scroll-progress { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes scroll-progress { to { --scroll-progress: 1; } }
 html[data-themed-scrollbars="true"] * { scrollbar-width: auto; scrollbar-color: auto; }
+html[data-themed-scrollbars="true"] [data-scrolled] { animation: scroll-progress linear both; animation-timeline: scroll(self); }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar { width: var(--component-scrollbar-width); height: var(--component-scrollbar-horizontal-height); background: transparent; }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track-piece,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-thumb,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-corner { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track-piece:start:vertical {
-  background: var(--texture-scroll-track) center bottom / auto repeat-y;
-  border-bottom: calc(var(--component-scrollbar-cap-height) / 2) solid transparent;
-  background-origin: padding-box;
-  background-clip: padding-box;
+/* Chromium paints no mask or clip-path on scrollbar parts; the border-image
+   middle is what can end at a share of the track. It is 7px wide, the chain's
+   width, and fits whole links. */
+html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track:vertical {
+  border-image: var(--texture-scroll-track) 0 fill
+    / 0 calc(50% - 3.5px) calc(100% - var(--scroll-progress) * (100% - var(--component-scrollbar-cap-height)))
+    / 0 stretch round;
 }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-thumb:vertical {
   min-height: var(--component-scrollbar-cap-height);
-  background: var(--texture-scroll-thumb) center / auto no-repeat;
+  background: var(--texture-scroll-thumb) center calc(var(--scroll-progress) * 100%) / auto no-repeat;
 }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track:horizontal {
   border: 0 solid transparent; border-top-width: 2px;
@@ -390,16 +400,20 @@ html[data-themed-scrollbars="true"] *::-webkit-scrollbar-corner {
    scroll it stays invisible, in every theme. */
 .isoViewControls::-webkit-scrollbar-track:horizontal:disabled { border-image: none; background: transparent; }
 
-/* Keep the real form control: labels, Tab, Space, checked and mixed semantics survive. */
+/* Keep the real form control: labels, Tab, Space, checked and mixed semantics survive.
+   The UCP box texture is 19px square: the box fills its lower left 12px and the
+   checked sword rises 7px above it. Those 7px overlap what sits above, so the
+   box itself centres on its label, as in the UCP3 GUI. */
 html[data-themed-checkboxes="true"] input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   display: inline-block;
   flex: 0 0 auto;
-  inline-size: 22px;
-  block-size: 22px;
-  min-inline-size: 22px;
-  min-block-size: 22px;
+  inline-size: 19px;
+  block-size: 19px;
+  min-inline-size: 19px;
+  min-block-size: 19px;
+  margin: -7px 0 0;
   padding: 0;
   border: 0;
   border-radius: 2px;
@@ -410,7 +424,8 @@ html[data-themed-checkboxes="true"] input[type="checkbox"] {
 html[data-themed-checkboxes="true"] input[type="checkbox"]:checked { background-image: var(--texture-checkbox-checked); }
 html[data-themed-checkboxes="true"] input[type="checkbox"]:indeterminate {
   background-image: linear-gradient(var(--semantic-action-selected), var(--semantic-action-selected)), var(--texture-checkbox);
-  background-size: 45% 3px, contain;
+  background-size: 8px 3px, contain;
+  background-position: 2px 11px, center;
 }
 html[data-themed-checkboxes="true"] input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 }
@@ -423,11 +438,13 @@ html :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
 .windowControl:focus-visible { outline-offset: -3px; }
 
 @media (forced-colors: active) {
-  html[data-themed-checkboxes="true"] input[type="checkbox"] { appearance: auto; background: none; }
+  html[data-themed-checkboxes="true"] input[type="checkbox"] { appearance: auto; margin: 0; background: none; }
   html[data-themed-controls="true"] button { border-image: none; border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
 }
 @media (prefers-reduced-motion: reduce) {
   html *, html *::before, html *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+  /* The scrollbar's progress follows the scroll itself. */
+  html [data-scrolled] { animation-duration: auto !important; }
 }
 
 }

@@ -144,12 +144,19 @@ MinimumGoodsRequiredAfterTrade: >-
 DoubleRationsFoodThreshold: La IA ofrece raciones dobles cuando la suma de manzanas, queso, carne y pan supera este umbral.
 MaxWood: Cantidad máxima de madera, más MaxResourceVariance.
 MaxStone: Cantidad máxima de piedra, más MaxResourceVariance.
-MaxResourceOther: >-
-  Cantidad máxima de hierro, brea, lúpulo y harina, más MaxResourceVariance. Se aplica a cada recurso por
-  separado, no a su suma.
-MaxEquipment: >-
-  Cantidad máxima de cada arma o armadura, más MaxResourceVariance. Se aplica a cada tipo por separado, no a
-  su suma.
+MaxResourceOther: Cantidad máxima de hierro, brea, lúpulo y harina, más MaxResourceVariance. Se aplica a cada recurso por separado, no a su suma. Un campo de AIC Tactics puede sustituirla para el lúpulo, el hierro o la brea.
+MaxEquipment: Cantidad máxima de cada arma o armadura, más MaxResourceVariance. Se aplica a cada tipo por separado, no a su suma. Un campo de AIC Tactics puede sustituirla para un solo tipo de arma o armadura.
+AICTactics_MaxHops: 'Cantidad máxima de lúpulo que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxIron: 'Cantidad máxima de hierro que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxPitch: 'Cantidad máxima de brea que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxResourceOther.'
+AICTactics_MaxBows: 'Cantidad máxima de arcos que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxCrossbows: 'Cantidad máxima de ballestas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxSpears: 'Cantidad máxima de lanzas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxPikes: 'Cantidad máxima de picas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxMaces: 'Cantidad máxima de mazas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxSwords: 'Cantidad máxima de espadas que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxLeatherArmor: 'Cantidad máxima de armaduras de cuero que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
+AICTactics_MaxMetalArmor: 'Cantidad máxima de armaduras de hierro que guarda esta IA. Vende lo que supere este valor más MaxResourceVariance. Vacío: se usa MaxEquipment.'
 MaxBeer: Cantidad máxima de cerveza, más MaxResourceVariance.
 MaxResourceVariance: Desviación permitida sobre cualquiera de los límites máximos de recursos.
 RecruitGoldThreshold: Cantidad mínima de oro necesaria antes de reclutar unidades.
@@ -867,7 +874,9 @@ AICTactics_SiegeScreenExtraGroups: Divide la defensa del asedio en tantos grupos
 AICTactics_SiegeTowerCrew: Si la defensa del asedio sube a las torres de asedio de esta IA hacia la muralla. Requiere torres escalables en Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: La defensa del asedio embarca en las torres que avanzan hacia la muralla.
 AICTactics_SiegeTowerCrew_false: Embarque estándar del juego.
-AICTactics_BuildingParts: En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Tras la brecha, todos los grupos de ataque salvo la reserva van a por el señor.
+AICTactics_BuildingParts: |-
+  En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Tras la brecha, todos los grupos de ataque salvo la reserva van a por el señor.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % de edificios.
 ImprovedSiegeEngines_AILogic: Si Improved Siegeengines dirige a los ingenieros, tiendas, catapultas, trabuquetes, escudos y torres de asedio de esta IA.
 ImprovedSiegeEngines_AILogic_true: Deciden las opciones del módulo.
 ImprovedSiegeEngines_AILogic_false: Esta IA usa la lógica de asedio del juego.

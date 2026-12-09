@@ -65,6 +65,17 @@ MaxWood: 木材上限
 MaxStone: 石料上限
 MaxResourceOther: 其他资源上限
 MaxEquipment: 装备上限
+AICTactics_MaxHops: 啤酒花上限
+AICTactics_MaxIron: 铁上限
+AICTactics_MaxPitch: 沥青上限
+AICTactics_MaxBows: 弓上限
+AICTactics_MaxCrossbows: 弩上限
+AICTactics_MaxSpears: 长矛上限
+AICTactics_MaxPikes: 长戟上限
+AICTactics_MaxMaces: 链锤上限
+AICTactics_MaxSwords: 剑上限
+AICTactics_MaxLeatherArmor: 皮甲上限
+AICTactics_MaxMetalArmor: 铁甲上限
 MaxBeer: 啤酒上限
 MaxResourceVariance: 库存上限允许超出的数量
 RecruitGoldThreshold: 招募黄金阈值

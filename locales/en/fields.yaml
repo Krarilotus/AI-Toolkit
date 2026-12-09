@@ -65,6 +65,17 @@ MaxWood: Max Wood
 MaxStone: Max Stone
 MaxResourceOther: Max Resource Other
 MaxEquipment: Max Equipment
+AICTactics_MaxHops: Max hops
+AICTactics_MaxIron: Max iron
+AICTactics_MaxPitch: Max pitch
+AICTactics_MaxBows: Max bows
+AICTactics_MaxCrossbows: Max crossbows
+AICTactics_MaxSpears: Max spears
+AICTactics_MaxPikes: Max pikes
+AICTactics_MaxMaces: Max maces
+AICTactics_MaxSwords: Max swords
+AICTactics_MaxLeatherArmor: Max leather armour
+AICTactics_MaxMetalArmor: Max metal armour
 MaxBeer: Max Beer
 MaxResourceVariance: Max Resource Variance
 RecruitGoldThreshold: Recruit Gold Threshold

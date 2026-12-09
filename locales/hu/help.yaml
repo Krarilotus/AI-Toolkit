@@ -194,9 +194,20 @@ MaxResourceOther: |-
   Vas, szurok, komló és liszt legnagyobb készlete (plusz ResourceVariance).
 
   A határ típusonként érvényes, nem az összegükre.
-MaxEquipment: >-
-  Fegyverek és páncélok legnagyobb készlete (plusz ResourceVariance). A határ típusonként érvényes, nem az
-  összegükre.
+
+  Egy AIC Tactics-mező felülírhatja komlóra, vasra vagy szurokra.
+MaxEquipment: Fegyverek és páncélok legnagyobb készlete (plusz ResourceVariance). A határ típusonként érvényes, nem az összegükre. Egy AIC Tactics-mező felülírhatja egyetlen fegyverre vagy páncélra.
+AICTactics_MaxHops: Komló legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxIron: Vas legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxPitch: Szurok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxResourceOther érvényes.
+AICTactics_MaxBows: Íjak legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxCrossbows: Számszeríjak legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxSpears: Lándzsák legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxPikes: Pikák legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxMaces: Buzogányok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxSwords: Kardok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxLeatherArmor: Bőrpáncélok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
+AICTactics_MaxMetalArmor: Vaspáncélok legnagyobb készlete ennél az MI-nél. Ami ezt és a MaxResourceVariance értékét meghaladja, azt eladja. Üresen a MaxEquipment érvényes.
 MaxBeer: Sör legnagyobb készlete (plusz ResourceVariance).
 MaxResourceVariance: A Max[Resource] értékektől megengedett eltérés.
 RecruitGoldThreshold: Az MI-nek legalább ennyi aranyra van szüksége a toborzás megkezdéséhez.
@@ -948,7 +959,9 @@ AICTactics_SiegeScreenExtraGroups: Ennyivel több csoportra osztja az ostromvéd
 AICTactics_SiegeTowerCrew: Felszálljon-e az ostromvédelem az MI ostromtornyaira a falak felé. Megmászható tornyok kellenek az Improved Siegeengines modulban.
 AICTactics_SiegeTowerCrew_true: Az ostromvédelem felszáll a fal felé tartó ostromtornyokra.
 AICTactics_SiegeTowerCrew_false: A játék szokásos toronybeszállása.
-AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
+AICTactics_BuildingParts: |-
+  Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Áttörés után a tartalékon kívül minden támadócsoport a lordra megy.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % épület.
 ImprovedSiegeEngines_AILogic: Az Improved Siegeengines irányítja-e ennek az MI-nek a mérnökeit, sátrait, katapultjait, trebuchetjeit, pajzsait és ostromtornyait.
 ImprovedSiegeEngines_AILogic_true: A modul beállításai döntenek.
 ImprovedSiegeEngines_AILogic_false: Ez az MI a játék saját ostromlogikáját használja.

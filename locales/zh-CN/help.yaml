@@ -169,7 +169,20 @@ MaxResourceOther: |-
   铁、沥青、啤酒花和面粉各自的库存上限，另加 ResourceVariance。
 
   分别适用于每种物资，不是合计值。
-MaxEquipment: 武器与铠甲各自的库存上限，另加 ResourceVariance。分别适用于每种类型，不是合计值。
+
+  AIC Tactics 字段可为啤酒花、铁或沥青单独设定上限。
+MaxEquipment: 武器与铠甲各自的库存上限，另加 ResourceVariance。分别适用于每种类型，不是合计值。 AIC Tactics 字段可为单种武器或铠甲单独设定上限。
+AICTactics_MaxHops: 此 AI 的啤酒花库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxIron: 此 AI 的铁库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxPitch: 此 AI 的沥青库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxResourceOther。
+AICTactics_MaxBows: 此 AI 的弓库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxCrossbows: 此 AI 的弩库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxSpears: 此 AI 的长矛库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxPikes: 此 AI 的长戟库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxMaces: 此 AI 的链锤库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxSwords: 此 AI 的剑库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxLeatherArmor: 此 AI 的皮甲库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
+AICTactics_MaxMetalArmor: 此 AI 的铁甲库存上限。超出该值加 MaxResourceVariance 的部分会被卖掉。留空时使用 MaxEquipment。
 MaxBeer: 啤酒库存上限，另加 ResourceVariance。
 MaxResourceVariance: 允许超出各项 Max[Resource] 上限的浮动量。
 RecruitGoldThreshold: AI 开始招募单位前所需的最低黄金数量。
@@ -756,7 +769,9 @@ AICTactics_SiegeScreenExtraGroups: 攻城器械作业时，将攻城护卫额外
 AICTactics_SiegeTowerCrew: 是否让攻城护卫队登上此 AI 驶向城墙的攻城塔。需在 Improved Siegeengines 中启用可登攻城塔。
 AICTactics_SiegeTowerCrew_true: 攻城护卫队登上驶向城墙的攻城塔。
 AICTactics_SiegeTowerCrew_false: 按游戏标准规则登塔。
-AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
+AICTactics_BuildingParts: |-
+  攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。突破后，除后备队外的所有进攻部队都去攻击领主。
+  建筑占比：0 = 0%，1 = 14%，2 = 25%，3 = 33%，6 = 50%，10 = 63%，18 = 75%，24 = 80%。
 ImprovedSiegeEngines_AILogic: Improved Siegeengines 是否指挥此 AI 的工程师、帐篷、投石车、配重投石机、盾牌和攻城塔。
 ImprovedSiegeEngines_AILogic_true: 由模块选项决定。
 ImprovedSiegeEngines_AILogic_false: 此 AI 使用游戏自带的攻城逻辑。

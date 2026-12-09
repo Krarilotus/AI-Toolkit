@@ -54,7 +54,12 @@ problem_invalid: AIC Tactics bu değeri kabul etmez.
 problem_not_saved: Bu değişiklik geçersiz ve kaydedilmez.
 problem_needs: “{{field}}” alanında {{value}} gerekir.
 problem_needs_other: “{{field}}” alanında {{value}} dışında bir kural ya da burada orijinal değer gerekir.
+used_when: “{{field}}” {{value}} olduğunda kullanılır.
+used_when_not: “{{field}}” {{value}} olmadığında kullanılır.
+used_depending: “{{field}}” alanına göre kullanılır.
 problem_total: Ağırlıklı rollerde bu güçteki dört pay toplam 100 olmalı, {{total}} değil.
+scale_shares_to_100: 100'e ölçekle
+building_parts_shares: Binalar %{{buildings}} · surlar %{{walls}} · kuleler ve sur kapıları %{{towers}}
 problem_implicit_weighted: 0'dan büyük bir çıkış payı bu lordu Ağırlıklı rollere geçirir.
 problem_conflict: “{{field}}” ile çelişir; birini orijinal değere döndürün.
 problem_provocation_unused: Kışkırtmadan sonra, Son saldıran ya da Kale tehdit altında satırı olmadan etkisizdir; yalnızca orijinal değerlere izin verilir.

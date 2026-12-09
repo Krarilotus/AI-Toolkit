@@ -197,7 +197,20 @@ MaxResourceOther: |-
   Höchstbestand an Eisen, Pech, Hopfen und Mehl, zuzüglich ResourceVariance.
 
   Gilt je Warentyp, nicht insgesamt.
-MaxEquipment: Höchstbestand an Waffen und Rüstungen, zuzüglich ResourceVariance. Gilt je Typ, nicht insgesamt.
+
+  Ein AIC-Tactics-Feld kann ihn für Hopfen, Eisen oder Pech ersetzen.
+MaxEquipment: Höchstbestand an Waffen und Rüstungen, zuzüglich ResourceVariance. Gilt je Typ, nicht insgesamt. Ein AIC-Tactics-Feld kann ihn für eine einzelne Waffe oder Rüstung ersetzen.
+AICTactics_MaxHops: Höchstbestand an Hopfen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxIron: Höchstbestand an Eisen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxPitch: Höchstbestand an Pech für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxResourceOther.
+AICTactics_MaxBows: Höchstbestand an Bögen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxCrossbows: Höchstbestand an Armbrüsten für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxSpears: Höchstbestand an Lanzen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxPikes: Höchstbestand an Piken für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxMaces: Höchstbestand an Streitkolben für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxSwords: Höchstbestand an Schwertern für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxLeatherArmor: Höchstbestand an Lederharnischen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
+AICTactics_MaxMetalArmor: Höchstbestand an eisernen Rüstungen für diese KI. Was darüber plus MaxResourceVariance liegt, verkauft sie. Ist das Feld leer, gilt MaxEquipment.
 MaxBeer: Höchster Bierbestand, zuzüglich ResourceVariance.
 MaxResourceVariance: Erlaubte Abweichung von jedem „Max[Resource]“-Wert.
 RecruitGoldThreshold: Mindestgoldbestand, bevor die KI mit dem Rekrutieren beginnt.
@@ -942,7 +955,9 @@ AICTactics_SiegeScreenExtraGroups: Teilt den Belagerungsschutz während des Eins
 AICTactics_SiegeTowerCrew: Ob Belagerungsschutz auf den Belagerungstürmen dieser KI zur Mauer mitfährt. Braucht begehbare Türme in Improved Siegeengines.
 AICTactics_SiegeTowerCrew_true: Belagerungsschutz steigt auf Belagerungstürme, die zur Mauer fahren.
 AICTactics_SiegeTowerCrew_false: Übliches Betreten von Belagerungstürmen.
-AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
+AICTactics_BuildingParts: |-
+  Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Nach dem Durchbruch greifen alle Angriffsgruppen außer der Reserve den Lord an.
+  0 = 0 %, 1 = 14 %, 2 = 25 %, 3 = 33 %, 6 = 50 %, 10 = 63 %, 18 = 75 %, 24 = 80 % Gebäude.
 ImprovedSiegeEngines_AILogic: Ob Improved Siegeengines die Ingenieure, Zelte, Katapulte, Tribocke, Schilde und Belagerungstürme dieser KI lenkt.
 ImprovedSiegeEngines_AILogic_true: Die Optionen des Moduls entscheiden.
 ImprovedSiegeEngines_AILogic_false: Diese KI nutzt die Belagerungslogik des Spiels.

@@ -6,6 +6,8 @@
   const negative=[176,177,301,305,306,307,308,310,311];
   const weapons=['Bows','Crossbows','Spears','Pikes','Maces','Swords','LeatherArmors','IronArmors'];
   const equipment={EuropArcher:['Bows'],Spearman:['Spears'],Maceman:['Maces','LeatherArmors'],Crossbowman:['Crossbows','LeatherArmors'],Pikeman:['Pikes','IronArmors'],Swordsman:['Swords','IronArmors'],Knight:['Swords','IronArmors']};
+  // AIC Tactics fields that replace MaxResourceOther or MaxEquipment for one good.
+  const ownMaximums={Hop:'AICTactics_MaxHops',Iron:'AICTactics_MaxIron',Pitch:'AICTactics_MaxPitch',Bows:'AICTactics_MaxBows',Crossbows:'AICTactics_MaxCrossbows',Spears:'AICTactics_MaxSpears',Pikes:'AICTactics_MaxPikes',Maces:'AICTactics_MaxMaces',Swords:'AICTactics_MaxSwords',LeatherArmors:'AICTactics_MaxLeatherArmor',IronArmors:'AICTactics_MaxMetalArmor'};
   const n=v=>Math.max(0,Math.floor(Number(v)||0));
   function recruitmentWeapons(a){
     const set=new Set(), add=u=>(equipment[u]||[]).forEach(w=>set.add(w));
@@ -19,8 +21,9 @@
     const count=id=>n(counts[id]), variance=n(a.MaxResourceVariance);
     const sold=new Set(Object.entries(a).filter(([k])=>/^SellResource\d+$/.test(k)).map(([,v])=>v));
     const maximum=(resource,key)=>sold.has(resource)?variance:n(a[key])+variance;
+    const own=(resource,key)=>a[ownMaximums[resource]]!=null?ownMaximums[resource]:key;
     const stockRows=Object.entries(stacks).map(([resource,stack])=>{
-      const field={Wood:'MaxWood',Stone:'MaxStone',Wheat:'MaxFood',Beer:'MaxBeer'}[resource]||'MaxResourceOther';
+      const field=own(resource,{Wood:'MaxWood',Stone:'MaxStone',Wheat:'MaxFood',Beer:'MaxBeer'}[resource]||'MaxResourceOther');
       const amount=maximum(resource,field);return {resource,amount,stack,slots:Math.ceil(amount/stack),field};
     });
     const farms=new Set(Array.from({length:8},(_,i)=>a['Farm'+(i+1)]));
@@ -36,7 +39,7 @@
     if(count(84))produced.add('IronArmors');if(count(85))produced.add('LeatherArmors');
     const bought=recruitmentWeapons(a);
     const weaponRows=weapons.filter(w=>produced.has(w)||(bought.has(w)&&n(a.TradeAmountEquipment)>0)).map(resource=>{
-      const production=produced.has(resource)?n(a.MaxEquipment):0;
+      const production=produced.has(resource)?n(a[own(resource,'MaxEquipment')]):0;
       const purchase=bought.has(resource)?n(a.TradeAmountEquipment):0;
       const amount=sold.has(resource)?variance:Math.max(production,purchase)+variance;
       return {resource,amount,stack:5,slots:Math.ceil(amount/5),produced:produced.has(resource),bought:purchase>0};

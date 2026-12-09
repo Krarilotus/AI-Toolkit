@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.14.6 - 2026-12-09
+
+### Changed
+
+- The UCP theme is the theme of anyone who hasn't chosen one. The plain
+  Default theme stays selectable and is used when a theme can't load.
+- The theme menu is under View instead of Edit.
+- Character editor: "Building share after breach" sits under "Building share" in
+  the siege fields, the share it keeps after a breach.
+- Character editor: a One column switch above the fields shows them as one
+  list, the way AIC files hold them, at every window width. The editor
+  remembers the choice.
+- Character editor: when the four Weighted roles shares of a strength don't
+  total 100, "Scale to 100" under the warning scales them to 100 in whole
+  numbers, keeping their proportions (100/94/0/0 becomes 52/48/0/0).
+- Character editor: "Building share" shows below its field what the number
+  means, for example "Buildings 25 % · walls 50 % · towers and gatehouses
+  25 %" at 2, and its help lists the building share of common values.
+- Character editor: AIC Tactics' own storage maximums for hops, iron, pitch
+  and each weapon and armour sit under "Max Resource Other" and "Max
+  Equipment"; an empty one uses that field. Storage planning follows them.
+- Character editor: "Show unavailable fields" beside One column shows the
+  fields another setting leaves unused, greyed and locked. Hovering or
+  focusing one says which setting uses it, for example "Used when “Raid
+  targeting rule” is not Native." The editor remembers the choice.
+
+### Fixed
+
+- UCP theme: the scrollbar's hook reaches the top and the bottom of the bar,
+  and the chain runs from the top down to the hook.
+- Character editor, UCP theme: the sidebar's scrollbar sits beside the cards
+  without a dark strip, and the population steps move under their label
+  when both don't fit on one line, so they are never cut off.
+- UCP theme: every checkbox's box sits on the middle of its label, as in the
+  UCP3 GUI. The Compare view switch loses its extra frame and looks like the
+  other checkboxes.
+
 ## 0.14.5 - 2026-12-07
 
 ### Fixed

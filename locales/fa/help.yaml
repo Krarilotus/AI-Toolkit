@@ -175,9 +175,24 @@ MaxStone: حداکثر ذخیرهٔ سنگ؛ ResourceVariance نیز به این
 MaxResourceOther: |-
   حداکثر ذخیرهٔ آهن، قیر، رازک و آرد؛ ResourceVariance نیز به سقف اضافه می‌شود.
   این مقدار برای هر نوع جداگانه است، نه مجموع آن‌ها.
+
+  یک فیلد AIC Tactics می‌تواند برای رازک، آهن یا قیر سقف جداگانه تعیین کند.
 MaxEquipment: |-
   حداکثر ذخیرهٔ سلاح و زره؛ ResourceVariance نیز به سقف اضافه می‌شود.
   این مقدار برای هر نوع جداگانه است، نه مجموع آن‌ها.
+
+  یک فیلد AIC Tactics می‌تواند برای یک سلاح یا زره خاص سقف جداگانه تعیین کند.
+AICTactics_MaxHops: بیشترین ذخیرهٔ رازک این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxIron: بیشترین ذخیرهٔ آهن این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxPitch: بیشترین ذخیرهٔ قیر این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxResourceOther اعمال می‌شود.
+AICTactics_MaxBows: بیشترین ذخیرهٔ کمان این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxCrossbows: بیشترین ذخیرهٔ کمان زنبورکی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxSpears: بیشترین ذخیرهٔ نیزه این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxPikes: بیشترین ذخیرهٔ نیزهٔ بلند این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxMaces: بیشترین ذخیرهٔ گرز این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxSwords: بیشترین ذخیرهٔ شمشیر این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxLeatherArmor: بیشترین ذخیرهٔ زره چرمی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
+AICTactics_MaxMetalArmor: بیشترین ذخیرهٔ زره آهنی این هوش مصنوعی. مازاد بر این مقدار به‌علاوهٔ MaxResourceVariance را می‌فروشد. اگر خالی باشد، MaxEquipment اعمال می‌شود.
 MaxBeer: حداکثر ذخیرهٔ آبجو؛ ResourceVariance نیز به این سقف افزوده می‌شود.
 MaxResourceVariance: مقدار انحراف مجاز از هر یک از سقف‌های Max[Resource].
 RecruitGoldThreshold: حداقل طلایی که هوش مصنوعی باید داشته باشد تا سربازگیری را آغاز کند.
@@ -854,7 +869,9 @@ AICTactics_SiegeScreenExtraGroups: دفاع محاصره را هنگام کار 
 AICTactics_SiegeTowerCrew: آیا نیروهای دفاع محاصره سوار برج‌های محاصرهٔ این هوش مصنوعی به سوی دیوار شوند. نیازمند برج‌های قابل صعود در Improved Siegeengines است.
 AICTactics_SiegeTowerCrew_true: نیروهای دفاع محاصره سوار برج‌های محاصره‌ای می‌شوند که به سوی دیوار می‌روند.
 AICTactics_SiegeTowerCrew_false: سوار شدن معمول بازی.
-AICTactics_BuildingParts: در یورش به دیوار، از هر 6 + N هدف، 4 دیوار، 2 برج یا دروازه و N ساختمان است. پس از رخنه، همهٔ گروه‌های حمله جز ذخیره به سوی لرد می‌روند.
+AICTactics_BuildingParts: |-
+  در یورش به دیوار، از هر 6 + N هدف، 4 دیوار، 2 برج یا دروازه و N ساختمان است. پس از رخنه، همهٔ گروه‌های حمله جز ذخیره به سوی لرد می‌روند.
+  0 = 0٪، 1 = 14٪، 2 = 25٪، 3 = 33٪، 6 = 50٪، 10 = 63٪، 18 = 75٪، 24 = 80٪ ساختمان.
 ImprovedSiegeEngines_AILogic: آیا Improved Siegeengines مهندسان، چادرها، منجنیق‌ها، منجنیق‌های وزنه‌دار، سپرها و برج‌های محاصرهٔ این هوش مصنوعی را هدایت کند.
 ImprovedSiegeEngines_AILogic_true: گزینه‌های ماژول تصمیم می‌گیرند.
 ImprovedSiegeEngines_AILogic_false: این هوش مصنوعی از منطق محاصرهٔ خود بازی استفاده می‌کند.

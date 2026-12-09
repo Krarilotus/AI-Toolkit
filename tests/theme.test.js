@@ -219,10 +219,10 @@ test('UCP keeps dark shell tokens distinct from framed paper and original reorde
   }
   const css = fs.readFileSync(path.join(__dirname, '../src/css/theme-components.css'), 'utf8');
   assert.match(css, /var\(--step-arrow\) center \/ auto no-repeat/);
-  assert.match(css, /scrollbar-track-piece:start:vertical/);
+  assert.match(css, /scrollbar-track:vertical/);
   assert.match(css, /scrollbar-thumb:vertical/);
-  assert.match(css, /border-bottom: calc\(var\(--component-scrollbar-cap-height\) \/ 2\)/);
-  assert.match(css, /background: var\(--texture-scroll-thumb\) center \/ auto no-repeat/);
+  assert.match(css, /calc\(100% - var\(--scroll-progress\) \* \(100% - var\(--component-scrollbar-cap-height\)\)\)/);
+  assert.match(css, /background: var\(--texture-scroll-thumb\) center calc\(var\(--scroll-progress\) \* 100%\) \/ auto no-repeat/);
   assert.doesNotMatch(css, /var\(--texture-scroll-thumb\), var\(--texture-scroll-track\)/);
   assert.doesNotMatch(css, /radial-gradient\(40% 100%/);
   assert.doesNotMatch(css, /html\[data-theme=["']ucp/);

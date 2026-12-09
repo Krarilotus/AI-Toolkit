@@ -54,7 +54,12 @@ problem_invalid: AIC Tactics не принимает это значение.
 problem_not_saved: Это изменение недопустимо и не сохраняется.
 problem_needs: Нужно «{{value}}» в «{{field}}».
 problem_needs_other: Нужно правило, отличное от «{{value}}», в «{{field}}», или здесь стандартное значение.
+used_when: Действует, когда «{{field}}» — {{value}}.
+used_when_not: Действует, когда «{{field}}» — не {{value}}.
+used_depending: Зависит от «{{field}}».
 problem_total: С ролями с весами четыре доли при этой силе должны давать 100, а не {{total}}.
+scale_shares_to_100: Привести к 100
+building_parts_shares: Здания {{buildings}} % · стены {{walls}} % · башни и барбаканы {{towers}} %
 problem_implicit_weighted: Доля вылазки больше 0 переводит этого лорда на роли с весами.
 problem_conflict: Противоречит «{{field}}»; верните одно из них к стандартному значению.
 problem_provocation_unused: Без «После провокации», «Последний нападавший» или строки «Угроза замку» не действует; допустимы только стандартные значения.

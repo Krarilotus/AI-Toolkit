@@ -133,12 +133,19 @@ MinimumGoodsRequiredAfterTrade: >-
 DoubleRationsFoodThreshold: Elma, peynir, et ve ekmeğin toplamı bu eşiği aştığında yapay zekâ çift tayın verir.
 MaxWood: En fazla odun miktarı; MaxResourceVariance buna eklenir.
 MaxStone: En fazla taş miktarı; MaxResourceVariance buna eklenir.
-MaxResourceOther: >-
-  En fazla demir, zift, şerbetçi otu ve un miktarı; MaxResourceVariance buna eklenir. Toplam miktara değil,
-  her kaynağa ayrı uygulanır.
-MaxEquipment: >-
-  Her silah ve zırh türünün en fazla miktarı; MaxResourceVariance buna eklenir. Toplam miktara değil, her türe
-  ayrı uygulanır.
+MaxResourceOther: En fazla demir, zift, şerbetçi otu ve un miktarı; MaxResourceVariance buna eklenir. Toplam miktara değil, her kaynağa ayrı uygulanır. Bir AIC Tactics alanı şerbetçiotu, demir veya zift için bunun yerine geçebilir.
+MaxEquipment: Her silah ve zırh türünün en fazla miktarı; MaxResourceVariance buna eklenir. Toplam miktara değil, her türe ayrı uygulanır. Bir AIC Tactics alanı tek bir silah veya zırh türü için bunun yerine geçebilir.
+AICTactics_MaxHops: Bu yapay zekânın en fazla şerbetçiotu stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxResourceOther geçerlidir.
+AICTactics_MaxIron: Bu yapay zekânın en fazla demir stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxResourceOther geçerlidir.
+AICTactics_MaxPitch: Bu yapay zekânın en fazla zift stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxResourceOther geçerlidir.
+AICTactics_MaxBows: Bu yapay zekânın en fazla yay stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxCrossbows: Bu yapay zekânın en fazla arbalet stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxSpears: Bu yapay zekânın en fazla mızrak stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxPikes: Bu yapay zekânın en fazla kargı stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxMaces: Bu yapay zekânın en fazla gürz stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxSwords: Bu yapay zekânın en fazla kılıç stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxLeatherArmor: Bu yapay zekânın en fazla deri zırh stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
+AICTactics_MaxMetalArmor: Bu yapay zekânın en fazla demir zırh stoku. Bu değer artı MaxResourceVariance üstünü satar. Boşsa MaxEquipment geçerlidir.
 MaxBeer: En fazla bira miktarı; MaxResourceVariance buna eklenir.
 MaxResourceVariance: Kaynakların herhangi bir en yüksek miktar sınırı üzerinde izin verilen sapma.
 RecruitGoldThreshold: Birim toplamadan önce gereken en az altın miktarı.
@@ -816,7 +823,9 @@ AICTactics_SiegeScreenExtraGroups: Araçlar çalışırken ayrı araçları koru
 AICTactics_SiegeTowerCrew: Kuşatma savunması askerlerinin sura giden kuşatma kulelerine binip binmeyeceği. Improved Siegeengines içinde tırmanılabilir kule gerekir.
 AICTactics_SiegeTowerCrew_true: Kuşatma savunması askerleri sura ilerleyen kuşatma kulelerine biner.
 AICTactics_SiegeTowerCrew_false: Standart kuleye binme.
-AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
+AICTactics_BuildingParts: |-
+  Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Gedikten sonra yedek dışındaki tüm saldırı grupları lorda yönelir.
+  0 = %0, 1 = %14, 2 = %25, 3 = %33, 6 = %50, 10 = %63, 18 = %75, 24 = %80 bina.
 ImprovedSiegeEngines_AILogic: Improved Siegeengines bu yapay zekânın mühendislerini, çadırlarını, mancınıklarını, trebuşelerini, kalkanlarını ve kuşatma kulelerini yönetir mi.
 ImprovedSiegeEngines_AILogic_true: Modülün seçenekleri karar verir.
 ImprovedSiegeEngines_AILogic_false: Bu yapay zekâ oyunun kendi kuşatma mantığını kullanır.

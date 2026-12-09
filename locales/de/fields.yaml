@@ -65,6 +65,17 @@ MaxWood: Max. Holz
 MaxStone: Max. Stein
 MaxResourceOther: Max. sonstige Rohstoffe
 MaxEquipment: Max. Ausrüstung
+AICTactics_MaxHops: Max. Hopfen
+AICTactics_MaxIron: Max. Eisen
+AICTactics_MaxPitch: Max. Pech
+AICTactics_MaxBows: Max. Bögen
+AICTactics_MaxCrossbows: Max. Armbrüste
+AICTactics_MaxSpears: Max. Lanzen
+AICTactics_MaxPikes: Max. Piken
+AICTactics_MaxMaces: Max. Streitkolben
+AICTactics_MaxSwords: Max. Schwerter
+AICTactics_MaxLeatherArmor: Max. Lederharnische
+AICTactics_MaxMetalArmor: Max. eiserne Rüstungen
 MaxBeer: Max. Bier
 MaxResourceVariance: Vorratstoleranz
 RecruitGoldThreshold: Goldschwelle für Rekrutierung
