@@ -7,6 +7,8 @@
 - The UCP theme is the theme of anyone who hasn't chosen one. The plain
   Default theme stays selectable and is used when a theme can't load.
 - The theme menu is under View instead of Edit.
+- Character editor: "Building share after breach" sits under "Building share" in
+  the siege fields, the share it keeps after a breach.
 
 ## 0.14.5 - 2026-12-07
 

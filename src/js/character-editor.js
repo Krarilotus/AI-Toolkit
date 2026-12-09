@@ -1324,6 +1324,8 @@ const optionalCharacterFields = {
   LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
   AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting },
+  // It keeps the building share after a breach, so it sits under it.
+  AICTactics_LordHuntBreachBuildings: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], absent: false },
   ImprovedSiegeEngines_AILogic: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: true },
   ImprovedSiegeEngines_DefensiveCrews: {
     after: "DefSiegeEngineBuildDelay", values: [true, false], vanilla: false, absent: true,
@@ -1365,7 +1367,6 @@ const optionalCharacterFields = {
   AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], absent: "HidingCastle", ...lordHunt },
   AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...launcherSetting },
   AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, absent: 50, ...lordHunt },
-  AICTactics_LordHuntBreachBuildings: { topic: "LordHunt", after: "TargetChoice", values: [true, false], absent: false },
   AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, absent: 1000, ...allyGoods },
