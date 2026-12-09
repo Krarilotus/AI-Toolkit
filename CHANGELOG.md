@@ -10,6 +10,11 @@
 - Character editor: "Building share after breach" sits under "Building share" in
   the siege fields, the share it keeps after a breach.
 
+### Fixed
+
+- UCP theme: the scrollbar's hook reaches the top and the bottom of the bar,
+  and the chain runs from the top down to the hook.
+
 ## 0.14.5 - 2026-12-07
 
 ### Fixed

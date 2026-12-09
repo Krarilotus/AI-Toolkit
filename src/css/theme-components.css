@@ -353,25 +353,33 @@ html[data-themed-range="true"] input[type="range"]::-webkit-slider-runnable-trac
 }
 html[data-themed-range="true"] input[type="range"]::-webkit-slider-thumb { appearance: none; width: 12px; height: 20px; margin-top: -4px; border: 0; border-radius: 0; background: transparent var(--texture-range-thumb) center / 9px 20px no-repeat; }
 html[data-themed-range="true"] input[type="range"]::-webkit-slider-thumb:active { background-image: var(--texture-range-thumb-active); }
-/* UCP website paint rule: links and hook occupy separate areas. A native start
-   track ends at the thumb CENTER, so painting links on the thumb would duplicate
-   them. Reserve half the centered hook on the track; keep the native hit target. */
+/* UCP website paint rule: the chain runs from the top of the track to the hook,
+   and the hook travels from the top to the bottom of the track. The native
+   thumb keeps the hit target; its length follows the visible share, so the
+   hook sits in it at the scroll progress. The chain is painted on the whole
+   track and ends where the hook starts: the same progress of the track
+   less the hook. */
+@property --scroll-progress { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes scroll-progress { to { --scroll-progress: 1; } }
 html[data-themed-scrollbars="true"] * { scrollbar-width: auto; scrollbar-color: auto; }
+html[data-themed-scrollbars="true"] [data-scrolled] { animation: scroll-progress linear both; animation-timeline: scroll(self); }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar { width: var(--component-scrollbar-width); height: var(--component-scrollbar-horizontal-height); background: transparent; }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track-piece,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-thumb,
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-corner { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track-piece:start:vertical {
-  background: var(--texture-scroll-track) center bottom / auto repeat-y;
-  border-bottom: calc(var(--component-scrollbar-cap-height) / 2) solid transparent;
-  background-origin: padding-box;
-  background-clip: padding-box;
+/* Chromium paints no mask or clip-path on scrollbar parts; the border-image
+   middle is what can end at a share of the track. It is 7px wide, the chain's
+   width, and fits whole links. */
+html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track:vertical {
+  border-image: var(--texture-scroll-track) 0 fill
+    / 0 calc(50% - 3.5px) calc(100% - var(--scroll-progress) * (100% - var(--component-scrollbar-cap-height)))
+    / 0 stretch round;
 }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-thumb:vertical {
   min-height: var(--component-scrollbar-cap-height);
-  background: var(--texture-scroll-thumb) center / auto no-repeat;
+  background: var(--texture-scroll-thumb) center calc(var(--scroll-progress) * 100%) / auto no-repeat;
 }
 html[data-themed-scrollbars="true"] *::-webkit-scrollbar-track:horizontal {
   border: 0 solid transparent; border-top-width: 2px;
@@ -428,6 +436,8 @@ html :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   html *, html *::before, html *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+  /* The scrollbar's progress follows the scroll itself. */
+  html [data-scrolled] { animation-duration: auto !important; }
 }
 
 }

@@ -66,7 +66,12 @@
     let generation = 0;
     let initialized;
     let allowedNames;
-    if (document) windows.add(environment);
+    // A scroll container gets the scrollbar's progress animation from its
+    // first scroll on; one on every element would slow every style pass.
+    const markScrolled = target => target.addEventListener?.('scroll', event => {
+      if (event.target.nodeType === 1 && !event.target.hasAttribute('data-scrolled')) event.target.setAttribute('data-scrolled', '');
+    }, { capture: true, passive: true });
+    if (document) { windows.add(environment); markScrolled(document); }
 
     async function read(url, type) {
       const response = await environment.fetch(url);
@@ -169,6 +174,7 @@
     function attachWindow(win) {
       if (!win?.document || windows.has(win)) return;
       windows.add(win);
+      markScrolled(win.document);
       const link = win.document.createElement('link');
       link.rel = 'stylesheet';
       link.href = new URL('css/theme-detached.css', scriptBase).href;
