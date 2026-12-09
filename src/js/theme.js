@@ -13,6 +13,8 @@
   const SLOTS = Object.freeze(['control', 'controlHover', 'controlPressed', 'panel', 'panelSurface', 'ornament', 'checkbox', 'checkboxChecked', 'sidebar', 'backdrop', "tab", "tabActive", "input", "value", "dropdown", "outline", "rangeTrack", "rangeStart", "rangeEnd", "rangeThumb", "rangeThumbActive", "scrollTrack", "scrollThumb", "moveUp", "moveUpHover", "moveUpPressed", "moveDown", "moveDownHover", "moveDownPressed", "add", "addHover", "remove", "removeHover"]);
   const IDENTIFIER = /^[a-z][a-z0-9-]{0,47}$/;
   const STORAGE_KEY = 'ai-toolkit-theme';
+  // The theme a user who never chose one gets.
+  const PREFERRED = 'ucp';
   const hyphenate = value => value.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
 
   /** Validate the intentionally small manifest; token interpretation belongs to Style Dictionary. */
@@ -179,16 +181,16 @@
       if (initialized) return initialized;
       initialized = (async () => {
         const bridge = environment.electronAPI;
-        let preference = 'default';
+        let preference = PREFERRED;
         try { preference = environment.localStorage?.getItem(STORAGE_KEY) || preference; } catch (_) { /* Storage optional. */ }
         try {
           const settings = await bridge?.getInterfaceSettings?.();
           preference = settings?.theme || preference;
           await refresh();
         } catch (error) { environment.console?.warn('Theme settings unavailable:', error); }
-        bridge?.onThemeChanged?.(value => apply(typeof value === 'string' ? value : value?.theme || 'default').catch(error => environment.console?.warn('Theme switch failed:', error)));
+        bridge?.onThemeChanged?.(value => apply(typeof value === 'string' ? value : value?.theme || PREFERRED).catch(error => environment.console?.warn('Theme switch failed:', error)));
         environment.addEventListener?.('storage', event => {
-          if (!bridge?.setTheme && event.key === STORAGE_KEY) apply(event.newValue || 'default').catch(() => {});
+          if (!bridge?.setTheme && event.key === STORAGE_KEY) apply(event.newValue || PREFERRED).catch(() => {});
         });
         try { await apply(preference); }
         catch (error) { environment.console?.warn('Theme unavailable; using Default:', error); await apply('default'); }
