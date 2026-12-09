@@ -21,6 +21,10 @@
 - Character editor: AIC Tactics' own storage maximums for hops, iron, pitch
   and each weapon and armour sit under "Max Resource Other" and "Max
   Equipment"; an empty one uses that field. Storage planning follows them.
+- Character editor: "Show unavailable fields" beside One column shows the
+  fields another setting leaves unused, greyed and locked. Hovering or
+  focusing one says which setting uses it, for example "Used when “Raid
+  targeting rule” is not Native." The editor remembers the choice.
 
 ### Fixed
 

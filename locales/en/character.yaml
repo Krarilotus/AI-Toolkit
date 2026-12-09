@@ -54,6 +54,9 @@ problem_invalid: AIC Tactics does not accept this value.
 problem_not_saved: This edit is invalid and is not saved.
 problem_needs: Needs {{value}} in “{{field}}”.
 problem_needs_other: Needs a rule other than {{value}} in “{{field}}”, or the vanilla value here.
+used_when: Used when “{{field}}” is {{value}}.
+used_when_not: Used when “{{field}}” is not {{value}}.
+used_depending: Used depending on “{{field}}”.
 problem_total: With Weighted roles, the four shares at this strength must total 100, not {{total}}.
 scale_shares_to_100: Scale to 100
 building_parts_shares: Buildings {{buildings}} % · walls {{walls}} % · towers and gatehouses {{towers}} %

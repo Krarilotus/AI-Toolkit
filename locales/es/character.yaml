@@ -54,6 +54,9 @@ problem_invalid: AIC Tactics no acepta este valor.
 problem_not_saved: Este cambio no es válido y no se guarda.
 problem_needs: Requiere {{value}} en «{{field}}».
 problem_needs_other: Requiere una regla distinta de {{value}} en «{{field}}», o aquí el valor original.
+used_when: Se usa cuando «{{field}}» es {{value}}.
+used_when_not: Se usa cuando «{{field}}» no es {{value}}.
+used_depending: Se usa según «{{field}}».
 problem_total: Con Roles ponderados, las cuatro cuotas de esta fuerza deben sumar 100, no {{total}}.
 scale_shares_to_100: Ajustar a 100
 building_parts_shares: Edificios {{buildings}} % · murallas {{walls}} % · torres y cuerpos de guardia {{towers}} %

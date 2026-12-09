@@ -582,7 +582,7 @@ function buildForm(obj, container) {
     return sec;
   }
 
-  fields.forEach(({ key, value, parent, path }) => {
+  fields.forEach(({ key, value, parent, path, unavailable }) => {
 
     if (!pluginSwitches.toggleOx && path.includes("AIOx")) return;
     if (!pluginSwitches.toggleRun && path.includes("RunningUnits")) return;
@@ -604,6 +604,7 @@ function buildForm(obj, container) {
       ? createUnitTile(key, value, parent) : createField(key, value, parent);
     if (!field) return;
     field.dataset.path = path;
+    if (unavailable) markUnavailable(field, optionalCharacterFields[key].uses);
 
     if (activeGroupBreaks.includes(key)) {
       field.classList.add("sectionDivider");
@@ -1256,7 +1257,8 @@ function validRaidFocus(value) {
 // as the default, and entering it or nothing removes the key.
 // `shownWhen(record)` tells whether the reader uses the field in the record
 // holding it. An unused field is shown only while the file holds a value, and
-// a change that turns it off removes its value.
+// a change that turns it off removes its value. `uses` says what shownWhen
+// reads, for the notice of a field shown while unused (see usedWhen).
 // `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
 // the AIC Tactics section under that topic. AIC Tactics fields without one
 // change how their stock field is read and stay beside it.
@@ -1269,21 +1271,29 @@ const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
+// A field used while `field` of its record holds one of `is`, or none of
+// `not`; a missing `field` counts as `absent`. `test` replaces that check when
+// more decides it, and without `is` or `not` the notice names only the field.
+// `name` labels `field` when it differs from the key.
+const usedWhen = (field, { is, not, absent, test, name = field }) => ({
+  uses: { name, is, not },
+  shownWhen: test ?? (owner => is ? is.includes(owner[field] ?? absent) : !not.includes(owner[field] ?? absent))
+});
 const policyProvocation = { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
-  shownWhen: policy => policy.Choice === "LastAggressor",
+  ...usedWhen("Choice", { is: ["LastAggressor"], name: "AttackTargetPolicy_Choice" }),
   hint: "character:uses_provocation_rules", parts: provocationParts(true) };
 // A missing value of these fields takes the launcher's option. AIC Tactics
 // options hidden in the launcher keep their default, given as `absent`.
 const launcherSetting = { launcher: true };
-const unlessOff = (key, off) => ({ shownWhen: aic => aic[key] !== off });
+const unlessOff = (key, off) => usedWhen(key, { not: [off] });
 const patrolGroups = unlessOff("AICTactics_PatrolMode", "Vanilla");
 const siegeScreen = unlessOff("AICTactics_SiegeScreen", "Native");
 const lordHunt = unlessOff("AICTactics_LordHuntRetarget", false);
 const allyRelief = unlessOff("AICTactics_AllyRelief", false);
 const allyGoods = unlessOff("AICTactics_AllyGoods", false);
 const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
-const weightedRoles = { shownWhen: recruitWeighted };
-const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
+const weightedRoles = usedWhen("RecruitPolicy", { is: ["WeightedRoles"], test: recruitWeighted });
+const raidRule = usedWhen("RaidTargetPolicy", { not: ["Native"], absent: "Native" });
 const storageMaximums = (goods, fallback) => Object.fromEntries(goods.map(good =>
   [`AICTactics_Max${good}`, { after: fallback, fallback, min: 0, max: 2147483647 }]));
 const optionalCharacterFields = {
@@ -1317,7 +1327,7 @@ const optionalCharacterFields = {
   // `rest` shows what the percentages leave to any building.
   RaidFocus: {
     topic: "Raids", after: "RaidUnitsBase", values: ["Any", ...raidFocusCategories], absent: "Any", validate: validRaidFocus,
-    shownWhen: aic => !["Native", "NearestReachable"].includes(raidPolicy(aic)),
+    ...usedWhen("RaidTargetPolicy", { not: ["Native", "NearestReachable"], absent: "Native" }),
     record: "character:percentages", initial: Object.fromEntries(raidFocusCategories.map(key => [key, 0])), rest: "RaidFocus_Rest",
     parts: raidFocusCategories.map(key => ({ key, name: `RaidFocus_${key}`, min: 0, max: 100, initial: 0, optional: true }))
   },
@@ -1367,13 +1377,15 @@ const optionalCharacterFields = {
   },
   AttackTargetCommitment: {
     after: "TargetChoice", values: targetCommitments, vanilla: "Default", folded: true,
-    shownWhen: aic => !commitmentInTargetPolicy(aic)
+    ...usedWhen("AttackTargetPolicy", { test: aic => !commitmentInTargetPolicy(aic) })
   },
   AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
   ProvocationRules: {
     topic: "Attacks", after: "TargetChoice", validate: validProvocationRules, record: "character:custom",
     initial: provocationDefaults, parts: provocationParts(false),
-    shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
+    ...usedWhen("AttackActivation", {
+      test: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
+    })
   },
   AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
   AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], absent: "HidingCastle", ...lordHunt },
@@ -1440,6 +1452,8 @@ function isOptionalCharacterPath(path, key) {
 }
 
 const optionalFieldShown = (spec, owner) => !spec.shownWhen || spec.shownWhen(owner) || owner[spec.key] != null;
+// The "Show unavailable fields" switch: unused fields are shown too, greyed.
+let showUnavailableFields = false;
 const fieldsInUse = (specs, owner) => new Map(specs.filter(spec => spec.shownWhen).map(spec => [spec.key, spec.shownWhen(owner)]));
 
 // After a change of `owner`: removes the values that are no longer used in
@@ -1457,11 +1471,36 @@ function placeOptionalCharacterFields(flat) {
   return flat.flatMap(row => {
     const prefix = row.path.slice(0, -row.key.length);
     const fields = optionalCharacterSpecs
-      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent)
-        && !(spec.folded && targetState(row.parent)))
-      .map(({ key }) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
+      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key)
+        && (showUnavailableFields || optionalFieldShown(spec, row.parent)) && !(spec.folded && targetState(row.parent)))
+      .map(spec => ({ key: spec.key, value: row.parent[spec.key], parent: row.parent, path: prefix + spec.key,
+        unavailable: !optionalFieldShown(spec, row.parent) }));
     return [row, ...fields];
   });
+}
+
+// What a field shown while unused waits for, from its `uses`, in the
+// current language.
+function usedWhenNotice({ name, is, not }) {
+  const field = characterFieldLabel(name);
+  const values = is ?? not;
+  if (!values) return trCharacter("character:used_depending", { field });
+  const spec = optionalCharacterFields[name];
+  const label = value => trCharacter(choiceLabel(spec?.values?.includes(value) ? spec : { values: [value] }, value), { defaultValue: String(value) });
+  const value = new Intl.ListFormat(globalThis.toolkitI18n.engine.language, { type: "disjunction" }).format(values.map(label));
+  return trCharacter(is ? "character:used_when" : "character:used_when_not", { field, value });
+}
+
+// An unused field: greyed and not editable, its notice shown on hover and
+// keyboard focus.
+function markUnavailable(row, uses) {
+  row.classList.add("characterUnavailable");
+  row.tabIndex = 0;
+  for (const control of row.querySelectorAll("input, select, textarea, button")) control.disabled = true;
+  const notice = document.createElement("p");
+  notice.className = "characterSubvalueHint";
+  globalThis.toolkitI18n.bindText(notice, () => usedWhenNotice(uses));
+  row.appendChild(notice);
 }
 
 function optionalCharacterValueValid(field, value) {
@@ -1752,7 +1791,8 @@ function fillRecordBody(body, spec, owner, changed) {
     body.appendChild(restRow(spec.rest, body));
     body.oninput();
   }
-  if (missing.length === 0) return;
+  const unavailable = showUnavailableFields ? spec.parts.filter(part => part.optional && !optionalFieldShown(part, owner)) : [];
+  if (missing.length + unavailable.length === 0) return;
   const add = document.createElement("select");
   add.className = "characterSubvalueAdd";
   add.dataset.i18nAttrs = "aria-label=character:add_value";
@@ -1763,6 +1803,12 @@ function fillRecordBody(body, spec, owner, changed) {
   for (const part of missing) {
     const option = new Option(characterFieldLabel(part.name), part.key);
     option.dataset.i18n = `fields:${part.name}`;
+    add.appendChild(option);
+  }
+  for (const part of unavailable) {
+    const option = new Option("", part.key);
+    option.disabled = true;
+    globalThis.toolkitI18n.bindText(option, () => `${characterFieldLabel(part.name)} – ${usedWhenNotice(part.uses)}`);
     add.appendChild(option);
   }
   add.onchange = () => {
@@ -2637,6 +2683,14 @@ showOneColumn();
 oneColumn.addEventListener("change", () => {
   showOneColumn();
   try { window.localStorage.setItem("character-one-column", oneColumn.checked ? "on" : "off"); } catch {}
+});
+const unavailableFields = document.getElementById("characterUnavailableFields");
+try { unavailableFields.checked = window.localStorage.getItem("character-unavailable-fields") === "on"; } catch {}
+showUnavailableFields = unavailableFields.checked;
+unavailableFields.addEventListener("change", () => {
+  showUnavailableFields = unavailableFields.checked;
+  renderInPlace();
+  try { window.localStorage.setItem("character-unavailable-fields", unavailableFields.checked ? "on" : "off"); } catch {}
 });
 
 // The plugin switches belong to the active character.

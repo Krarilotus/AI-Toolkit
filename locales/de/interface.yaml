@@ -27,6 +27,7 @@ save_character: Charakter speichern
 save_as: Speichern unter
 compare_view: Vergleichsansicht
 one_column: Eine Spalte
+show_unavailable_fields: Nicht verfügbare Felder zeigen
 show_up_to_three_characters_side_by_side: Bis zu drei Charaktere nebeneinander zeigen
 add_character: Charakter hinzufügen
 choose_a_character: Charakter wählen

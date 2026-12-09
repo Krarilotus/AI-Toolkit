@@ -801,7 +801,7 @@ button:disabled { cursor: default; }
 }
 
 :is(.characterApp, .castleApp, .ucpLibraryApp, .aiContentApp, .ucpCreateDialog)
-  :is(button, input, select, textarea, summary):focus-visible {
+  :is(button, input, select, textarea, summary, .characterUnavailable):focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -2160,6 +2160,9 @@ html.dockResizing * { user-select: none !important; }
 .characterSubvalueHint { margin: 4px 0; color: var(--text-muted); font-size: 1.2rem; font-style: italic; }
 #characterWorkspace .field > .characterSubvalueHint { grid-column: 1 / -1; margin-top: 0; }
 #characterWorkspace .field > .characterSubvalueHint:empty { display: none; }
+/* A field shown while unused; its select greys through select:disabled. */
+#characterWorkspace .field.characterUnavailable > :is(span, input, textarea) { opacity: .55; }
+#characterWorkspace .field.characterUnavailable:not(:hover, :focus-within) > .characterSubvalueHint { display: none; }
 #characterWorkspace .characterFieldProblem { grid-column: 1 / -1; margin: 0 0 4px; color: var(--danger); font-size: 1.2rem; white-space: normal; }
 #characterWorkspace .characterFieldProblem.characterFieldNote { color: var(--text-muted); }
 /* Compare view: a label column, then one column per character. Each

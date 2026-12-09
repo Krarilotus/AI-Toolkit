@@ -27,6 +27,7 @@ save_character: Save character
 save_as: Save as
 compare_view: Compare view
 one_column: One column
+show_unavailable_fields: Show unavailable fields
 show_up_to_three_characters_side_by_side: Show up to three characters side by side
 add_character: Add character
 choose_a_character: Choose a character

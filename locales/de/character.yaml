@@ -54,6 +54,9 @@ problem_invalid: AIC Tactics nimmt diesen Wert nicht an.
 problem_not_saved: Diese Änderung ist ungültig und wird nicht gespeichert.
 problem_needs: Braucht {{value}} in „{{field}}“.
 problem_needs_other: Braucht eine andere Regel als {{value}} in „{{field}}“ oder hier den Vanilla-Wert.
+used_when: Gilt, wenn „{{field}}“ {{value}} ist.
+used_when_not: Gilt, wenn „{{field}}“ nicht {{value}} ist.
+used_depending: Gilt je nach „{{field}}“.
 problem_total: Mit Gewichteten Rollen müssen die vier Anteile bei dieser Stärke 100 ergeben, nicht {{total}}.
 scale_shares_to_100: Auf 100 umrechnen
 building_parts_shares: Gebäude {{buildings}} % · Mauern {{walls}} % · Türme und Torhäuser {{towers}} %

@@ -54,6 +54,9 @@ problem_invalid: Az AIC Tactics nem fogadja el ezt az értéket.
 problem_not_saved: Ez a módosítás érvénytelen, és nem kerül mentésre.
 problem_needs: A(z) „{{field}}” mezőben {{value}} kell.
 problem_needs_other: A(z) „{{field}}” mezőben {{value}} helyett más szabály kell, vagy itt az eredeti érték.
+used_when: Akkor érvényes, ha a(z) „{{field}}” értéke {{value}}.
+used_when_not: Akkor érvényes, ha a(z) „{{field}}” értéke nem {{value}}.
+used_depending: A(z) „{{field}}” értékétől függ.
 problem_total: Súlyozott szerepeknél a négy arány ennél az erőnél 100 kell legyen, nem {{total}}.
 scale_shares_to_100: Átszámítás 100-ra
 building_parts_shares: Épületek {{buildings}} % · falak {{walls}} % · tornyok és kapuházak {{towers}} %
