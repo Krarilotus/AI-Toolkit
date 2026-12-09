@@ -2163,15 +2163,10 @@ html.dockResizing * { user-select: none !important; }
    character's colour marks its heading and its cells. */
 .characterHeaderActions .characterCompareToggle {
   min-height: 32px;
-  padding: 5px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-3);
   color: var(--text-main);
   font: 600 1.25rem/1.25 var(--font-ui);
   cursor: pointer;
 }
-.characterHeaderActions .characterCompareToggle:has(input:checked) { border-color: var(--selected); background: var(--accent-soft); }
 #characterWorkspace .characterCompare { --compare-slot: 0px; }
 #characterWorkspace .characterCompare.characterCompareSlot { --compare-slot: 150px; }
 #characterWorkspace .characterCompare > * { width: auto; min-width: calc(200px + var(--compare-columns) * 240px + var(--compare-slot)); }

@@ -400,16 +400,20 @@ html[data-themed-scrollbars="true"] *::-webkit-scrollbar-corner {
    scroll it stays invisible, in every theme. */
 .isoViewControls::-webkit-scrollbar-track:horizontal:disabled { border-image: none; background: transparent; }
 
-/* Keep the real form control: labels, Tab, Space, checked and mixed semantics survive. */
+/* Keep the real form control: labels, Tab, Space, checked and mixed semantics survive.
+   The UCP box texture is 19px square: the box fills its lower left 12px and the
+   checked sword rises 7px above it. Those 7px overlap what sits above, so the
+   box itself centres on its label, as in the UCP3 GUI. */
 html[data-themed-checkboxes="true"] input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   display: inline-block;
   flex: 0 0 auto;
-  inline-size: 22px;
-  block-size: 22px;
-  min-inline-size: 22px;
-  min-block-size: 22px;
+  inline-size: 19px;
+  block-size: 19px;
+  min-inline-size: 19px;
+  min-block-size: 19px;
+  margin: -7px 0 0;
   padding: 0;
   border: 0;
   border-radius: 2px;
@@ -420,7 +424,8 @@ html[data-themed-checkboxes="true"] input[type="checkbox"] {
 html[data-themed-checkboxes="true"] input[type="checkbox"]:checked { background-image: var(--texture-checkbox-checked); }
 html[data-themed-checkboxes="true"] input[type="checkbox"]:indeterminate {
   background-image: linear-gradient(var(--semantic-action-selected), var(--semantic-action-selected)), var(--texture-checkbox);
-  background-size: 45% 3px, contain;
+  background-size: 8px 3px, contain;
+  background-position: 2px 11px, center;
 }
 html[data-themed-checkboxes="true"] input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 }
@@ -433,7 +438,7 @@ html :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
 .windowControl:focus-visible { outline-offset: -3px; }
 
 @media (forced-colors: active) {
-  html[data-themed-checkboxes="true"] input[type="checkbox"] { appearance: auto; background: none; }
+  html[data-themed-checkboxes="true"] input[type="checkbox"] { appearance: auto; margin: 0; background: none; }
   html[data-themed-controls="true"] button { border-image: none; border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
 }
 @media (prefers-reduced-motion: reduce) {

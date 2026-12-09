@@ -21,6 +21,9 @@
 - Character editor, UCP theme: the sidebar's scrollbar sits beside the cards
   without a dark strip, and the population steps move under their label
   when both don't fit on one line, so they are never cut off.
+- UCP theme: every checkbox's box sits on the middle of its label, as in the
+  UCP3 GUI. The Compare view switch loses its extra frame and looks like the
+  other checkboxes.
 
 ## 0.14.5 - 2026-12-07
 
