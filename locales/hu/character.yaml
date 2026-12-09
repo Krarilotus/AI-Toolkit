@@ -55,6 +55,7 @@ problem_not_saved: Ez a módosítás érvénytelen, és nem kerül mentésre.
 problem_needs: A(z) „{{field}}” mezőben {{value}} kell.
 problem_needs_other: A(z) „{{field}}” mezőben {{value}} helyett más szabály kell, vagy itt az eredeti érték.
 problem_total: Súlyozott szerepeknél a négy arány ennél az erőnél 100 kell legyen, nem {{total}}.
+scale_shares_to_100: Átszámítás 100-ra
 problem_implicit_weighted: A 0-nál nagyobb kitörési arány Súlyozott szerepekre váltja ezt a lordot.
 problem_conflict: 'Ütközik ezzel: „{{field}}”; az egyiket állítsa eredetire.'
 problem_provocation_unused: Provokáció után, Utolsó támadó vagy Vár veszélyben sor nélkül hatástalan; csak az eredeti értékek megengedettek.

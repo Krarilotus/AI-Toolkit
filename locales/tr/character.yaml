@@ -55,6 +55,7 @@ problem_not_saved: Bu değişiklik geçersiz ve kaydedilmez.
 problem_needs: “{{field}}” alanında {{value}} gerekir.
 problem_needs_other: “{{field}}” alanında {{value}} dışında bir kural ya da burada orijinal değer gerekir.
 problem_total: Ağırlıklı rollerde bu güçteki dört pay toplam 100 olmalı, {{total}} değil.
+scale_shares_to_100: 100'e ölçekle
 problem_implicit_weighted: 0'dan büyük bir çıkış payı bu lordu Ağırlıklı rollere geçirir.
 problem_conflict: “{{field}}” ile çelişir; birini orijinal değere döndürün.
 problem_provocation_unused: Kışkırtmadan sonra, Son saldıran ya da Kale tehdit altında satırı olmadan etkisizdir; yalnızca orijinal değerlere izin verilir.

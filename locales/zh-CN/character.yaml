@@ -55,6 +55,7 @@ problem_not_saved: 此修改无效，不会保存。
 problem_needs: 需要将“{{field}}”设为{{value}}。
 problem_needs_other: 需要将“{{field}}”设为{{value}}以外的规则，或此处使用原版值。
 problem_total: 使用按权重分配兵种职责时，此强度的四项比例合计须为 100，而不是 {{total}}。
+scale_shares_to_100: 按比例调整为 100
 problem_implicit_weighted: 出击比例大于 0 会使此领主改用按权重分配兵种职责。
 problem_conflict: 与“{{field}}”冲突；请将其中之一设为原版值。
 problem_provocation_unused: 没有受到挑衅后、最近的进攻者或本城受威胁的行时无效；只允许原版值。

@@ -259,6 +259,7 @@ export type TranslationKey =
   | "character:problem_needs"
   | "character:problem_needs_other"
   | "character:problem_total"
+  | "character:scale_shares_to_100"
   | "character:problem_implicit_weighted"
   | "character:problem_conflict"
   | "character:problem_provocation_unused"

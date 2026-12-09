@@ -13,6 +13,9 @@
 - Character editor: a One column switch above the fields shows them as one
   list, the way AIC files hold them, at every window width. The editor
   remembers the choice.
+- Character editor: when the four Weighted roles shares of a strength don't
+  total 100, "Scale to 100" under the warning scales them to 100 in whole
+  numbers, keeping their proportions (100/94/0/0 becomes 52/48/0/0).
 
 ### Fixed
 

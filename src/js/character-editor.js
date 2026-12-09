@@ -1546,16 +1546,45 @@ function refreshAicProblems() {
   eachDocument(index => {
     if (!data?.aic) return;
     const cell = compareDocuments ? `[data-column="${index}"] > ` : "";
-    for (const problem of aicTacticsProblems(data.aic)) {
+    const aic = data.aic;
+    for (const problem of aicTacticsProblems(aic)) {
       const row = form.querySelector(`${cell}[data-optional-character-field="${problem.key}"]`)?.closest(".field");
       if (!row) continue;
       const text = document.createElement("p");
       text.className = "characterFieldProblem";
       if (!problem.block) text.classList.add("characterFieldNote");
-      globalThis.toolkitI18n.bindText(text, () => aicProblemText(problem));
+      const message = document.createElement("span");
+      globalThis.toolkitI18n.bindText(message, () => aicProblemText(problem));
+      text.appendChild(message);
+      if (problem.message === "character:problem_total" && problem.values.total > 0) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.i18n = "character:scale_shares_to_100";
+        button.textContent = trCharacter("character:scale_shares_to_100");
+        button.onclick = () => scaleSharesTo100(aic, problem.key.slice("RecruitProbSortie".length));
+        text.append(" ", button);
+      }
       row.appendChild(text);
     }
   });
+}
+
+// The four role shares at `strength`, scaled to total 100 in whole numbers:
+// each rounded down, then the missing units one each to the largest
+// remainders, ties in role order. An absent share that stays 0 stays absent.
+function scaleSharesTo100(aic, strength) {
+  commitTypedInput();
+  const keys = ["Def", "Raid", "Attack", "Sortie"].map(role => `RecruitProb${role}${strength}`);
+  const exact = keys.map(key => aic[key] ?? 0);
+  const total = exact.reduce((sum, share) => sum + share, 0);
+  const scaled = exact.map(share => share * 100 / total);
+  const shares = scaled.map(Math.floor);
+  const order = keys.map((_, index) => index).sort((a, b) => (scaled[b] - shares[b]) - (scaled[a] - shares[a]) || a - b);
+  const missing = 100 - shares.reduce((sum, share) => sum + share, 0);
+  for (let i = 0; i < missing; i++) shares[order[i]]++;
+  keys.forEach((key, index) => { if (aic[key] != null || shares[index] !== 0) aic[key] = shares[index]; });
+  renderInPlace();
+  updateHeaderInfo();
 }
 
 // Every write of the character (Save, Save as, Update My AI) passes here.

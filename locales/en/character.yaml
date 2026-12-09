@@ -55,6 +55,7 @@ problem_not_saved: This edit is invalid and is not saved.
 problem_needs: Needs {{value}} in “{{field}}”.
 problem_needs_other: Needs a rule other than {{value}} in “{{field}}”, or the vanilla value here.
 problem_total: With Weighted roles, the four shares at this strength must total 100, not {{total}}.
+scale_shares_to_100: Scale to 100
 problem_implicit_weighted: A sortie share above 0 switches this lord to Weighted roles.
 problem_conflict: Conflicts with “{{field}}”; set one of them to vanilla.
 problem_provocation_unused: Has no effect without After provocation, Last aggressor or a Home under threat row; only the vanilla values are allowed.

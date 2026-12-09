@@ -55,6 +55,7 @@ problem_not_saved: این تغییر نامعتبر است و ذخیره نمی�
 problem_needs: «{{field}}» باید {{value}} باشد.
 problem_needs_other: «{{field}}» باید قاعده‌ای غیر از {{value}} باشد، یا این‌جا مقدار اصلی را بگذارید.
 problem_total: با نقش‌های وزن‌دار، چهار سهم این حالت قدرت باید ۱۰۰ شوند، نه {{total}}.
+scale_shares_to_100: تبدیل به ۱۰۰
 problem_implicit_weighted: سهم یورش بیش از ۰ این لرد را به نقش‌های وزن‌دار می‌برد.
 problem_conflict: با «{{field}}» ناسازگار است؛ یکی را روی مقدار اصلی بگذارید.
 problem_provocation_unused: بدون پس از تحریک، آخرین مهاجم یا ردیف قلعه در خطر اثری ندارد؛ فقط مقدارهای اصلی مجازند.
