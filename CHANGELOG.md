@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.7 - 2026-12-12
+
+### Changed
+
+- Character editor: "Minimum group size" for patrols accepts any number from 1
+  up instead of stopping at 50 (needs AIC Tactics 1.0.3).
+
 ## 0.14.6 - 2026-12-09
 
 ### Changed
