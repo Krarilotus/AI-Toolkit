@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.8 - 2026-12-12
+
+### Fixed
+
+- Character editor: starting troops left at 0 are no longer written to
+  character.json; a unit the file leaves out starts with 0 in the game.
+
 ## 0.14.7 - 2026-12-12
 
 ### Changed

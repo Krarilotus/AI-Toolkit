@@ -69,7 +69,7 @@ test('holiday overrides appear in both layouts and retain their JSON types on ex
       assert.equal(result.rows.filter(row => row === 'aic.' + key).length, rows, key);
       assert.deepEqual(JSON.parse(JSON.stringify(result.output.aic[key])), original.aic[key], key);
     }
-    assert.equal(result.output.startTroops.crusader.Tunneler, 0);
+    assert.equal('Tunneler' in result.output.startTroops.crusader, false);
     assert.equal('Tunneler' in result.output.startTroops.normal, false);
     assert.equal('AICTactics_PatrolRadius' in result.output.aic, false);
     assert.equal('AIOxTethers_MaxOxTethers' in result.output.aic, false);

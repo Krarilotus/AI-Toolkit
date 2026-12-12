@@ -2088,6 +2088,10 @@ function omitInheritedTroopFields(output) {
   for (const key of Object.keys(output.aic || {})) {
     if (key.startsWith("AIVTroops_") && output.aic[key] === "") delete output.aic[key];
   }
+  // AI Swapper starts a unit the file leaves out with 0.
+  for (const units of Object.values(output.startTroops || {})) {
+    for (const unit of Object.keys(units || {})) if (units[unit] === 0) delete units[unit];
+  }
   return output;
 }
 
