@@ -1358,7 +1358,7 @@ const optionalCharacterFields = {
     labels: ["PatrolVanilla", "PatrolSpread", "PatrolRoutes"], vanilla: "Vanilla", ...launcherSetting
   },
   AICTactics_PatrolExtraGroups: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 0, max: 6, absent: 0, ...patrolGroups },
-  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 50, absent: 4, ...patrolGroups },
+  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 2147483646, absent: 4, ...patrolGroups },
   AICTactics_PatrolRadius: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, absent: 12, ...patrolGroups },
   AICTactics_SiegeScreen: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...launcherSetting },
   AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, absent: 4, ...siegeScreen },
